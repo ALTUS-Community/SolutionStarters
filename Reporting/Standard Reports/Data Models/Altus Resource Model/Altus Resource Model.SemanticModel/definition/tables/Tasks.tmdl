@@ -1,0 +1,705 @@
+table Tasks
+	lineageTag: 2ffe9496-ad4a-4e93-a891-c6fd4971a6c1
+
+	column Sensei_task
+		dataType: string
+		isHidden
+		lineageTag: eafb423d-4048-4b6a-9be8-ed35d5a04963
+		summarizeBy: none
+		sourceColumn: sensei_taskid
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 800648b1-a03b-4955-98a0-a28880397b56
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdby
+		dataType: string
+		isHidden
+		lineageTag: f6cae51a-220b-44b4-b7dc-ecdc68f12917
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: fedb52a6-44d6-4151-ad09-83805bab793b
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedby
+		dataType: string
+		isHidden
+		lineageTag: c7e77c1f-de1f-4a2e-ad83-427d9778131a
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: cd19aea7-555a-447f-ad5f-90015069c9b9
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: ceb5dd41-cfd9-4914-a2cf-96cf1d5e781a
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		isHidden
+		lineageTag: c6849dd6-87b1-4114-9c54-e7177b488ce3
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 87ce86a1-684a-4244-923c-b5bba461957a
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		isHidden
+		lineageTag: 740e3e10-154b-442f-a871-80c4275d1fb8
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguser
+		dataType: string
+		isHidden
+		lineageTag: 7d5d1945-63de-463d-bb19-6840d1e2fbca
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteam
+		dataType: string
+		isHidden
+		lineageTag: b882167b-73fa-4a90-a8bd-781603dd7189
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: f93b1bd6-d958-4bfc-b4c5-680226c26d27
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52a98c46-a15f-4ac5-80c8-36a6b94620ca
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscodename
+		dataType: string
+		lineageTag: 981c128c-e335-4828-8a76-ebd9e3ce1d59
+		summarizeBy: none
+		sourceColumn: Task Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Name'
+		dataType: string
+		lineageTag: 47022099-0cf2-4ae6-8ff1-c29628bc1321
+		summarizeBy: none
+		sourceColumn: sensei_name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_project
+		dataType: string
+		isHidden
+		lineageTag: 9d779e51-c665-4336-bcc0-5d88405127fb
+		summarizeBy: none
+		sourceColumn: sensei_project
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 5d1f8427-5ac7-45cf-95ca-e696ba658fef
+		summarizeBy: none
+		sourceColumn: sensei_projectname
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_bucket
+		dataType: string
+		isHidden
+		lineageTag: bfdef2f7-6891-4768-9fc5-43d9742d40b8
+		summarizeBy: none
+		sourceColumn: sensei_bucket
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_category
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63eb0484-4163-4980-a021-13aadd9c88b6
+		summarizeBy: sum
+		sourceColumn: sensei_category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 7023b954-0d4b-401c-8f89-304430cea5ce
+		summarizeBy: none
+		sourceColumn: sensei_categoryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 0e2a4238-068d-43bc-9003-009f8706d7aa
+		summarizeBy: none
+		sourceColumn: sensei_duedate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Duration (Days)'
+		dataType: double
+		lineageTag: 1ca34e8e-ad69-4262-9516-fed3257b41f7
+		summarizeBy: sum
+		sourceColumn: sensei_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort (Hours)'
+		dataType: double
+		lineageTag: fec9a949-5464-4c2d-bdaa-be2f6cff1d33
+		summarizeBy: sum
+		sourceColumn: sensei_effort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Completed (Hours)'
+		dataType: double
+		lineageTag: 0d82a93f-bd35-4fda-bad3-50f0e87bbeb3
+		summarizeBy: sum
+		sourceColumn: sensei_effortcompleted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining (Hours)'
+		dataType: double
+		lineageTag: 821bf8f8-bd18-4e8a-84bc-9f02aec1ebad
+		summarizeBy: sum
+		sourceColumn: sensei_effortremainingoverride
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'External Parent Task ID'
+		dataType: string
+		isHidden
+		lineageTag: 485afcc2-c676-477b-acc4-8589705ab961
+		summarizeBy: none
+		sourceColumn: sensei_externalparenttaskid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Project ID'
+		dataType: string
+		isHidden
+		lineageTag: fb76af49-75d6-4964-9dd4-972a2568ed24
+		summarizeBy: none
+		sourceColumn: sensei_externalprojectid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Task ID'
+		dataType: string
+		isHidden
+		lineageTag: fc6de10c-976d-4a4a-a79b-03b7fda134e4
+		summarizeBy: none
+		sourceColumn: sensei_externaltaskid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Lock'
+		dataType: string
+		isHidden
+		lineageTag: 586f5060-056b-4734-9cf5-67a971d4f5ba
+		summarizeBy: none
+		sourceColumn: sensei_fieldlock
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form Updated'
+		dataType: string
+		isHidden
+		lineageTag: e045cf3c-0002-4683-bb76-ccbe0994667f
+		summarizeBy: none
+		sourceColumn: sensei_formupdated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5028587a-2b68-4bda-952e-5b7605c251d5
+		summarizeBy: sum
+		sourceColumn: sensei_index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Sync Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 9714a288-9085-446b-a04f-edfd0855e2a8
+		summarizeBy: none
+		sourceColumn: sensei_lastsyncdate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Level
+		dataType: int64
+		formatString: 0
+		lineageTag: aa099210-13c4-4b30-b5ab-ed7bad4f0493
+		summarizeBy: sum
+		sourceColumn: sensei_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_locked
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3bf76960-98e6-4e29-a090-f1b19042aa65
+		summarizeBy: none
+		sourceColumn: sensei_locked
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Locked
+		dataType: string
+		lineageTag: aecaaacd-82b0-474c-b20d-ee74e6f247b0
+		summarizeBy: none
+		sourceColumn: sensei_lockedname
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_milestone
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2c263f33-0d85-4a7b-8355-20b79fc60748
+		summarizeBy: none
+		sourceColumn: sensei_milestone
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Milestone
+		dataType: string
+		lineageTag: 23175d03-b14f-4c89-84f8-301851552d9c
+		summarizeBy: none
+		sourceColumn: sensei_milestonename
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: b1511c96-d3d6-43a6-88b0-8d88bdcf0d8f
+		summarizeBy: none
+		sourceColumn: sensei_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: fd2c7dd8-3645-4a44-9a6e-75aa792565fa
+		summarizeBy: sum
+		sourceColumn: sensei_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origin of Change'
+		dataType: string
+		lineageTag: 3e160b3d-8c50-4e9e-b3cb-d4d9152c4366
+		summarizeBy: none
+		sourceColumn: sensei_originofchange
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_parenttask
+		dataType: string
+		isHidden
+		lineageTag: d2beceae-e0ae-4ca1-a335-c2f49c9baf3d
+		summarizeBy: none
+		sourceColumn: sensei_parenttask
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: int64
+		formatString: 0
+		lineageTag: 09913fae-b9e1-482b-92db-e8dc713e6b23
+		summarizeBy: sum
+		sourceColumn: sensei_percentcomplete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete (decimal)'
+		dataType: double
+		isHidden
+		lineageTag: d3e89d09-3a43-46e8-a158-71d394c05bf2
+		summarizeBy: sum
+		sourceColumn: sensei_percentcompletedecimal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sensei_priority
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8001560e-f991-4f62-9c13-3f4435b6da68
+		summarizeBy: sum
+		sourceColumn: sensei_priority
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 93dc1d41-2ef1-4360-b5b4-9d9417bf607c
+		summarizeBy: none
+		sourceColumn: sensei_priorityname
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_scheduletype
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fb574b4-51b7-491c-b6a0-4709e06a9e05
+		summarizeBy: sum
+		sourceColumn: sensei_scheduletype
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Type'
+		dataType: string
+		lineageTag: 3899ffb4-eaa8-42fe-bac1-15b94be5905e
+		summarizeBy: none
+		sourceColumn: sensei_scheduletypename
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 8629c8ea-7253-455f-b4a2-44bbd9f8b640
+		summarizeBy: none
+		sourceColumn: sensei_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_sprint
+		dataType: string
+		isHidden
+		lineageTag: 5f9f3b67-defc-4415-bf0f-f8a0c36758c9
+		summarizeBy: none
+		sourceColumn: sensei_sprint
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_summary
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 365945bf-9fc9-4e97-85ab-905bf42ed19e
+		summarizeBy: none
+		sourceColumn: sensei_summary
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Summary
+		dataType: string
+		lineageTag: d962b67d-30ee-4c09-8020-d7273fa144eb
+		summarizeBy: none
+		sourceColumn: sensei_summaryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 2f0ace24-5c9b-4cbe-94a1-3292a1fde336
+		summarizeBy: none
+		sourceColumn: sensei_taskfinish
+
+		changedProperty = Name
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Finish DateTime'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 088448de-b6b9-4260-a136-b91073303446
+		summarizeBy: none
+		sourceColumn: sensei_taskfinishdatetime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task No.'
+		dataType: string
+		lineageTag: 00b919a9-0e0c-4391-ab53-d5527d33fece
+		summarizeBy: none
+		sourceColumn: sensei_tasknumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 54acefb0-f80c-423c-9c6d-8de227394ae0
+		summarizeBy: none
+		sourceColumn: sensei_taskstart
+
+		changedProperty = Name
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Start DateTime'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 27c2cf59-cf9b-48da-ae90-9dab8390113d
+		summarizeBy: none
+		sourceColumn: sensei_taskstartdatetime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_tasktype
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5bbd03fa-47b1-410d-8ebd-a0b5288242aa
+		summarizeBy: sum
+		sourceColumn: sensei_tasktype
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Type'
+		dataType: string
+		lineageTag: 87ccbadf-183f-4d05-9c5e-a3f1dcc6c14c
+		summarizeBy: none
+		sourceColumn: sensei_tasktypename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Remaining (Hours) 2'
+		dataType: double
+		isHidden
+		lineageTag: 1e458fae-44f8-46ad-80e0-dd18da9b23e7
+		summarizeBy: sum
+		sourceColumn: sensei_effortremaining
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sensei_isexternal
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7c0ca3fb-1368-465a-9dc4-e83f624db1b9
+		summarizeBy: none
+		sourceColumn: sensei_isexternal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is External'
+		dataType: string
+		lineageTag: e356ca24-e2ab-42de-baef-4d3185ffa81d
+		summarizeBy: none
+		sourceColumn: sensei_isexternalname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bucket
+		dataType: string
+		lineageTag: 8f5c245f-3862-4999-b706-7fc3b5a413d6
+		summarizeBy: none
+		sourceColumn: sensei_bucketname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Task'
+		dataType: string
+		lineageTag: 048aabde-e26e-4185-9dda-76fc61dfd2fc
+		summarizeBy: none
+		sourceColumn: sensei_parenttaskname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sprint
+		dataType: string
+		lineageTag: 08a1cb14-74c6-4aee-b5f6-27dbc074acf8
+		summarizeBy: none
+		sourceColumn: sensei_sprintname
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tasks = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(Server, []),
+				    dbo_sensei_task = Source{[Schema="dbo",Item="sensei_task"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(dbo_sensei_task,{"sensei_taskid", "createdon", "createdby", "modifiedon", "modifiedby", "createdbyname", "modifiedbyname", "ownerid", "owneridname", "owningbusinessunit", "owninguser", "owningteam", "owningbusinessunitname", "statuscode", "statuscodename", "sensei_name", "sensei_project", "sensei_projectname", "sensei_bucket", "sensei_category", "sensei_categoryname", "sensei_duedate", "sensei_duration", "sensei_effort", "sensei_effortcompleted", "sensei_effortremainingoverride", "sensei_externalparenttaskid", "sensei_externalprojectid", "sensei_externaltaskid", "sensei_fieldlock", "sensei_index", "sensei_lastsyncdate", "sensei_level", "sensei_milestone", "sensei_milestonename", "sensei_notes", "sensei_order", "sensei_originofchange", "sensei_parenttask", "sensei_percentcomplete", "sensei_percentcompletedecimal", "sensei_priority", "sensei_priorityname", "sensei_scheduletype", "sensei_scheduletypename", "sensei_size", "sensei_sprint", "sensei_summary", "sensei_summaryname", "sensei_taskfinish", "sensei_tasknumber", "sensei_taskstart", "sensei_tasktype", "sensei_tasktypename", "sensei_effortremaining", "sensei_isexternal", "sensei_isexternalname", "sensei_bucketname", "sensei_parenttaskname", "sensei_sprintname", "sensei_locked", "sensei_lockedname", "sensei_formupdated", "sensei_taskfinishdatetime", "sensei_taskstartdatetime"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"owningbusinessunit", "owningbusinessunitid"}, {"owningteam", "owningteamid"}, {"owninguser", "owninguserid"}, {"createdby", "createdbyid"}, {"modifiedby", "modifiedbyid"}, {"statuscodename", "Task Status"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

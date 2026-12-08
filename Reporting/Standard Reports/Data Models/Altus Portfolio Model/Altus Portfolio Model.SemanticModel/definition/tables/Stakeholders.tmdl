@@ -1,0 +1,265 @@
+table Stakeholders
+	lineageTag: 4d1854f3-a4ae-4e0b-9451-9484b2df16ac
+
+	column 'Stakeholder Id'
+		dataType: string
+		lineageTag: cfccd8ed-93ca-4536-82c9-8865eba10c4b
+		summarizeBy: none
+		sourceColumn: Stakeholder Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 29b7e3c6-b6a3-4f1e-84ea-4d055499c2e6
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		lineageTag: 3a16255f-ab25-4ee3-96b4-c740529b955e
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: e9bc6e13-c269-47b0-b9ca-a02bf127b287
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		lineageTag: e85cfc55-938a-4bcd-8cde-98be9355656d
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 2a750803-979a-4c3d-9d8d-9fb2e11c689d
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: aa2e7dad-2586-40e9-90d1-30f8f08664ca
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: 3eede740-988b-41b3-bca9-28ac6452c821
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 12bda84e-ea1c-43fa-89a8-2603e0c3c6d6
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		lineageTag: 031ad749-e837-40e8-8e12-024fb601ec1b
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		lineageTag: b00bcf36-4c86-453a-9e0a-365e9d292f93
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		lineageTag: ff89aebf-7105-4a27-9334-67eb7423c51e
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 187cd5b1-07f6-4196-9213-76426c1e5a88
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: a7f974c4-8b50-4a02-8b01-2b418a4ce75a
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stakeholders Status'
+		dataType: string
+		lineageTag: c6a9f3f0-35bc-4d2e-a09a-4d8c25b6f93e
+		summarizeBy: none
+		sourceColumn: Stakeholders Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stakeholder Name'
+		dataType: string
+		lineageTag: 78f9cd43-3a07-46d9-a8f7-1b5acc93d1d8
+		summarizeBy: none
+		sourceColumn: Stakeholder Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Communications Frequency'
+		dataType: string
+		lineageTag: 11572b61-46c7-4c9b-b128-979a336132e8
+		summarizeBy: none
+		sourceColumn: Communications Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Communications Requirements'
+		dataType: string
+		lineageTag: a384da4e-8023-4110-aa64-77174d3bcb2f
+		summarizeBy: none
+		sourceColumn: Communications Requirements
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 49af0d23-9436-4c65-9638-ceacacbe2afd
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		lineageTag: 3bab8813-596e-4f00-8a1b-e1d27d025377
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		lineageTag: 6153505d-f027-4b67-9abf-1066c74ea7be
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Role on Project'
+		dataType: string
+		lineageTag: 903930ab-db27-4d68-8f37-4c2b06f0dc89
+		summarizeBy: none
+		sourceColumn: Role on Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 00acd5f8-d7a3-4a89-a974-f20fb01668bf
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 751b071f-d922-483a-9f90-98b48578bd9f
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stakeholders = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						stakeholder.sensei_stakeholderid AS [Stakeholder Id],
+						stakeholder.createdon AS [Created On],
+						stakeholder.createdby AS [createdbyid],
+						stakeholder.modifiedon AS [Modified On],
+						stakeholder.modifiedby AS [modifiedbyid],
+						stakeholder.createdbyname AS [Created By Name],
+						stakeholder.modifiedbyname AS [Modified By Name],
+						stakeholder.ownerid AS [Owner Id],
+						stakeholder.owneridname AS [Owner Name],
+						stakeholder.owningbusinessunit AS [owningbusinessunitid],
+						stakeholder.owninguser AS [owninguserid],
+						stakeholder.owningteam AS [owningteamid],
+						stakeholder.owningbusinessunitname AS [Owning Business Unit Name],
+						stakeholder.statuscode AS [Status Code],
+						stakeholder.statuscodename AS [Stakeholders Status],
+						stakeholder.sensei_name AS [Stakeholder Name],
+						stakeholder.sensei_communicationsfrequency AS [Communications Frequency],
+						stakeholder.sensei_communicationsrequirements AS [Communications Requirements],
+						stakeholder.sensei_description AS [Description],
+						stakeholder.sensei_portfolio AS [Portfolio Id],
+						stakeholder.sensei_program AS [Program Id],
+						stakeholder.sensei_roleonproject AS [Role on Project],
+						stakeholder.sensei_programname AS [Program Name],
+						stakeholder.sensei_portfolioname AS [Portfolio Name]
+				  FROM  dbo.sensei_stakeholder AS stakeholder
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

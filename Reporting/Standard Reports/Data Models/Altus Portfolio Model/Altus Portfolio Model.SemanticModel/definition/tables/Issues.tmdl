@@ -1,0 +1,532 @@
+table Issues
+	lineageTag: 27322f00-df64-47eb-b18d-9e1c48200795
+
+	column 'Issue Id'
+		dataType: string
+		lineageTag: b6887f21-7bcc-4d9f-909d-c35519e4c533
+		summarizeBy: none
+		sourceColumn: Issue Id
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 46804f20-5af6-43ec-92f0-0b15adecf109
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		lineageTag: 8e1b963c-0653-494e-af4d-a93f4177f7a9
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 838ea923-5c25-45fe-97c4-d0d163ce6b44
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		lineageTag: 6dba2250-f5fc-48d3-a5ed-bc12c723fea0
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: d937894f-5447-4b4a-808e-21efcbce97d6
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 057a862e-4d58-4b33-ae1c-4f95c1352345
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: 64ad04c8-5867-4fc0-9418-fd990c9551db
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 438d23d9-1cd5-4278-b311-02ec7e27d856
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		lineageTag: c91fac4b-c467-429b-99ce-17858a4353bf
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		lineageTag: f3ac2281-7661-4859-b9a1-f0e209ad2de5
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		lineageTag: 67b54bb0-8bd7-45e6-bc03-e61c602a9c89
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 48a44aab-f588-4866-966e-edeb572a0eb7
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: e643a0fe-4e76-4637-9775-c8412a2233f4
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issues Status'
+		dataType: string
+		lineageTag: 71479258-14ab-422f-9152-f91947166084
+		summarizeBy: none
+		sourceColumn: Issues Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Name'
+		dataType: string
+		lineageTag: 3ddee9da-5594-4819-b111-80c1ddb279af
+		summarizeBy: none
+		sourceColumn: Issue Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		lineageTag: d00a6239-a2ac-4e84-be9d-f83c15f813b5
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: int64
+		formatString: 0
+		lineageTag: c981dd36-7b76-4495-a19b-bc84c981f7d4
+		summarizeBy: sum
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 92699eea-a38c-4694-b16c-5193a44be98b
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Impact'
+		dataType: double
+		lineageTag: a5f13772-e617-4242-9783-e15ba4695857
+		summarizeBy: sum
+		sourceColumn: Cost Impact
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency Id'
+		dataType: string
+		lineageTag: 4ce58847-d1e5-45d2-bbd2-3c61015977f6
+		summarizeBy: none
+		sourceColumn: Transaction Currency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Currency Name'
+		dataType: string
+		lineageTag: cb48eb64-c47a-4d15-9056-96facb6c1911
+		summarizeBy: none
+		sourceColumn: Transaction Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		lineageTag: ce9bf9c4-8cf5-4b11-95c8-4a37c4ca586d
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Impact Base'
+		dataType: double
+		lineageTag: a4271307-e512-439f-bbec-00264aeacb11
+		summarizeBy: sum
+		sourceColumn: Cost Impact Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Description
+		dataType: string
+		lineageTag: 2f19229b-4990-4abc-926a-0b858dc71fa5
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: e4c0d778-5fc9-4e66-8b2a-dce6d5acf8dc
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Portfolio Id'
+		dataType: string
+		lineageTag: 2c5cce97-8335-44ae-8479-c727a5f9dde8
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: d46f76e3-f1df-46fe-ab5c-f77849a04d60
+		summarizeBy: none
+		sourceColumn: Priority
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column 'Priority Name'
+		dataType: string
+		lineageTag: 8dbde2a9-d6f7-47fa-9685-1d6e61eb5507
+		summarizeBy: none
+		sourceColumn: Priority Name
+		sortByColumn: Priority
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		lineageTag: a7f8cf00-b38e-4467-a8fc-906bfc371185
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: da06f2b4-dd16-4350-a4dc-2981e72078ae
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resolution
+		dataType: string
+		lineageTag: 19ee1781-7b45-4f0e-9507-36a4e14f1494
+		summarizeBy: none
+		sourceColumn: Resolution
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Impact'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6adece65-baed-4394-ae89-112db2d98ce2
+		summarizeBy: sum
+		sourceColumn: Schedule Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 77ed0d73-02d8-458c-9d49-a91004396669
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 5e5d90ce-5cf2-4c76-b2e2-542636808049
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 13fefac4-20d7-4a56-bbf0-c2f5e130698a
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To Name'
+		dataType: string
+		lineageTag: b3230c15-ae62-45fd-9767-2c0f0a89e5d3
+		summarizeBy: none
+		sourceColumn: Assigned To Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Linked To Risk'
+		dataType: string
+		lineageTag: def0899a-b392-47ec-af64-1d4c77daec05
+		summarizeBy: none
+		sourceColumn: Linked To Risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Linked To Risk Name'
+		dataType: string
+		lineageTag: 4064f2ec-0c79-4ef9-9525-77fec17c3f6c
+		summarizeBy: none
+		sourceColumn: Linked To Risk Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In Program Report'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dbed6a53-ba39-40e7-bbb2-c4fd34e68d12
+		summarizeBy: none
+		sourceColumn: Include In Program Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In Program Report Name'
+		dataType: string
+		lineageTag: 6e8f8cf6-cc46-4e58-a09c-910eb1fb231e
+		summarizeBy: none
+		sourceColumn: Include In Program Report Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In PSR'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c94d842-9d22-40c7-8a6e-e4af09c6c3b5
+		summarizeBy: none
+		sourceColumn: Include In PSR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In PSR Name'
+		dataType: string
+		lineageTag: cd626411-804a-4444-a203-6af9859e038d
+		summarizeBy: none
+		sourceColumn: Include In PSR Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Issue_URL
+		dataType: string
+		lineageTag: 57ac0d76-e7cd-42f5-bbd2-6ab4aa185178
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Issue_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date Display' = ```
+			
+			IF( 
+			    ISBLANK( 'Issues'[Due Date] ), 
+			    "No Due Date", 
+			    FORMAT( 'Issues'[Due Date], "dd/mm/yy" ) 
+			)
+			
+			```
+		lineageTag: 491d2f4e-62de-46c2-9556-365abdcc0e7e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramId_Resolved
+		dataType: string
+		lineageTag: 8f581666-2409-4450-97f7-7f2431a1fcbb
+		summarizeBy: none
+		sourceColumn: ProgramId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProjectId
+		dataType: string
+		lineageTag: 02c06a45-9560-411c-81f2-6ee4d0d341a6
+		summarizeBy: none
+		sourceColumn: Proj_ProjectId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProgramId
+		dataType: string
+		lineageTag: bc556c2c-54a2-47cf-af3a-baaa32416d45
+		summarizeBy: none
+		sourceColumn: Proj_ProgramId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProjectName
+		dataType: string
+		lineageTag: 750bddb3-b3bd-4be0-954e-184a7eef6c70
+		summarizeBy: none
+		sourceColumn: Proj_ProjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Issues = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				     SELECT
+						issue.sensei_issueid AS [Issue Id],
+						issue.createdon AS [Created On],
+						issue.createdby AS [createdbyid],
+						issue.modifiedon AS [Modified On],
+						issue.modifiedby AS [modifiedbyid],
+						issue.createdbyname AS [Created By Name],
+						issue.modifiedbyname AS [Modified By Name],
+						issue.ownerid AS [Owner Id],
+						issue.owneridname AS [Owner Name],
+						issue.owningbusinessunit AS [owningbusinessunitid],
+						issue.owninguser AS [owninguserid],
+						issue.owningteam AS [owningteamid],
+						issue.owningbusinessunitname AS [Owning Business Unit Name],
+						issue.statuscode AS [Status Code],
+						issue.statuscodename AS [Issues Status],
+						issue.sensei_name AS [Issue Name],
+						issue.sensei_assignedto AS [Assigned To],
+						issue.sensei_category AS [Category],
+						issue.sensei_categoryname AS [Category Name],
+						issue.sensei_costimpact AS [Cost Impact],
+						issue.transactioncurrencyid AS [Transaction Currency Id],
+						issue.transactioncurrencyidname AS [Transaction Currency Name],
+						issue.exchangerate AS [Exchange Rate],
+						issue.sensei_costimpact_base AS [Cost Impact Base],
+						issue.sensei_description AS [Description],
+						issue.sensei_duedate AS [Due Date],
+						issue.sensei_portfolio AS [Portfolio Id],
+						issue.sensei_priority AS [Priority],
+						issue.sensei_priorityname AS [Priority Name],
+						issue.sensei_program AS [Program Id],
+						issue.sensei_project AS [Project Id],
+						issue.sensei_resolution AS [Resolution],
+						issue.sensei_scheduleimpact AS [Schedule Impact],
+						issue.sensei_portfolioname AS [Portfolio Name],
+						issue.sensei_programname AS [Program Name],
+						issue.sensei_projectname AS [Project Name],
+						issue.sensei_assignedtoname AS [Assigned To Name],
+						issue.sensei_linkedtorisk AS [Linked To Risk],
+						issue.sensei_linkedtoriskname AS [Linked To Risk Name],
+						issue.sensei_includeinprogramreport AS [Include In Program Report],
+						issue.sensei_includeinprogramreportname AS [Include In Program Report Name],
+						issue.sensei_includeinpsr AS [Include In PSR],
+						issue.sensei_includeinpsrname AS [Include In PSR Name],
+					    p.sensei_projectid                                    AS Proj_ProjectId,
+					    p.sensei_program                                      AS Proj_ProgramId,
+				        p.sensei_name                                         AS Proj_ProjectName,
+						CAST(
+							COALESCE(
+								NULLIF(LTRIM(RTRIM(issue.sensei_program)), ''),
+								NULLIF(LTRIM(RTRIM(p.sensei_program)), '')
+									) AS NVARCHAR(100)
+							)     AS ProgramId_Resolved,
+						CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_issue&id=',[sensei_Issueid]) as Issue_URL
+				  FROM  dbo.sensei_issue AS issue
+				        LEFT JOIN dbo.sensei_project AS p
+				               ON p.sensei_projectid = issue.sensei_project
+					  
+				    CROSS JOIN (
+								  SELECT appmoduleid 
+									FROM appmodule 
+								   WHERE uniquename = 'sensei_kaizen'
+								   ) AS app
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

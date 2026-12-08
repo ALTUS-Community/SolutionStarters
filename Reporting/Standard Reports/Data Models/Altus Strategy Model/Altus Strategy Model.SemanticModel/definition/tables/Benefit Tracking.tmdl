@@ -1,0 +1,482 @@
+table 'Benefit Tracking'
+
+	column 'Benefit Tracking Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Benefit Tracking Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Created By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OwnerId name'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: OwnerId name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unitname'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Owning Business Unitname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statecode
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Statecode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statecodename
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Statecodename
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscode
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntryId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: EntryId
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Value'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Actual Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Benefit Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Benefit Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Entry Type'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		sourceColumn: Entry Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit EntryTypeName'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit EntryTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Value'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Forecast Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Planned Value'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Planned Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Status Comment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_type
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: sensei_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Benefit Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit of Measure'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unit of Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Cost'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Actual Cost
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Forecast Cost'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Forecast Cost
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Planned Cost'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Planned Cost
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Revenue'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Actual Revenue
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Forecast Revenue'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Forecast Revenue
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Planned Revenue'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Planned Revenue
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Percent'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Actual Percent
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Forecast Percent'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Forecast Percent
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Planned Percent'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Planned Percent
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Number'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Actual Number
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Forecast Number'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Forecast Number
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Planned Number'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Planned Number
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Benefit MonthYear' = ```
+			FORMAT('Benefit Tracking'[Benefit Date], "MMM YYYY")
+			
+			```
+		summarizeBy: none
+		sortByColumn: SortDate
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortDate = ```
+			YEAR('Benefit Tracking'[Benefit Date]) * 100 + MONTH('Benefit Tracking'[Benefit Date])
+			
+			```
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInSlicerRange = ```
+			
+			VAR TodayDate = TODAY()
+			VAR StartDate = EDATE(TodayDate, -12)
+			VAR EndDate = EDATE(TodayDate, 24)
+			RETURN
+			'Benefit Tracking'[Benefit Date] >= StartDate && 'Benefit Tracking'[Benefit Date] <= EndDate
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Benefit Tracking' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				
+				    // Define the SQL query (inline join with Benefits table)
+				    SQL = "
+				    select bt.[sensei_benefittrackingid] as [Benefit Tracking Id],
+				           bt.[createdon],
+				           bt.[modifiedon],
+				           bt.[createdbyname],
+				           bt.[modifiedbyname],
+				           bt.[owneridname],
+				           bt.[owningbusinessunitname],
+				           bt.[statecode],
+				           bt.[statecodename],
+				           bt.[statuscode],
+				           bt.[statuscodename] as [Benefit Status],
+				           bt.[sensei_entryid],
+				           bt.[sensei_actualvalue] as [Actual Value],
+				           bt.[sensei_benefit] as [Benefit Id],
+				           bt.[sensei_date] as [Benefit Date],
+				           bt.[sensei_entrytype],
+				           bt.[sensei_entrytypename] as [Benefit EntryTypeName],
+				           bt.[sensei_forecastvalue] as [Forecast Value],
+				           bt.[sensei_plannedvalue] as [Planned Value],
+				           bt.[sensei_statuscomment] as [Status Comment],
+				           bt.[sensei_type],
+				           bt.[sensei_typename] as [Type Name],
+				           bt.[sensei_value] as [Value],
+				           bt.[sensei_benefitname] as [Benefit Name],
+				           b.[sensei_unitofmeasurename] as [Unit of Measure]
+				    from sensei_benefittracking bt
+				    left outer join sensei_benefit b on bt.sensei_benefit = b.sensei_benefitid
+				    ",
+				
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,
+				        SQL,
+				        null,
+				        [EnableFolding = true]
+				    ),
+				
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"createdon", "Created On"}, {"modifiedon", "Modified On"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type date}, {"Modified On", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{
+				        {"createdbyname", "Cerated By Name"},
+				        {"modifiedbyname", "Modified By Name"},
+				        {"owneridname", "OwnerId name"},
+				        {"owningbusinessunitname", "Owning Business Unitname"},
+				        {"statecode", "Statecode"},
+				        {"statecodename", "Statecodename"},
+				        {"sensei_entryid", "EntryId"}
+				    }),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Benefit Date", type date}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type1",{
+				        {"sensei_entrytype", "Entry Type"},
+				        {"Cerated By Name", "Created By Name"}
+				    }),
+				    
+				    // Replace nulls in Unit of Measure
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns2", null, "", Replacer.ReplaceValue, {"Unit of Measure"}),
+				
+				    // Add calculated columns
+				    #"Actual Cost" = Table.AddColumn(#"Replaced Value", "Actual Cost", each if [Unit of Measure] = "Cost" and [Actual Value] <> null then [Actual Value] else 0),
+				    #"Forecast Cost" = Table.AddColumn(#"Actual Cost", "Forecast Cost", each if [Unit of Measure] = "Cost" and [Forecast Value] <> null then [Forecast Value] else 0),
+				    #"Planned Cost" = Table.AddColumn(#"Forecast Cost", "Planned Cost", each if [Unit of Measure] = "Cost" and [Planned Value] <> null then [Planned Value] else 0),
+				    #"Actual Revenue" = Table.AddColumn(#"Planned Cost", "Actual Revenue", each if [Unit of Measure] = "Revenue" and [Actual Value] <> null then [Actual Value] else 0),
+				    #"Forecast Revenue" = Table.AddColumn(#"Actual Revenue", "Forecast Revenue", each if [Unit of Measure] = "Revenue" and [Forecast Value] <> null then [Forecast Value] else 0),
+				    #"Planned Revenue" = Table.AddColumn(#"Forecast Revenue", "Planned Revenue", each if [Unit of Measure] = "Revenue" and [Planned Value] <> null then [Planned Value] else 0),
+				    #"Actual Percent" = Table.AddColumn(#"Planned Revenue", "Actual Percent", each if [Unit of Measure] = "Percent" and [Actual Value] <> null then [Actual Value] else 0),
+				    #"Forecast Percent" = Table.AddColumn(#"Actual Percent", "Forecast Percent", each if [Unit of Measure] = "Percent" and [Forecast Value] <> null then [Forecast Value] else 0),
+				    #"Planned Percent" = Table.AddColumn(#"Forecast Percent", "Planned Percent", each if [Unit of Measure] = "Percent" and [Planned Value] <> null then [Planned Value] else 0),
+				    #"Actual Number" = Table.AddColumn(#"Planned Percent", "Actual Number", each if [Unit of Measure] = "Number" and [Actual Value] <> null then [Actual Value] else 0),
+				    #"Forecast Number" = Table.AddColumn(#"Actual Number", "Forecast Number", each if [Unit of Measure] = "Number" and [Forecast Value] <> null then [Forecast Value] else 0),
+				    #"Planned Number" = Table.AddColumn(#"Forecast Number", "Planned Number", each if [Unit of Measure] = "Number" and [Planned Value] <> null then [Planned Value] else 0)
+				
+				in
+				    #"Planned Number"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

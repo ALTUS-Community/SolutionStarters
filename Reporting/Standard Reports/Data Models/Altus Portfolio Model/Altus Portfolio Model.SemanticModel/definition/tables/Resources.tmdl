@@ -1,0 +1,633 @@
+table Resources
+	lineageTag: 80ad7821-07b5-48fe-93b0-deb9634679fc
+
+	column 'Bookable Resource Id'
+		dataType: string
+		lineageTag: b027d271-82cb-4fa1-a033-137daa2a7739
+		summarizeBy: none
+		sourceColumn: Bookable Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2e850520-3e60-41f3-a57d-83f6ce963894
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: f3c30565-2aec-488a-b0d4-f57f0203b133
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a8125de-04f5-4902-beed-8c2fbe6f5096
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: 74ac1460-2dcf-45f1-a7ec-378226c53ef0
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 8194c17e-b0d0-4926-9148-331e2100365a
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 92aaf3a7-0f11-44ce-8119-8480b6511c98
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On Behalf By Name'
+		dataType: string
+		lineageTag: 26ac23db-e461-4d00-99f5-1f58d87bb360
+		summarizeBy: none
+		sourceColumn: Modified On Behalf By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: e8a3647c-1680-431f-9eb4-c5ea35c022ba
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 00631553-d38a-4389-8471-517e3d08084b
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: 407e25c3-874b-4e90-a30a-a65dad11cd0d
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		lineageTag: 023536c4-311f-4cba-bdff-9361d1022e96
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		lineageTag: 00d2c0fe-414b-49fb-97db-cf659fea8343
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: c11073e6-a541-4a55-a1a6-eb78faefb75f
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: e518f9fa-be3f-4f1f-b33b-d76c8f48ae3e
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Status'
+		dataType: string
+		lineageTag: a3bd4443-08b3-46cb-8bcf-4d9f5264de41
+		summarizeBy: none
+		sourceColumn: Resource Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Sequence Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: a809ab80-2dc7-4f96-9418-a59e2e8da09e
+		summarizeBy: sum
+		sourceColumn: Import Sequence Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		lineageTag: cc106192-f2c6-4410-8f7e-c0162747cfb2
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		lineageTag: e65bd9b0-e8cb-470c-a281-6784b72fa317
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency Id'
+		dataType: string
+		lineageTag: d6cb2b6a-4d6f-4459-8ae3-724142f1bfa6
+		summarizeBy: none
+		sourceColumn: Transaction Currency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Currency Name'
+		dataType: string
+		lineageTag: 6a84f283-fddf-4ee5-9d53-ea7d320ea063
+		summarizeBy: none
+		sourceColumn: Transaction Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		lineageTag: aaac0a32-0772-4d88-b80b-3f7f5f57c672
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Base'
+		dataType: double
+		lineageTag: b8cb9e96-d310-4830-b33a-aab47c7ef7e1
+		summarizeBy: sum
+		sourceColumn: Cost Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Default Cost Category'
+		dataType: string
+		lineageTag: bbfc9ffd-f2ef-45ea-899d-3495e6819e87
+		summarizeBy: none
+		sourceColumn: Default Cost Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b7e80097-20d6-4f58-a5d5-b126daafa7aa
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise Calendar'
+		dataType: string
+		lineageTag: 836f8616-0fbb-4ddf-952f-7fc6c2e0f1bd
+		summarizeBy: none
+		sourceColumn: Enterprise Calendar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Resource Id'
+		dataType: string
+		lineageTag: 8592907d-1bcd-421e-9830-c844dfee75d7
+		summarizeBy: none
+		sourceColumn: External Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External System'
+		dataType: string
+		lineageTag: da4078a9-44fb-4834-a444-021e08441bf9
+		summarizeBy: none
+		sourceColumn: External System
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Lock'
+		dataType: string
+		lineageTag: 8f692001-1a65-434b-a453-ad2693ba12c7
+		summarizeBy: none
+		sourceColumn: Field Lock
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Capacity Calculation Completion'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e1426840-6539-41d7-90f9-201b4bf59798
+		summarizeBy: none
+		sourceColumn: Last Capacity Calculation Completion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager'
+		dataType: string
+		lineageTag: a5ee3944-3f3a-4fa2-a08d-206ccfac2b92
+		summarizeBy: none
+		sourceColumn: Line Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 829ea66f-cc4b-4cf3-bba4-2c33f1a04fcd
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origin of Change'
+		dataType: string
+		lineageTag: e7bcc108-2501-442f-ad45-ac6f43b88117
+		summarizeBy: none
+		sourceColumn: Origin of Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Role'
+		dataType: string
+		lineageTag: 3922d2f4-465e-4b5d-8433-c4c1f90c1d0c
+		summarizeBy: none
+		sourceColumn: Primary Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Resource'
+		dataType: string
+		lineageTag: 56e7b461-ed6a-4780-a476-0f9efcfc37a0
+		summarizeBy: none
+		sourceColumn: Related Resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Department'
+		dataType: int64
+		formatString: 0
+		lineageTag: f0849d87-ef95-42cc-8c01-ebd54319678c
+		summarizeBy: sum
+		sourceColumn: Resource Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Department Name'
+		dataType: string
+		lineageTag: 34f0d567-801e-4d00-885f-042b6187d650
+		summarizeBy: none
+		sourceColumn: Resource Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81dde69d-2d6c-4659-a98b-bb1261a2a5f0
+		summarizeBy: sum
+		sourceColumn: Resource Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Type Name'
+		dataType: string
+		lineageTag: 990777f0-9866-48c5-9e02-b297a49b0e2f
+		summarizeBy: none
+		sourceColumn: Resource Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: int64
+		formatString: 0
+		lineageTag: 516f16e3-c832-44ac-9137-82115d8a7c03
+		summarizeBy: sum
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Role Name'
+		dataType: string
+		lineageTag: 2cbba9a3-37d7-410a-8ed5-cdc975f0e115
+		summarizeBy: none
+		sourceColumn: Role Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 1'
+		dataType: string
+		lineageTag: 5d84472e-db37-4c1b-82a7-0fe4b956b1ad
+		summarizeBy: none
+		sourceColumn: Secondary Role 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 2'
+		dataType: string
+		lineageTag: 4a7f5c54-8ae8-42da-a14b-60d346f83eca
+		summarizeBy: none
+		sourceColumn: Secondary Role 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sell Rate'
+		dataType: double
+		lineageTag: 7f27130f-6828-4e4c-b180-6da132b23ea4
+		summarizeBy: sum
+		sourceColumn: Sell Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sell Rate Base'
+		dataType: double
+		lineageTag: a6224192-c477-46e3-99bd-ef38e4061f81
+		summarizeBy: sum
+		sourceColumn: Sell Rate Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 29ef7d75-f222-4aca-92c9-f9f65ff117ab
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Utilization'
+		dataType: int64
+		formatString: 0
+		lineageTag: a028e14d-6fdf-417c-95aa-2e50302661c2
+		summarizeBy: sum
+		sourceColumn: Target Utilization
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Manager'
+		dataType: string
+		lineageTag: 830f7d83-1da2-474a-beca-d62584787754
+		summarizeBy: none
+		sourceColumn: Timesheet Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Required'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1fcb2b0-8241-4f4e-8bb0-3ee6e8ab2621
+		summarizeBy: none
+		sourceColumn: Timesheet Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Required Name'
+		dataType: string
+		lineageTag: 565e4194-bd5f-42b3-8f54-ccf38ef46e74
+		summarizeBy: none
+		sourceColumn: Timesheet Required Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone'
+		dataType: int64
+		formatString: 0
+		lineageTag: 002ca319-ab57-4e46-aea5-da91377ebb24
+		summarizeBy: sum
+		sourceColumn: Time Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trigger Capacity Calculation'
+		dataType: int64
+		formatString: 0
+		lineageTag: ed17fcb2-3f3a-4f32-a616-1f479c464b5f
+		summarizeBy: sum
+		sourceColumn: Trigger Capacity Calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column User
+		dataType: string
+		lineageTag: 160e55c1-079c-4521-9f55-080f9dc7210d
+		summarizeBy: none
+		sourceColumn: User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Default Cost Category Name'
+		dataType: string
+		lineageTag: 0527a317-63a9-4df3-a9b3-eee875c87d60
+		summarizeBy: none
+		sourceColumn: Default Cost Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise Calendar Name'
+		dataType: string
+		lineageTag: d6f5cb30-bd9d-462b-97f8-d299f45c2603
+		summarizeBy: none
+		sourceColumn: Enterprise Calendar Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External System Name'
+		dataType: string
+		lineageTag: 0351901a-322e-4004-858f-0262687bf267
+		summarizeBy: none
+		sourceColumn: External System Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager Name'
+		dataType: string
+		lineageTag: a77ea6f6-7a59-4544-8d9e-845d87ec06c5
+		summarizeBy: none
+		sourceColumn: Line Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager Yomi Name'
+		dataType: string
+		lineageTag: 94afea28-60cb-424d-bf6d-7a53ba2fe6dd
+		summarizeBy: none
+		sourceColumn: Line Manager Yomi Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Role Name'
+		dataType: string
+		lineageTag: 9d7e74c4-2f7b-4b48-a12e-4b1389ba0b76
+		summarizeBy: none
+		sourceColumn: Primary Role Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Resource Name'
+		dataType: string
+		lineageTag: 8381a330-7104-4ca8-a97c-efbc73dd1f4b
+		summarizeBy: none
+		sourceColumn: Related Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 1 Name'
+		dataType: string
+		lineageTag: 55af8cbd-3a1b-4ff9-b54f-eeda0180e0e8
+		summarizeBy: none
+		sourceColumn: Secondary Role 1 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 2 Name'
+		dataType: string
+		lineageTag: f81b7fa6-b09a-4dd0-b261-c08208d9a2f8
+		summarizeBy: none
+		sourceColumn: Secondary Role 2 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Manager Name'
+		dataType: string
+		lineageTag: 14b930bb-13c4-4f78-a6e4-f523fd077157
+		summarizeBy: none
+		sourceColumn: Timesheet Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User Name'
+		dataType: string
+		lineageTag: f0d2c586-32aa-4edc-8147-db558806310f
+		summarizeBy: none
+		sourceColumn: User Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resources = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						resource.sensei_bookableresourceid AS [Bookable Resource Id],
+						resource.createdon AS [Created On],
+						resource.createdby AS [Created By],
+						resource.modifiedon AS [Modified On],
+						resource.modifiedby AS [Modified By],
+						resource.createdbyname AS [Created By Name],
+						resource.modifiedbyname AS [Modified By Name],
+						resource.modifiedonbehalfbyname AS [Modified On Behalf By Name],
+						resource.ownerid AS [Owner Id],
+						resource.owneridname AS [Owner Name],
+						resource.owningbusinessunit AS [Owning Business Unit],
+						resource.owninguser AS [Owning User],
+						resource.owningteam AS [Owning Team],
+						resource.owningbusinessunitname AS [Owning Business Unit Name],
+						resource.statuscode AS [Status Code],
+						resource.statuscodename AS [Resource Status],
+						resource.importsequencenumber AS [Import Sequence Number],
+						resource.sensei_name AS [Resource Name],
+						resource.sensei_cost AS [Cost],
+						resource.transactioncurrencyid AS [Transaction Currency Id],
+						resource.transactioncurrencyidname AS [Transaction Currency Name],
+						resource.exchangerate AS [Exchange Rate],
+						resource.sensei_cost_base AS [Cost Base],
+						resource.sensei_defaultcostcategory AS [Default Cost Category],
+						resource.sensei_enddate AS [End Date],
+						resource.sensei_enterprisecalendar AS [Enterprise Calendar],
+						resource.sensei_externalresourceid AS [External Resource Id],
+						resource.sensei_externalsystem AS [External System],
+						resource.sensei_fieldlock AS [Field Lock],
+						resource.sensei_lastcapacitycalculationcompletion AS [Last Capacity Calculation Completion],
+						resource.sensei_linemanager AS [Line Manager],
+						resource.sensei_location AS [Location],
+						resource.sensei_originofchange AS [Origin of Change],
+						resource.sensei_primaryrole AS [Primary Role],
+						resource.sensei_relatedresource AS [Related Resource],
+						resource.sensei_resourcedepartment AS [Resource Department],
+						resource.sensei_resourcedepartmentname AS [Resource Department Name],
+						resource.sensei_resourcetype AS [Resource Type],
+						resource.sensei_resourcetypename AS [Resource Type Name],
+						resource.sensei_role AS [Role],
+						resource.sensei_rolename AS [Role Name],
+						resource.sensei_secondaryrole1 AS [Secondary Role 1],
+						resource.sensei_secondaryrole2 AS [Secondary Role 2],
+						resource.sensei_sellrate AS [Sell Rate],
+						resource.sensei_sellrate_base AS [Sell Rate Base],
+						resource.sensei_startdate AS [Start Date],
+						resource.sensei_targetutilization AS [Target Utilization],
+						resource.sensei_timesheetmanager AS [Timesheet Manager],
+						resource.sensei_timesheetrequired AS [Timesheet Required],
+						resource.sensei_timesheetrequiredname AS [Timesheet Required Name],
+						resource.sensei_timezone AS [Time Zone],
+						resource.sensei_triggercapacitycalculation AS [Trigger Capacity Calculation],
+						resource.sensei_user AS [User],
+						resource.sensei_defaultcostcategoryname AS [Default Cost Category Name],
+						resource.sensei_enterprisecalendarname AS [Enterprise Calendar Name],
+						resource.sensei_externalsystemname AS [External System Name],
+						resource.sensei_linemanagername AS [Line Manager Name],
+						resource.sensei_linemanageryominame AS [Line Manager Yomi Name],
+						resource.sensei_primaryrolename AS [Primary Role Name],
+						resource.sensei_relatedresourcename AS [Related Resource Name],
+						resource.sensei_secondaryrole1name AS [Secondary Role 1 Name],
+						resource.sensei_secondaryrole2name AS [Secondary Role 2 Name],
+						resource.sensei_timesheetmanagername AS [Timesheet Manager Name],
+						resource.sensei_username AS [User Name]
+				  FROM  dbo.sensei_bookableresource AS resource					
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

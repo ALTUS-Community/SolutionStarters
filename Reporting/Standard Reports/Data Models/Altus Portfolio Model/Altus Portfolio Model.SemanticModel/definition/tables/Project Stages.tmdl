@@ -1,0 +1,71 @@
+table 'Project Stages'
+	lineageTag: e755160c-90d6-4fc9-b3a5-5794ee7963f4
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: b060d345-357d-4dca-8ab6-bb8015543255
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column StageOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 662797e8-82e3-4d13-a653-8abc7baf8b67
+		summarizeBy: sum
+		sourceColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Stage'
+		dataType: string
+		lineageTag: f5049093-e639-43a1-bbcc-25d66fb13afa
+		summarizeBy: none
+		sourceColumn: Current Stage
+		sortByColumn: StageOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Project Stages' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+				SELECT  sensei_projectid AS [Project Id],   -- placeholder column for relationship compatibility
+				        CASE sensei_currentstage
+				          WHEN 'Planning' THEN 1
+				          WHEN 'Execution' THEN 2
+				          WHEN 'Closing'  THEN 3
+				          ELSE 11
+				        END AS StageOrder,
+				        sensei_currentstage AS [Current Stage]
+				
+				  FROM  dbo.sensei_project
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

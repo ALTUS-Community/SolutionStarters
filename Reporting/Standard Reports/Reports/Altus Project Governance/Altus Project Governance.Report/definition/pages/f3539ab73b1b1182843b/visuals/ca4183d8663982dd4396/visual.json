@@ -1,0 +1,855 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ca4183d8663982dd4396",
+  "position": {
+    "x": 30.103480714957669,
+    "y": 125.57451955382342,
+    "z": 0,
+    "height": 839.45706222281956,
+    "width": 1234.2427093132644,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "calendarVisual74934D05B71F4C31B0F79D925EE89638",
+    "query": {
+      "queryState": {
+        "events": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Task Financials"
+                    }
+                  },
+                  "Property": "Task Name"
+                }
+              },
+              "queryRef": "Task Financials.Task Name",
+              "nativeQueryRef": "Task Name"
+            }
+          ]
+        },
+        "StartDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Task Financials"
+                    }
+                  },
+                  "Property": "Task Start"
+                }
+              },
+              "queryRef": "Task Financials.Task Start",
+              "nativeQueryRef": "Task Start"
+            }
+          ]
+        },
+        "EndDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Task Financials"
+                    }
+                  },
+                  "Property": "Task Finish"
+                }
+              },
+              "queryRef": "Task Financials.Task Finish",
+              "nativeQueryRef": "Task Finish"
+            }
+          ]
+        },
+        "description": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectBridge"
+                    }
+                  },
+                  "Property": "Project Name"
+                }
+              },
+              "queryRef": "ProjectBridge.Project Name",
+              "nativeQueryRef": "Project Name"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Task Financials"
+                  }
+                },
+                "Property": "Task Start"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "persistCalendarDate": [
+        {
+          "properties": {
+            "persistedDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'today'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "caption": [
+        {
+          "properties": {
+            "captionValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"(Blank)\":\"#118DFF\",\"Business Plan 2025 Project\":\"#12239E\",\"Employee Hardware Refresh\":\"#E66C37\",\"Observation Drone O21EX Development\":\"#6B007B\",\"Cassowary Mobile App\":\"#E044A7\",\"First Class Promo Campaign\":\"#744EC2\",\"AA Tenant Renewal R300\":\"#D9B300\",\"Application SaaS Migration\":\"#D64550\",\"Vendor Onboarding\":\"#197278\",\"Global Acquisitions\":\"#1AAB40\",\"Genoa Vineyard Expansion R9000\":\"#15C6F4\",\"Resource Management Digitisation Project\":\"#4092FF\",\"Electronic Asset Tracking System\":\"#FFA058\",\"Mobilize Sales Team\":\"#BE5DC9\",\"Recycling Improvement Project\":\"#F472D0\",\"Mobilize Sales team with Devices - Design\":\"#B5A1FF\",\"National Archive Project Implmenetation\":\"#C4A200\",\"Open a new office in the State of Connecticut\":\"#FF8080\",\"Portfolio Planning 2025\":\"#00DBBC\",\"Local Sourcing Platform\":\"#5BD667\",\"Construction of Building\":\"#0091D5\",\"AI Copilot Agent implementation\":\"#4668C5\",\"Mobility Hydrogen Trains enhancements\":\"#FF6300\",\"Transport Distribution Upgrade\":\"#99008A\",\"Altus Survey Project\":\"#EC008C\",\"Fidia Feasability Study\":\"#533285\",\"Mobility Hydrogen Trains Enhancement\":\"#99700A\",\"AssetCore360\":\"#FF4141\",\"Phase 1\":\"#12239E\",\"Genoa Vineyard Expansion\":\"#E66C37\",\"Sprint Zero\":\"#6B007B\",\"Phase 3\":\"#E044A7\",\"Planning Phase\":\"#744EC2\",\"Release 1\":\"#D9B300\",\"Execution Phase\":\"#D64550\",\"Closing Phase\":\"#197278\",\"Identify Current Capabilities and Positioning\":\"#1AAB40\",\"Define Risk Tolerance for M&A\":\"#15C6F4\",\"Form Merger & Acquisition Team\":\"#4092FF\",\"Define Internal Versus M&A Evaluation Criteria\":\"#FFA058\",\"Define Target Identification Criteria\":\"#BE5DC9\",\"Define Quantitative and Qualitative Screening Criteria\":\"#F472D0\",\"ERP Design\":\"#B5A1FF\",\"Phase 4\":\"#C4A200\",\"Develop List of Potential Acquisitions\":\"#FF8080\",\"Perform Valuation Analysis\":\"#00DBBC\",\"Perform Due Diligence Activities\":\"#5BD667\",\"Perform M&A Target Valuation Analysis and  Due Diligence\":\"#0091D5\",\"Perform Selection\":\"#4668C5\",\"Perform Investment Activities\":\"#FF6300\",\"Initiation Phase\":\"#99008A\",\"Project Charter Development\":\"#EC008C\",\"Phase 5\":\"#533285\",\"Project Plan Development\":\"#99700A\",\"Solicitation\":\"#FF4141\",\"Source Selection (Research Vendor Selection)\":\"#1F9A85\",\"ERP Development\":\"#25891C\",\"Closeout Phase\":\"#0057A2\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Planning\":\"#002050\",\"Development\":\"#C94F0F\",\"ERP Deployment\":\"#450F54\",\"Sprint 1-1 (Capture Vineyard Expansion Detail)\":\"#B60064\",\"Monitor and Control\":\"#34124F\",\"Sprint 1-1 (Capture Vineyard Expansion Detail)  Review\":\"#6A5A29\",\"Post Implementation Review\":\"#BA141A\",\"Plan Complete\":\"#118DFF\",\"Project Kickoff\":\"#a0d1ff\",\"Kickoff Complete\":\"#E66C37\",\"Scope Complete\":\"#a666b0\",\"Product Vision/Discovery Session Complete\":\"#E044A7\",\"Project Operating Parameters Complete\":\"#744EC2\",\"Analysis Complete\":\"#D9B300\",\"Execute Complete\":\"#D64550\",\"Planning Phase Complete\":\"#7DF4A6\",\"Release Plan 1 Complete\":\"#1AAB40\",\"Go Live\":\"#15C6F4\",\"Current Position Analysis Complete\":\"#4092FF\",\"Project Completed\":\"#FFA058\",\"Complete Risk Tolerance Assessment\":\"#BE5DC9\",\"Formation of Merger & Acquisition Team Complete\":\"#F472D0\",\"Internal Versus M&A Evaluation Criteria Complete\":\"#B5A1FF\",\"Target Identification Criteria Complete\":\"#C4A200\",\"Screening Criteria Complete\":\"#FF8080\",\"Design Complete\":\"#00DBBC\",\"ERP Design Approved\":\"#5BD667\",\"Monitor Complete\":\"#0091D5\",\"List of Potential Acquisitions Complete\":\"#4668C5\",\"Valuation Analysis Complete\":\"#FF6300\",\"Due Diligence Assessment Complete\":\"#ec8fca\",\"Valuation and Due Diligence Complete\":\"#EC008C\",\"Vendor Onboarding Completed\":\"#533285\",\"Initial Selection Complete\":\"#99700A\",\"Complete Transaction\":\"#FF4141\",\"Merger & Acquisition Transaction Complete\":\"#1F9A85\",\"Initiation Phase Approval\":\"#25891C\",\"Project Charter Approval\":\"#0057A2\",\"Project Complated\":\"#002050\",\"Close Complete\":\"#C94F0F\",\"Planning Phase Approval\":\"#450F54\",\"Project Plan Approval\":\"#B60064\",\"Completed\":\"#34124F\",\"Collect Proposals\":\"#6A5A29\",\"Select Vendor\":\"#BA141A\",\"Project Complete\":\"#0C3D37\",\"ERP Unit Testing Signoff\":\"#0B511F\",\"Execution Phase Gateway Approval\":\"#373D49\",\"Closeout Phase Approval\":\"#FDB15D\",\"Release Backlog Complete\":\"#AAF20F\",\"ERP Quality Assurance Signoff\":\"#5F646D\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Plan Part 1 Complete\":\"#8AA3EB\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Plan Part 2 Complete\":\"#FEE266\",\"ERP User Testing Signoff\":\"#A6687A\",\"Development Complete\":\"#3557B8\",\"ERP Development Complete\":\"#DFCFBF\",\"ERP Deployment Complete\":\"#4A91C5\",\"Deployment Complete\":\"#FBBF81\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Execution Complete\":\"#C9F459\",\"Monitor and Control Complete\":\"#7F838A\",\"Validate Doneness\":\"#A4B8EE\",\"Application SaaS Migration Project Complete\":\"#FDE489\",\"Post Implementation Review Complete\":\"#B68794\",\"Release 1 Complete\":\"#28428A\",\"Sprint 1-1 (Capture Vineyard Expansion Detail)  Review Complete\":\"#A79B8F\",\"Close\":\"#165889\",\"Read the note for an explanation of the purpose of this template\":\"#B60064\",\"Initiation Phase COMPLETE\":\"#BA141A\",\"Execution Phase COMPLETE\":\"#0C3D37\",\"Launch Product\":\"#373D49\",\"Literature COMPLETE\":\"#FDB15D\",\"Needed materials are on order or in stock.\":\"#AAF20F\",\"Product Release Information COMPLETE\":\"#5F646D\",\"Training COMPLETE\":\"#8AA3EB\",\"Concept Design and Experience Mapping completed\":\"#C9F459\",\"Detailed Architectural and Technical Design completed\":\"#7F838A\",\"Secure Permits and Regulatory Approvals completed\":\"#28428A\",\"Procurement and Partner Engagement completed\":\"#165889\",\"Construction and Infrastructure Build completed\":\"#292E37\",\"Smart Technology Installation and Integration completed\":\"#6A7CB0\",\"Testing, Commissioning, and Staff Training completed\":\"#1B2C5C\",\"Onboarding complete\":\"#0091D5\",\"Migration Completed\":\"#4668C5\",\"Planning COMPLETE\":\"#002050\",\"Messaging Framework COMPLETE\":\"#BA141A\",\"Execute\":\"#118DFF\",\"Determine Project Scope\":\"#E66C37\",\"Scope\":\"#E044A7\",\"Secure Project Funding\":\"#D9B300\",\"Plan\":\"#D64550\",\"Kickoff\":\"#197278\",\"Develop Expansion and Product Vision\":\"#1AAB40\",\"Product Vision/Discovery Session\":\"#4092FF\",\"Review and Approve Expansion Product Vision\":\"#FFA058\",\"Secure Project Resources\":\"#BE5DC9\",\"Publish Planned vineyard expansion\":\"#F472D0\",\"Publish Product Vision\":\"#B5A1FF\",\"Establish Product Release Strategy and Durations\":\"#C4A200\",\"Develop Release/Story Map\":\"#FF8080\",\"Analysis\":\"#5BD667\",\"Finalize list of applications for migration\":\"#0091D5\",\"ERP Analysis\":\"#4668C5\",\"Establish Project Norms\":\"#99008A\",\"Project Operating Parameters\":\"#EC008C\",\"Vendor List Creation\":\"#99700A\",\"Determine Initial Sprint Velocity\":\"#FF4141\",\"Develop Preliminary Project Technology\":\"#25891C\",\"Project Environment\":\"#0057A2\",\"Select Agile Development Strategies\":\"#002050\",\"Define Team Space (Caves and Commons)\":\"#C94F0F\",\"Complete Vendor Training\":\"#450F54\",\"Project Environment Complete\":\"#B60064\",\"Sprint Zero Complete\":\"#34124F\",\"Confirm Release Horizon\":\"#6A5A29\",\"Release 1 Plan\":\"#0C3D37\",\"Develop Release Strategy\":\"#0B511F\",\"Design\":\"#FDB15D\",\"ERP Design Draft\":\"#5F646D\",\"Create Release Vision vineyard expansion and wine products\":\"#8AA3EB\",\"Identify Story Focus for Release\":\"#FEE266\",\"Develop Sprint Strategies\":\"#A6687A\",\"Product Backlog\":\"#3557B8\",\"Remove Stories\":\"#4A91C5\",\"Story Time/Backlog Grooming\":\"#FBBF81\",\"Prioritize Stories\":\"#C9F459\",\"Adjust investments as needed\":\"#7F838A\",\"Define Portfolio Goals\":\"#A4B8EE\",\"Implement Investment Plan\":\"#FDE489\",\"Set short-term and long-term financial goals\":\"#B68794\",\"Finalize plans and develop estimate with owner, architect\":\"#28428A\",\"General Conditions\":\"#A79B8F\",\"Monitor market conditions\":\"#165889\",\"Determine risk tolerance\":\"#292E37\",\"Monitor and Review Performance\":\"#BB824A\",\"Track portfolio performance\":\"#8DB525\",\"Apply for Permits\":\"#474A52\",\"Assess Current Portfolio\":\"#6A7CB0\",\"Compare performance against benchmarks\":\"#BDA750\",\"Evaluate current asset allocation\":\"#7B4F5A\",\"ERP Design Review\":\"#1B2C5C\",\"Sign contract and notice to proceed\":\"#706860\",\"Clear and grub lot\":\"#0F3C5C\",\"Site Work\":\"#1C1E25\",\"Install temporary power service\":\"#7D5731\",\"Install underground utilities\":\"#5D7918\",\"Excavate for foundations\":\"#303237\",\"Foundation\":\"#475375\",\"Analyze historical performance\":\"#7E6F36\",\"Form basement walls\":\"#52343D\",\"Categorize Stories\":\"#0D152E\",\"Generate performance reports\":\"#544E48\",\"Identify underperforming assets\":\"#010EB8\",\"ERP Configuration/Customization\":\"#615F6D\",\"Place concrete for foundations & basement walls\":\"#CEFE66\",\"Adjust and Rebalance Portfolio\":\"#A67668\",\"Identify high-growth sectors\":\"#5435B8\",\"Research Market Trends\":\"#DFDFBF\",\"Review asset allocation\":\"#4A53C5\",\"Cure basement walls for 7 days\":\"#FAFB81\",\"Analyze economic indicators\":\"#7CF459\",\"Make necessary adjustments\":\"#807F8A\",\"Strip basement wall forms\":\"#DBFD89\",\"Waterproof/insulate basement walls\":\"#B69087\",\"Perform foundation inspection\":\"#3F288A\",\"Backfill foundation\":\"#A7A78F\",\"Rebalance portfolio quarterly\":\"#161F89\",\"Study industry reports\":\"#2A2937\",\"Define process for gathering requirements\":\"#BBBB4A\",\"Framing\":\"#45B525\",\"Install 1st floor joists\":\"#7A6AB0\",\"Requirements Gathering & Analysis\":\"#9CBD50\",\"Document project-stakeholder interviews\":\"#7B594F\",\"Analyze requirements\":\"#291B5C\",\"Lay 1st floor decking\":\"#707060\",\"Business Case\":\"#0F155C\",\"Create requirements document\":\"#1E1C25\",\"Define expected benefits\":\"#7C7D31\",\"Document summary of business purpose justification\":\"#2D7918\",\"Frame 1st floor walls\":\"#514775\",\"Define primary market research objectives\":\"#697E36\",\"Project Scope Definition (High Level)\":\"#523B34\",\"Complete Stories\":\"#140D2E\",\"Define primary market research deliverables\":\"#545448\",\"Frame 1st floor corners\":\"#4E01B8\",\"Identify specific exclusions to scope\":\"#423749\",\"Install 2nd floor joists\":\"#A9FD5D\",\"Establish high-level time, cost, and resource estimates\":\"#0FF256\",\"Establish list of key stakeholders\":\"#675F6D\",\"Frame 2nd floor decking\":\"#D18AEB\",\"Document project charter\":\"#82FE66\",\"Create scope description (based on business objectives)\":\"#CFDFBF\",\"Define scope boundaries (both in and out of scope)\":\"#7D4AC5\",\"Frame 2nd floor walls\":\"#BCFB81\",\"Scope Statement\":\"#DAA4EE\",\"Define key project deliverables (including user-acceptable criteria)\":\"#A1FD89\",\"Frame 2nd floor corners\":\"#B6A887\",\"Analyze market conditions\":\"#6F288A\",\"Create WBS to work-level execution\":\"#9BA78F\",\"ERP Unit Testing\":\"#461689\",\"Procurement Planning (Research Vendor Selection)\":\"#322937\",\"Work Breakdown Structure (WBS)\":\"#82BB4A\",\"Analyze make-or-buy findings\":\"#25B54C\",\"Complete roof framing\":\"#4E4752\",\"Define investment criteria\":\"#9E6AB0\",\"Define task dependencies (including predecessors/successors)\":\"#65BD50\",\"Develop Investment Strategy\":\"#7B6E4F\",\"Select contract type\":\"#4A1B5C\",\"Conduct framing inspection\":\"#687060\",\"Create schedule baseline (with expected resource effort)\":\"#2E0F5C\",\"Develop procurement management plan\":\"#221C25\",\"Dry In\":\"#567D31\",\"Install roof decking\":\"#187934\",\"Performance Baseline Measurement\":\"#343037\",\"Define budget baseline (with schedule and cost assumptions)\":\"#684775\",\"Establish baseline tolerance thresholds (trigger change control)\":\"#457E36\",\"Install 1st floor sheathing\":\"#524934\",\"Define major milestones (alignment with deliverables)\":\"#250D2E\",\"Define standard PM and approval gates\":\"#4E5448\",\"Develop statement of work\":\"#AA01B8\",\"Document schedule baseline\":\"#493746\",\"Document WBS, milestones, and deliverables (dates and resourcing)\":\"#5DFD62\",\"Project Milestones (PMs)\":\"#0FF2C7\",\"Project Schedule Plan\":\"#6D5F6B\",\"Project Scheduling Work Plan\":\"#EB8AD3\",\"Create org chart: project team, sponsor, steering committee, stakeholders\":\"#66FE96\",\"Define all project stakeholders (with roles and project team liaison)\":\"#99A668\",\"Name project team members (with roles and responsibilities)\":\"#B83598\",\"Resource Management\":\"#BFDFBF\",\"Rough-in communication - phone, cable, computer, alarm\":\"#BA4AC5\",\"Utility Rough-B97Ins and Complete Concrete\":\"#81FB82\",\"Install 2nd floor sheathing\":\"#59F4D1\",\"Change Management\":\"#8A7F89\",\"Document change control for approved scope baseline\":\"#EEA4DD\",\"Document change control procedure for budget and schedule baselines\":\"#89FDAA\",\"Supporting PM Process Plans\":\"#ACB687\",\"Final Acceptance\":\"#8A2873\",\"Document change control for systems modifications\":\"#801689\",\"Rough-in electrical\":\"#372934\",\"Rough-in plumbing\":\"#4ABB4A\",\"Select target sectors\":\"#25B594\",\"Document risk process: prioritization, mitigation, and contingency guidelines\":\"#524750\",\"Risk Management\":\"#B06A9F\",\"Document risk assessment for scope, budget, and schedule baselines\":\"#50BD70\",\"Conduct rough-in electrical inspection\":\"#717B4F\",\"Conduct rough-in plumbing inspection\":\"#5C1B4D\",\"Install felt, flashing and shingles\":\"#607060\",\"Planning\":\"#540F5C\",\"Document formal 3-tiered escalation: project manager, sponsor, and executives\":\"#251C22\",\"Document issues process: prioritization, resolution, and tracking guidelines\":\"#317D32\",\"Issues Management\":\"#187964\",\"Place concrete for basement floor\":\"#373036\",\"Rough-in HVAC\":\"#75476A\",\"Communication Plan\":\"#367E4A\",\"Document guidelines for document repository access and controls\":\"#4C5234\",\"Document guidelines: project updates and stakeholder collaboration\":\"#2E0D26\",\"Hang 1st floor exterior doors\":\"#485448\",\"Conduct rough-in HVAC inspection\":\"#B8016A\",\"Install 1st floor windows\":\"#49373D\",\"Spint 1\":\"#5DFDB1\",\"Define Vision and Success Criteria\":\"#0FAAF2\",\"Document standard project team and executive status report guidelines\":\"#6D5F64\",\"Sprint 1\":\"#EB8AA3\",\"Create a diversified portfolio\":\"#66FEE2\",\"Define criteria and process for periodic stakeholder satisfaction survey\":\"#7AA668\",\"Define criteria for \\\"Lessons Learned\\\" (during closeout)\":\"#B83557\",\"Define criteria for cost/benefit analysis\":\"#BFDFCF\",\"Define criteria for user-acceptance testing (with checklist)\":\"#C54A91\",\"Install 2nd floor windows\":\"#81FBBF\",\"Quality Assurance and Control Plan\":\"#59C9F4\",\"Create Draft Project Plan\":\"#8A7F83\",\"Complete exterior brick\":\"#EEA4B8\",\"Exterior Finishes\":\"#89FDE5\",\"Insulation\":\"#94B687\",\"Interior Finishes\":\"#8A2842\",\"Place wall insulation - 1st floor\":\"#8FA79B\",\"Drywall\":\"#891658\",\"Install drywall - 1st floor walls\":\"#37292E\",\"Place wall insulation - 2nd floor\":\"#4ABB82\",\"Brainstorming Marketing Idea\":\"#258DB5\",\"Define evaluation criteria\":\"#52474A\",\"Define objectives\":\"#B06A7C\",\"Prep Work\":\"#5C1B2C\",\"Advertise Scope of Work (SOW)\":\"#251C1E\",\"Identify brainstorming team\":\"#317D58\",\"Install drywall - 1st floor overhead\":\"#185D79\",\"Develop agenda\":\"#373032\",\"Identify location\":\"#754752\",\"Arrange facilitator\":\"#367E6F\",\"Determine Story Points Estimate\":\"#3D5234\",\"Install drywall 2nd floor walls\":\"#2E0D15\",\"Schedule facility\":\"#48544E\",\"Sprint 2\":\"#B8010E\",\"Tape and float 1st floor drywall\":\"#493937\",\"Paint and Wallpaper\":\"#5DF9FD\",\"Texture all except entry and kitchen - 1st floor\":\"#0F38F2\",\"Allocate Assets\":\"#6D615F\",\"Determine asset allocation percentages\":\"#EBA08A\",\"Install drywall 2nd floor overhead\":\"#66CEFE\",\"Paint all except entry and kitchen - 1st floor\":\"#68A676\",\"Texture all - 2nd floor\":\"#B85435\",\"Hang wallpaper entry and kitchen - 1st floor\":\"#BFDFDF\",\"Paint all - 2nd floor\":\"#C54A53\",\"Cabinets\":\"#81FAFB\",\"Install 1st floor - kitchen cabinets\":\"#597CF4\",\"Place ceiling insulation - 2nd floor\":\"#8A807F\",\"Tape and float 2nd floor drywall\":\"#EEB5A4\",\"Analyze market condition\":\"#89DBFD\",\"Brainstorming Session\":\"#87B691\",\"Conduct insulation inspection\":\"#8A3F28\",\"Complete 1st floor - kitchen plumbing\":\"#8FA7A7\",\"Finish Plumbing\":\"#89161E\",\"Identify risks\":\"#372A29\",\"Install 1st floor - master bath and guest cabinets\":\"#4ABBBB\",\"Complete 1st floor - master bath and guest plumbing\":\"#2545B5\",\"Gather ideas\":\"#524947\",\"Install 2nd floor - hall bath and private bath cabinets\":\"#B07A6A\",\"Select primary market research tool\":\"#509CBD\",\"Analyze ideas\":\"#4F7B58\",\"Install chair rails, crown moldings, trim\":\"#5C291B\",\"Complete 2nd floor - hall bath and private bath plumbing\":\"#5C0F15\",\"Develop research brief\":\"#251E1C\",\"Evaluate proposals\":\"#317C7D\",\"Present to management\":\"#373030\",\"Complete 1st floor circuits to service panel\":\"#755147\",\"Complete exterior siding\":\"#36687E\",\"Conduct finish plumbing inspection\":\"#34523B\",\"Finish Electrical\":\"#2E140D\",\"Screen vendors\":\"#485454\",\"Spint 3\":\"#B84E01\",\"Allocate funds to selected sectors\":\"#494337\",\"Complete 2nd floor circuits to service panel\":\"#5DA9FD\",\"Complete communications wiring - phone, cable, computer, alarm\":\"#560FF2\",\"Site Selection and Feasibility Study\":\"#6D685F\",\"Conduct finish electrical inspection\":\"#EBD18A\",\"Negotiate contract\":\"#6681FE\",\"Complete 1st floor - zone 1 HVAC\":\"#68A694\",\"Finish HVAC\":\"#B89535\",\"Identify method of survey (phone, in-person, Internet, magazines, etc.)\":\"#BFCFDF\",\"Paint exterior siding & trim work\":\"#C57D4A\",\"Primary Market Research Tool Development\":\"#81BCFB\",\"Complete 2nd floor - zone 2 HVAC\":\"#8A857F\",\"Design Phase\":\"#EEDAA4\",\"Establish Integration Steering Committee\":\"#89A1FD\",\"Identify minimum number of samples\":\"#87B6A8\",\"Initiation & Governance\":\"#8A7028\",\"Project Summary\":\"#8F9BA7\",\"Sustain & Optimize\":\"#894616\",\"Untitled task\":\"#373229\",\"Conduct HVAC inspection\":\"#4A82BB\",\"Identify test market\":\"#4D25B5\",\"Carpet, Tile and Appliances\":\"#524E47\",\"Define questionnaire\":\"#B09E6A\",\"Identify demographics\":\"#5065BD\",\"Tile entry, kitchen and baths\":\"#4F7B6F\",\"Landscaping and Grounds Work\":\"#5C4A1B\",\"Pour concrete driveway and sidewalks\":\"#606870\",\"Conduct research\":\"#5C2E0F\",\"Carpet 1st floor\":\"#25221C\",\"Define Integration Objectives and Success Criteria\":\"#31567D\",\"Sptint 3\":\"#341879\",\"Carpet 2nd floor\":\"#373430\",\"Sprint 4\":\"#756947\",\"Compile results\":\"#36447E\",\"Concept Design and Experience Mapping\":\"#345249\",\"Install appliances\":\"#2E250D\",\"Develop Integration Governance Structure\":\"#484E54\",\"Install backyard fence\":\"#B8A901\",\"Generate report\":\"#464937\",\"Present report\":\"#615DFD\",\"Sod and complete plantings - front yard\":\"#C70FF2\",\"Archive documents\":\"#9666FE\",\"Contract Closeout\":\"#99B835\",\"ERP Quality Assurance\":\"#BFBFDF\",\"Establish process for archiving project data\":\"#C5BA4A\",\"Launch project \\\"Lessons Learned\\\" review\":\"#8181FB\",\"Sod and complete plantings - backyard\":\"#D159F4\",\"Complete final inspection for certificate of occupancy\":\"#898A7F\",\"Conduct stakeholder interviews\":\"#DDEEA4\",\"Discovery Phase\":\"#AA89FD\",\"Identify Key Stakeholders and Assign Roles\":\"#87ACB6\",\"Identify the launch team\":\"#738A28\",\"Monitor adoption metrics and report progress\":\"#8F8FA7\",\"Phase 1 - Planning\":\"#897F16\",\"Share success stories and best practices\":\"#353729\",\"User Adoption and Support\":\"#4A4ABB\",\"Cleanup for occupancy\":\"#9425B5\",\"Conduct administrative closeout\":\"#9FB06A\",\"Perform final walk-through inspection\":\"#7050BD\",\"Rebalance existing assets\":\"#4F717B\",\"Complete punch list items\":\"#4D5C1B\",\"Sprint 5\":\"#606070\",\"Approve Integration Charter and Roadmap\":\"#5C540F\",\"Deploy solution into Microsoft 365\":\"#23251C\",\"Deployment\":\"#31317D\",\"Determine sales objectives\":\"#641879\",\"Gather user requirements\":\"#363730\",\"Apply Users to Solution\":\"#6A7547\",\"Configure Solution with organisational specific needs\":\"#344C52\",\"Onboarding\":\"#262E0D\",\"Onboard your users\":\"#484854\",\"Analyse competitor solutions\":\"#6AB801\",\"Conduct Cultural Assessment of Both Organizations\":\"#3D4937\",\"Cultural Alignment\":\"#B15DFD\",\"Execution\":\"#F20FAA\",\"Review and Finalize Stories\":\"#A3EB8A\",\"Summary\":\"#E266FE\",\"Tsk 1\":\"#687AA6\",\"Migrate Data into new Solution\":\"#57B835\",\"Migration\":\"#CFBFDF\",\"Execute buy and sell orders\":\"#91C54A\",\"Sprint 3\":\"#BF81FB\",\"Test Data is accurate\":\"#F459C9\",\"Define project scope and objectives\":\"#838A7F\",\"Facilitate Leadership Alignment Workshops\":\"#B7EEA4\",\"provide support to users until user routine is establised\":\"#8794B6\",\"User Adotion\":\"#428A28\",\"provide ongoing support\":\"#9B8FA7\",\"Develop Unified Vision and Values Statement\":\"#2E3729\",\"Document key user journeys\":\"#824ABB\",\"Define launch goals (launch timing and publicity objectives)\":\"#4A5247\",\"Detailed Architectural and Technical Design\":\"#7CB06A\",\"Develop wireframes for concierge interface\":\"#A750BD\",\"Plan and Execute Change Management Communications\":\"#4F5B7B\",\"Create user flow diagrams\":\"#2C5C1B\",\"Monitor Cultural Integration Progress\":\"#686070\",\"Task 2\":\"#3C5C0F\",\"Assess Organizational Structures and Roles\":\"#1E251C\",\"Design conversational UI elements\":\"#57317D\",\"People & Organization\":\"#79185D\",\"Design New Organizational Structure\":\"#323730\",\"Review and iterate on design prototypes\":\"#537547\",\"Develop Talent Retention and Transition Plans\":\"#6F367E\",\"Finalise design specifications\":\"#343D52\",\"Secure Permits and Regulatory Approvals\":\"#4E4854\",\"Communicate Role Changes and Career Paths\":\"#0FB801\",\"Development Phase\":\"#37493A\",\"Select Stores for Sprint\":\"#F20F39\",\"Set up development environment\":\"#5F6D61\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Plan Part 1\":\"#FE66CE\",\"Determine partners (if needed)\":\"#35B854\",\"Identify channel partners\":\"#DFBFDF\",\"Identify online opportunities\":\"#54C54A\",\"Identify retail partners\":\"#FB81FA\",\"Validate Story Readiness\":\"#F4597C\",\"Implement natural language processing module\":\"#7F8A80\",\"Implement Training and Onboarding Programs\":\"#A4EEB5\",\"ERP User Testing\":\"#9187B6\",\"Validate Sprint Capacity\":\"#288A3F\",\"Develop proactive suggestion engine\":\"#A78FA7\",\"Map Existing Business Processes\":\"#1F8916\",\"Process Integration\":\"#29372B\",\"Closing\":\"#BB4ABB\",\"Establish Launch Budget\":\"#B52544\",\"Identify budget requirements\":\"#475249\",\"Assign Stories\":\"#6AB07B\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Plan Part 2\":\"#594F7B\",\"Identify Redundant or Conflicting Processes\":\"#1B5C2A\",\"Integrate with user journey touchpoints\":\"#706070\",\"Create Sprint Backlog\":\"#155C0F\",\"Build user feedback collection system\":\"#1C251E\",\"Design Integrated Process Workflows\":\"#7D317B\",\"Procurement and Partner Engagement\":\"#303731\",\"Document code and features\":\"#477552\",\"Document Standard Operating Procedures\":\"#7E3668\",\"Create Sprint Vision\":\"#3B3452\",\"Obtain launch budget approval\":\"#0D2E14\",\"Develop test cases for all features\":\"#544854\",\"Roll Out New Processes and Monitor Adoption\":\"#01B84E\",\"Testing and Quality Assurance\":\"#374942\",\"Daily Scrum\":\"#FD5DA9\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Execution\":\"#F2560F\",\"Conduct unit and integration testing\":\"#8AEBD1\",\"Inventory Current IT Systems and Applications\":\"#FE6682\",\"Systems & Technology\":\"#9468A6\",\"Assess Data Migration and Integration Needs\":\"#35B895\",\"Perform user acceptance testing (UAT)\":\"#DFBFCF\",\"Review and Validate Sprint Plan\":\"#FB81BD\",\"Construction and Infrastructure Build\":\"#F48459\",\"Address and resolve reported defects\":\"#7F8A85\",\"Develop IT Integration Plan\":\"#A4EEDA\",\"Execute System Migrations and Integrations\":\"#FD89A1\",\"Validate documentation accuracy\":\"#A887B6\",\"Maintain Burndown Chart\":\"#288A6F\",\"Launch Preparation\":\"#A78F9B\",\"Prepare go-live checklist\":\"#168946\",\"Test and Validate Integrated Systems\":\"#293732\",\"Kickoff product launch\":\"#B54C25\",\"Phase 2 - Initiation\":\"#47524E\",\"Brand & External Communication\":\"#6AB09D\",\"Develop Unified Brand Strategy\":\"#BD5065\",\"Train support and onboarding teams\":\"#6E4F7B\",\"Adjust Sprint Plan (Add/Remove Stories)\":\"#1B5C4A\",\"Develop launch communications plan\":\"#706068\",\"Update Branding Assets and Guidelines\":\"#0F5C2E\",\"Smart Technology Installation and Integration\":\"#7D3156\",\"ERP Training\":\"#303734\",\"Plan External Communication Campaigns\":\"#477568\",\"Set up monitoring and analytics tools\":\"#7E3644\",\"Sprint 1-1 (Capture Vineyard Expansion Detail) Scheduled Stories\":\"#493452\",\"Story 1 - Vineyard Expansion\":\"#0D2E25\",\"Deploy Copilot Concierge to production\":\"#54484E\",\"Engage with Customers and Partners on Integration Updates\":\"#493452\",\"Go-Live and Rollout\":\"#7E3644\",\"Monitor Brand Perception and Feedback\":\"#477568\",\"Monitor initial user activity\":\"#303734\",\"Identify and Quantify Synergy Opportunities\":\"#793418\",\"Provide immediate post-launch support\":\"#7D3156\",\"Synergy Realization & Value Tracking\":\"#1C2522\",\"Align product release timing with marketing plan\":\"#0F5C2E\",\"Define creative brief\":\"#706068\",\"Engineering\":\"#6E4F7B\",\"Field Service\":\"#BD5065\",\"Manufacturing\":\"#6AB09D\",\"Marketing\":\"#47524E\",\"Plan field service staffing to support sales goals\":\"#B54C25\",\"Plan sales force staffing and training to support sales goals\":\"#BB4A82\",\"Plan team staffing to support sales goals\":\"#293732\",\"Prepare for volume manufacturing according to sales goals\":\"#168946\",\"Product Support\":\"#A78F9B\",\"Sales\":\"#288A6F\",\"Define internal communication needs\":\"#A887B6\",\"Define press release requirements\":\"#FD89A1\",\"Define product specification literature\":\"#A4EEDA\",\"Define sales presentations\":\"#7F8A85\",\"ERP Launch Communication\":\"#5F6D67\",\"Prepare Messaging Framework\":\"#4AC57D\",\"Review current literature and plan new requirements\":\"#DFBFCF\",\"Testing, Commissioning, and Staff Training\":\"#9468A6\",\"Launch user onboarding campaign\":\"#FE6682\",\"Set Up Synergy Tracking Mechanisms\":\"#8AEBD1\",\"Story 2 - Wine Products\":\"#5F6D67\",\"ERP Launch Training\":\"#F2560F\",\"Collect user feedback via surveys\":\"#FD5DA9\",\"Monitor and Report on Synergy Achievement\":\"#374942\",\"ERP Deploy Application\":\"#544854\",\"Adjust Integration Plans Based on Value Realization\":\"#0D2E14\",\"Analyse user satisfaction data\":\"#3B3452\",\"ERP ROI Analysis\":\"#477552\",\"Establish Continuous Improvement Framework\":\"#79182D\",\"Implement improvements based on feedback\":\"#7D317B\",\"Monitor Post-Integration Performance Metrics\":\"#1C251E\",\"Go-Live and Marketing Launch\":\"#706070\",\"Present Finished Stories\":\"#1B5C2A\",\"Document Lessons Learned\":\"#475249\",\"Collect Feedback from Stakeholders\":\"#BB4ABB\",\"Update Project Stakeholders\":\"#29372B\",\"Implement Optimization Initiatives\":\"#7F8A80\",\"Testing Phase\":\"#F4597C\",\"Celebrate Integration Successes and Share Learnings\":\"#FB81FA\",\"Supply updated requirements and budgets based on departmental plans\":\"#5F6D61\",\"Obtain approval for updated plans and budgets.\":\"#54C54A\",\"Complete and test product\":\"#35B854\",\"Create prototype products\":\"#7568A6\",\"Evaluate market and refine messaging\":\"#FE66CE\",\"Phase 3 - Execution\":\"#8AEBA1\",\"Closure Phase\":\"#5F6D61\",\"Create press releases\":\"#F20F39\",\"Create product specification literature\":\"#FD5DF9\",\"Create sales presentations\":\"#37493A\",\"Design and order final packaging\":\"#0FB801\",\"Update product forecasts based on market feedback and analysis\":\"#4E4854\",\"Update launch plan based on forecast\":\"#343D52\",\"Communicate product launch details to internal organization\":\"#6F367E\",\"Create sales, field, and product support training\":\"#537547\",\"Monitor\":\"#1E251C\",\"Secure miscellaneous permits\":\"#197278\",\"Submit monthly requests for payment\":\"#0091D5\",\"Design Phase completed\":\"#99700A\",\"Confirm decision to proceed\":\"#BA141A\",\"Commit capital funding\":\"#FBBF81\",\"Start up the business\":\"#7F838A\",\"Execution Complete\":\"#FDE489\",\"Installation\":\"#0F5C55\",\"Team assignement\":\"#1C2325\",\"Project Governance and Mobilisation - COMPLETED\":\"#7D3231\",\"Workplace Collaboration Hub Upgrade - COMPLETED\":\"#303637\",\"Building Automation and Smart Energy Retrofit - COMPLETED\":\"#476A75\",\"Corporate Security and Access Control Enhancement - COMPLETED\":\"#7E4B36\",\"Employee Wellness and Facilities Upgrade - COMPLETED\":\"#52354C\",\"Data Centre and Network Infrastructure Refresh - COMPLETED\":\"#0D262E\",\"Hybrid Workplace Technology Enablement - COMPLETED\":\"#544848\",\"Project Transition and Operational Handover COMPLETED\":\"#016AB8\",\"Milestone Example - Vendor Onboarding\":\"#2A97EA\",\"Initiation Processes COMPLETE\":\"#0D262E\",\"Execution, Monitoring & Controlling COMPLETE\":\"#8AA3EB\",\"Closing Processes COMPLETE\":\"#FEE266\",\"Initial Planning Complete\":\"#DFCFBF\",\"Business Strategy Landscape Review Complete\":\"#C9F459\",\"Campaign Concepts Complete\":\"#7D5731\",\"Annual Report Design Complete\":\"#5D7918\",\"SEC 10-K and Proxy Documentation Production Schedules Complete\":\"#303237\",\"Financial Review and Related SEC document scheduling complete\":\"#475375\",\"Theme production complete\":\"#7E6F36\",\"Financial Close and Results Complete\":\"#52343D\",\"Financial Statement Notes and SEC document drafts Complete\":\"#0D152E\",\"Localization Strategy Complete\":\"#544E48\",\"Posting & Distribution Process Confirmation Complete\":\"#393749\",\"Public and Investor Relation Message Development & Planning Complete\":\"#F9FD5D\",\"Internal Legal Review Complete\":\"#38F20F\",\"External Audit Complete\":\"#615F6D\",\"Regional/Global/Country Business Models Complete\":\"#A08AEB\",\"Letter to the Shareholders Complete\":\"#CEFE66\",\"Production of Annual Report Complete\":\"#A67668\",\"Annual Report Complete\":\"#5435B8\",\"Customer Relationship Management Complete\":\"#DFDFBF\",\"Distribution Complete\":\"#4A53C5\",\"Organization Internal Communications and Training Complete\":\"#7CF459\",\"Campaign Development Complete\":\"#807F8A\",\"Budget and Logistics\":\"#B5A4EE\",\"Creative Campaign and Promotion\":\"#DBFD89\",\"Event-Day Execution\":\"#B69087\",\"Invitations and Registration\":\"#3F288A\",\"Post-Event Follow-Up and Measurement\":\"#A7A78F\",\"Product Demonstration Readiness\":\"#161F89\",\"Speakers and Agenda Preparation\":\"#2A2937\",\"Target Audience and Messaging\":\"#BBBB4A\",\"Venue and Vendor Management\":\"#45B525\",\"Milestone\":\"#494752\",\"Stage 1 - TRIP - End project initiation\":\"#7A6AB0\",\"Stage 2 - TRIP - End project commencement\":\"#9CBD50\",\"Campaign Creative and Testing Complete\":\"#7B594F\",\"Promotion - External Complete\":\"#291B5C\",\"Stage 3 - TRIP - End project implementation and control\":\"#707060\",\"Production Complete\":\"#0F155C\",\"Campaign Release Complete\":\"#1E1C25\",\"Campaign Effectiveness\":\"#2D7918\",\"Marketing Campaign Planning Complete\":\"#303037\",\"Planning Phase completed\":\"#514775\",\"Documentation complete\":\"#697E36\",\"Unit testing complete\":\"#523B34\",\"Training materials complete\":\"#140D2E\",\"Integration testing complete\":\"#545448\",\"Pilot complete\":\"#4E01B8\",\"Software development template complete\":\"#423749\",\"Stage 4 - TRIP - End project close out and conclusion\":\"#0FF256\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "formatGroup": [
+        {
+          "properties": {
+            "formatGroupValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"(Blank)\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Business Plan 2025 Project\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Employee Hardware Refresh\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Observation Drone O21EX Development\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Cassowary Mobile App\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"First Class Promo Campaign\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"AA Tenant Renewal R300\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Application SaaS Migration\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Vendor Onboarding\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Global Acquisitions\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Genoa Vineyard Expansion R9000\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Resource Management Digitisation Project\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Electronic Asset Tracking System\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Mobilize Sales Team\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Recycling Improvement Project\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Mobilize Sales team with Devices - Design\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"National Archive Project Implmenetation\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Open a new office in the State of Connecticut\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Portfolio Planning 2025\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Local Sourcing Platform\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Construction of Building\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"AI Copilot Agent implementation\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Mobility Hydrogen Trains enhancements\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Transport Distribution Upgrade\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Altus Survey Project\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Fidia Feasability Study\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"Mobility Hydrogen Trains Enhancement\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1},\"AssetCore360\":{\"fontFamily\":\"Segoe UI\",\"fontSize\":12,\"bold\":false,\"italic\":false,\"underline\":false,\"casing\":\"none\",\"highlight\":\"#FFFF00\",\"opacity\":0,\"backgroundEvent\":false,\"alignment\":\"left\",\"borderEvent\":false,\"borderSize\":1}}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "cellCaption": [
+        {
+          "properties": {
+            "cellCaptionValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "events": [
+        {
+          "properties": {
+            "showAllEvents": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showWordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "persistCalendarToday": [
+        {
+          "properties": {
+            "persistedToday": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "persistCalendarView": [
+        {
+          "properties": {
+            "calendarView": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dayGridMonth'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colorSelector": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 5,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "And": {
+                        "Left": {
+                          "And": {
+                            "Left": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Name"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "'Scope Complete'"
+                                  }
+                                }
+                              }
+                            },
+                            "Right": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Start"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "datetime'2024-11-15T00:00:00'"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "Task Financials"
+                                  }
+                                },
+                                "Property": "Task Finish"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "datetime'2024-11-15T00:00:00'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Task Financials"
+                              }
+                            },
+                            "Property": "Project Name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Application SaaS Migration'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "And": {
+                        "Left": {
+                          "And": {
+                            "Left": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Name"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "'Project Kickoff'"
+                                  }
+                                }
+                              }
+                            },
+                            "Right": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Start"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "datetime'2024-09-09T00:00:00'"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "Task Financials"
+                                  }
+                                },
+                                "Property": "Task Finish"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "datetime'2024-09-09T00:00:00'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Task Financials"
+                              }
+                            },
+                            "Property": "Project Name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Application SaaS Migration'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7DF4A6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "And": {
+                        "Left": {
+                          "And": {
+                            "Left": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Name"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "'Planning Phase Complete'"
+                                  }
+                                }
+                              }
+                            },
+                            "Right": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Start"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "datetime'2025-01-21T00:00:00'"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "Task Financials"
+                                  }
+                                },
+                                "Property": "Task Finish"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "datetime'2025-01-21T00:00:00'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Task Financials"
+                              }
+                            },
+                            "Property": "Project Name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Mobilize Sales team with Devices - Design'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 6,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "And": {
+                        "Left": {
+                          "And": {
+                            "Left": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Name"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "'Due Diligence Assessment Complete'"
+                                  }
+                                }
+                              }
+                            },
+                            "Right": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Entity": "Task Financials"
+                                      }
+                                    },
+                                    "Property": "Task Start"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "datetime'2025-05-02T00:00:00'"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "Task Financials"
+                                  }
+                                },
+                                "Property": "Task Finish"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "datetime'2025-05-02T00:00:00'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Task Financials"
+                              }
+                            },
+                            "Property": "Project Name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Local Sourcing Platform'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "fonts": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "workDays": [
+        {
+          "properties": {
+            "daysOff": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Milestones'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e47abc6d1860f3c83d4b",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Task Financials"
+              }
+            },
+            "Property": "Task Finish"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ecf498f4a798a173f44b",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Task Financials"
+              }
+            },
+            "Property": "Task Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "68cf9246205c599d3703",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Task Financials"
+              }
+            },
+            "Property": "Task Start"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "de89978ce7d97a7b4a43",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Task Financials"
+              }
+            },
+            "Property": "Milestone Name"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Task Financials",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Milestone Name"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Yes'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "isHidden": true
+}

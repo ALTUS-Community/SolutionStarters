@@ -1,0 +1,296 @@
+table Assumption
+	lineageTag: 39ecf98e-5912-4091-8c5a-dac71a81a3b7
+
+	column 'Assumption Id'
+		dataType: string
+		lineageTag: f04132d2-4ed1-4a0e-ab9d-013dc860a887
+		summarizeBy: none
+		sourceColumn: sensei_assumptionid
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 210c3148-35ad-4b1e-aabf-a8672a7659fc
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		lineageTag: efc34dde-8108-42ef-80ff-552b74e0bf20
+		summarizeBy: none
+		sourceColumn: Created By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 453a7025-1834-43b2-9d8e-c3ce68a04790
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: 5f544188-e139-4f57-8d93-83481e82d646
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		isHidden
+		lineageTag: 162b8616-7026-4ba8-bfe2-9687628ed7ee
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 1937fda7-630d-42cc-a32f-1edf553cf86a
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		isHidden
+		lineageTag: 5f48f5eb-04eb-4bbd-be58-40db90199602
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OwnerId Name'
+		dataType: string
+		lineageTag: 81dd6b48-eb9d-464f-933d-5f3cfbf4abf3
+		summarizeBy: none
+		sourceColumn: OwnerId Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OwningBusinessUnit Id'
+		dataType: string
+		lineageTag: f097131c-a96d-4378-808e-81c45c5a0254
+		summarizeBy: none
+		sourceColumn: OwningBusinessUnit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		isHidden
+		lineageTag: a5ec8959-bdfc-47ad-b9e9-189e82c1877e
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		isHidden
+		lineageTag: f6bb604a-8a5c-4576-8d09-9e2d8a15106d
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning BusinessUnit Name'
+		dataType: string
+		lineageTag: 4af3a08c-a2ca-46cc-b72a-7d20a63018c6
+		summarizeBy: none
+		sourceColumn: Owning BusinessUnit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 054e4066-a3d8-4bc0-9696-b2243dcb2a03
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assumption Status'
+		dataType: string
+		lineageTag: 82366c24-db1a-4755-a16c-06e84f99d420
+		summarizeBy: none
+		sourceColumn: Assumption Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assumption Name'
+		dataType: string
+		lineageTag: 2b2c0064-e994-4abb-adab-34f7851e4b3a
+		summarizeBy: none
+		sourceColumn: Assumption Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assumption
+		dataType: string
+		lineageTag: 5de21421-8659-4eb5-9013-c075a3be5511
+		summarizeBy: none
+		sourceColumn: Assumption
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Value'
+		dataType: int64
+		formatString: 0
+		lineageTag: 23f93d65-456d-4d90-94b7-9461135ae481
+		summarizeBy: sum
+		sourceColumn: Category Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 2bd068b3-606f-4b32-b94f-c7e44d3386a2
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 9fd9b519-5afc-4f5b-96cc-6624fdf7b7d2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		isHidden
+		lineageTag: 525129fa-4bfe-4cd2-85bd-28d687bac6be
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		isHidden
+		lineageTag: f6cb365c-b9cf-4ce2-9d56-4524877e9d9c
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Portfolio
+		dataType: string
+		lineageTag: 28497193-69e4-4c0f-b425-11fe34288755
+		summarizeBy: none
+		sourceColumn: Portfolio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Program
+		dataType: string
+		lineageTag: eb0b64e2-1deb-482a-bec5-3fe9882b0bfe
+		summarizeBy: none
+		sourceColumn: Program
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Assumption = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+				    sa.sensei_assumptionid,
+				    CAST(sa.createdon AS DATE) AS [Created On],
+				    sa.createdby as [Created By],
+				    CAST(sa.modifiedon AS DATE) AS [Modified On],
+				    sa.modifiedby as [Modified By],
+				    sa.createdbyname as [Created By Name],
+				    sa.modifiedbyname as [Modified By Name],
+				    sa.ownerid as [Owner Id],
+				    sa.owneridname as [OwnerId Name],
+				    sa.owningbusinessunit AS [OwningBusinessUnit Id],
+				    sa.owninguser as [Owning User],
+				    sa.owningteam as [Owning Team],
+				    sa.owningbusinessunitname[Owning BusinessUnit Name],
+				    sa.statuscode as [Status Code],
+				    sa.statuscodename AS [Assumption Status],
+				    sa.sensei_name as [Assumption Name],
+				    sa.sensei_assumption as [Assumption],
+				    sa.sensei_category AS [Category Value],
+				    sa.sensei_categoryname as [Category Name],
+				    sa.sensei_description as [Description],
+				    sa.sensei_portfolio AS [Portfolio Id],
+				    sa.sensei_program AS [Program Id],
+				    sa.sensei_portfolioname as [Portfolio],
+				    sa.sensei_programname as [Program]
+				FROM 
+				    dbo.sensei_assumption sa
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,311 @@
+table 'Resource Assignment'
+	lineageTag: de6581da-e99f-4278-bf0a-ca0969a295a5
+
+	column 'Resource Assignment Id'
+		dataType: string
+		lineageTag: 181fceee-6cb8-4bd5-9ad5-31cbd6c61c3e
+		summarizeBy: none
+		sourceColumn: Resource Assignment Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 92642979-cf49-422c-b150-b40578082212
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: bc302da8-61de-475d-b146-bef733e77916
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 21cf4661-74d7-41a8-b76d-f91b5e38f3ce
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: ff1af0c4-6449-488d-82b8-4c6565f1dd54
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 459037b9-49be-492f-9a54-52f328e5b2c0
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 1f8bd6ae-6194-44c2-870a-c0c4da10289c
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: 89e6df6f-2884-4f6b-8a8c-1a8a7e5bbe0d
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: edcfa581-9f85-4a37-a5fa-a13dad2b851f
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: 10aa70a3-c4fa-4a95-9e18-7c12033d642a
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		lineageTag: 6f92939c-2c34-45e4-9cb0-629cee780d69
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		lineageTag: c82446e5-99d8-4f74-8bdb-d7ad55c00787
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 577640fb-53d2-415b-a9f1-f0d2559d722e
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96c47c4d-2ba3-49fd-af92-84bb3387c025
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Assignment Status'
+		dataType: string
+		lineageTag: 0d5c7ce6-49fa-45c5-8b24-ea3be224646d
+		summarizeBy: none
+		sourceColumn: Resource Assignment Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Sequence Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 40edc64e-2af7-4a38-8343-65bcbca1f0ea
+		summarizeBy: sum
+		sourceColumn: Import Sequence Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Assignment Name'
+		dataType: string
+		lineageTag: 5cc84973-9d66-474d-877a-e6b190f526f5
+		summarizeBy: none
+		sourceColumn: Resource Assignment Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Assignment Id'
+		dataType: string
+		lineageTag: 00628d4b-55a6-4e4c-a1d9-b5a1f568fabf
+		summarizeBy: none
+		sourceColumn: External Assignment Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Project Id'
+		dataType: string
+		lineageTag: db92f3e9-f3a1-4bee-97f5-3155b39837c0
+		summarizeBy: none
+		sourceColumn: External Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Resource Id'
+		dataType: string
+		lineageTag: 2ea464e5-3df5-4b2c-bfb9-ab710b5d34e8
+		summarizeBy: none
+		sourceColumn: External Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Task Id'
+		dataType: string
+		lineageTag: b0e64060-5e31-4d4d-9626-45b2db5180ee
+		summarizeBy: none
+		sourceColumn: External Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origin of Change'
+		dataType: string
+		lineageTag: b0424cc8-7b49-4d39-a6fc-f0b395973c24
+		summarizeBy: none
+		sourceColumn: Origin of Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resource
+		dataType: string
+		lineageTag: ecc32259-4df3-4810-a4a7-73854b18b702
+		summarizeBy: none
+		sourceColumn: Resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column Task
+		dataType: string
+		lineageTag: 96832971-0a1c-49f7-9ad1-21568d85fb7c
+		summarizeBy: none
+		sourceColumn: Task
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: double
+		lineageTag: 8bb57170-395b-4de7-8efc-9d0637bd2872
+		summarizeBy: sum
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is External'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 52453c27-d0f6-4fbc-bf99-b41c787541ce
+		summarizeBy: none
+		sourceColumn: Is External
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is External Name'
+		dataType: string
+		lineageTag: 2221be3d-e837-4404-95f2-f1be24c524e3
+		summarizeBy: none
+		sourceColumn: Is External Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		lineageTag: 85a24d8e-3f40-4d21-a340-4d49a41e8ced
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Name'
+		dataType: string
+		lineageTag: 60b7f47c-e0cd-482b-998f-08bdbe9efcd3
+		summarizeBy: none
+		sourceColumn: Task Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hash
+		dataType: string
+		lineageTag: 7ec8d12b-933f-4ef1-8eaa-263a16f5fb93
+		summarizeBy: none
+		sourceColumn: Hash
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Assignment' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						sensei_resourceassignmentid AS [Resource Assignment Id],
+						createdon AS [Created On],
+						createdby AS [Created By],
+						modifiedon AS [Modified On],
+						modifiedby AS [Modified By],
+						createdbyname AS [Created By Name],
+						modifiedbyname AS [Modified By Name],
+						ownerid AS [Owner Id],
+						owneridname AS [Owner Name],
+						owningbusinessunit AS [Owning Business Unit],
+						owninguser AS [Owning User],
+						owningteam AS [Owning Team],
+						owningbusinessunitname AS [Owning Business Unit Name],
+						statuscode AS [Status Code],
+						statuscodename AS [Resource Assignment Status],
+						importsequencenumber AS [Import Sequence Number],
+						sensei_name AS [Resource Assignment Name],
+						sensei_externalassignmentid AS [External Assignment Id],
+						sensei_externalprojectid AS [External Project Id],
+						sensei_externalresourceid AS [External Resource Id],
+						sensei_externaltaskid AS [External Task Id],
+						sensei_originofchange AS [Origin of Change],
+						sensei_resource AS [Resource],
+						sensei_task AS [Task],
+						sensei_unit AS [Unit],
+						sensei_isexternal AS [Is External],
+						sensei_isexternalname AS [Is External Name],
+						sensei_resourcename AS [Resource Name],
+						sensei_taskname AS [Task Name],
+						sensei_hash AS [Hash]
+				  FROM  dbo.sensei_resourceassignment
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

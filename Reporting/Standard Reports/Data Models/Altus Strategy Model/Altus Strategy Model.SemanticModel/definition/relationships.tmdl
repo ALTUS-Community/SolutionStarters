@@ -1,0 +1,237 @@
+relationship 35c29b48-af28-3b47-c8bd-c1c8179fce86
+	fromColumn: Benefits.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship e83470e3-f986-3e52-7183-a7b4c3419ffa
+	isActive: false
+	fromColumn: 'Strategic Goals'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 44d32fb0-a788-d250-7d4e-5ff1a115392e
+	isActive: false
+	fromColumn: 'Strategic Goals'.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 6b71857b-a0a4-99c3-c2fe-6444deeb9d6d
+	fromColumn: 'Prioritisation Plan'.'Prioritisation Model Id'
+	toColumn: 'Prioritisation Model'.'Prioritisation Model ID'
+
+relationship b0b376bd-eb0c-335b-cd7f-38eb37650247
+	fromColumn: 'Evaluation Criteria Strategic Goal'.'Strategic Goal ID'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+
+relationship dd2c8ca3-5094-081f-3e91-907d4b40181d
+	fromColumn: 'Strategic Goals'.'Strategic Theme Id'
+	toColumn: 'Strategic Themes'.'Strategic Theme Id'
+
+relationship f8c55712-42d3-a1f3-889e-c8a663b235d2
+	isActive: false
+	fromColumn: Benefits.'Strategic Theme Id'
+	toColumn: 'Strategic Themes'.'Strategic Theme Id'
+
+relationship 23143117-c825-f592-307c-f86b096c2174
+	fromColumn: Projects.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 58b4707f-b731-a656-e0d7-09620adacc86
+	fromColumn: Projects.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship fdf310dd-0480-93ad-96eb-41962592204b
+	fromColumn: 'Strategic Goal Projects'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship a5290f8c-8394-0c0f-0987-32b948942462
+	fromColumn: 'Strategic Goals Evaluation Initiative'.'Strategic Goal Id'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+
+relationship 093ef6f0-945f-a348-32cb-567f7dee6a53
+	fromColumn: Benefits.'Strategic Goal Id'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+
+relationship 9e5e8b38-4207-78db-d8ce-c1aee9199625
+	fromColumn: 'Initiative Evaluation Prioritisation'.'Prioritisation Model Id'
+	toColumn: 'Prioritisation Model'.'Prioritisation Model ID'
+
+relationship 88159201-9379-6da3-445c-c9a9e50a3894
+	fromColumn: 'Initiative Evaluation Prioritisation'.'Initiative Id'
+	toColumn: Initiatives.'Initiative ID'
+
+relationship 50dd1d3f-74df-10a6-16d3-27ff42aa4095
+	fromColumn: 'Initiative Evaluation Prioritisation'.'Category Id'
+	toColumn: 'Evaluation Criteria Category'.'Evaluation Criteria Category ID'
+
+relationship 0f95e737-5fd0-1812-e859-2a52c156dcc1
+	fromColumn: 'Evaluation Point'.'Evaluation Criteria Id'
+	toColumn: 'Evaluation Criteria'.'Evaluation Criteria Id'
+
+relationship cf7730c2-6bd5-b077-6fc4-82fc8c31f580
+	fromColumn: 'Evaluation Criteria Strategic Goal'.'Evaluation Criteria ID'
+	toColumn: 'Evaluation Criteria'.'Evaluation Criteria Id'
+
+relationship 8ef62348-094c-858f-1568-e0f9786c2005
+	fromColumn: 'Prioritisation Evaluation Criteria'.'Evaluation Criteria Id'
+	toColumn: 'Evaluation Criteria'.'Evaluation Criteria Id'
+
+relationship f73c843b-c0ec-bb85-c474-1e296ea6b8cd
+	fromColumn: 'Prioritisation Evaluation Criteria'.'Prioritisation Model Id'
+	toColumn: 'Prioritisation Model'.'Prioritisation Model ID'
+
+relationship b1fb74a3-899b-cf63-2080-6c60a7246f31
+	fromColumn: 'Initiative Evaluation Point'.'Evaluation Point Id'
+	toColumn: 'Evaluation Point'.'Evaluation Point ID'
+
+relationship c7e28914-9457-81dc-fe42-5e4fd2ae9c90
+	fromColumn: Initiatives.'Project id'
+	toColumn: Projects.'Project Id'
+
+relationship 672f8399-11e6-642c-778b-adb609420483
+	fromColumn: 'Prioritisation Plan'.'Initiative Id'
+	toColumn: Initiatives.'Initiative ID'
+
+relationship 52061014-4ab9-f902-ccf4-e1d70afe3062
+	fromColumn: Initiatives.'Proposal Id'
+	toColumn: Proposals.'Proposal ID'
+
+relationship cb8e51b0-e4f4-811c-ab13-7c4e5d5b72c2
+	fromColumn: 'Initiative Evaluation Point'.'Initiative id'
+	toColumn: Initiatives.'Initiative ID'
+
+relationship 38e79abf-318d-5c40-4b70-9cc7c3f7dd91
+	fromColumn: 'Strategic Goal Portfolio'.'Strategic Goal Id'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+
+relationship 6dfb5545-2159-c601-7709-3a0c75d4baf1
+	fromColumn: 'Strategic Goal Portfolio'.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 7e71adec-c035-66aa-df6b-29b5b8d7a070
+	fromColumn: 'Strategic Goal Projects'.'Strategic Goal Id'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+
+relationship db489e6a-3d08-300f-9f6d-a206d5b7f752
+	fromColumn: 'Strategic Goal Programs'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 1d9a0528-5e99-06b1-c021-91d2b230577e
+	fromColumn: 'Strategic Goal Programs'.'Strategic Goal Id'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+
+relationship 09213095-519e-0c45-00d3-909705c0a372
+	fromColumn: 'Evaluation Criteria'.'Category Id'
+	toColumn: 'Evaluation Criteria Category'.'Evaluation Criteria Category ID'
+
+relationship 47ed06e3-9186-f583-9302-7581cca5ff64
+	fromColumn: 'Financial Transaction'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship 8359f437-ecbb-daa5-d1b8-b97dddb20d96
+	fromColumn: 'Financial Transaction'.'Financial Item Id'
+	toColumn: 'Financial Item'.'Financial Item Id'
+
+relationship be009e91-b64d-fc54-33d0-632e28fb86a1
+	fromColumn: 'Financial Item'.'Financial Category'
+	toColumn: 'Financial Category'.'Financial Category id'
+
+relationship 0c11471a-b9d5-fc09-99a6-74d24c423f17
+	fromColumn: 'Strategic Goals Evaluation Initiative'.'Idea Id'
+	toColumn: Ideas.'Idea ID'
+
+relationship a45f298a-28dc-34a0-9ca5-049eb87cd8bb
+	fromColumn: 'Strategic Goals Evaluation Initiative'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship 1595f967-72f1-d1de-064e-0934f04c8eb1
+	fromColumn: 'Strategic Goals Evaluation Initiative'.'Proposal Id'
+	toColumn: Proposals.'Proposal ID'
+
+relationship 2d7e5259-5148-751e-1450-2ffc3ae62d56
+	fromColumn: 'Benefit Output'.'Benefit Id'
+	toColumn: Benefits.'Benefit Id'
+
+relationship abd08177-3dd0-a7d4-5f75-6d6e9de09a0f
+	fromColumn: 'Benefit Tracking'.'Benefit Id'
+	toColumn: Benefits.'Benefit Id'
+
+relationship cc293574-b43b-2f23-2bda-3fe9f060bf76
+	fromColumn: 'Benefit Outcome'.'Benefit Id'
+	toColumn: Benefits.'Benefit Id'
+
+relationship 56a04303-2366-c1d4-9dc9-4fdf042aee80
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Benefit Process'.'Benefit Id'
+	toColumn: Benefits.'Benefit Id'
+
+relationship f4c47311-35ef-bfc9-c56d-1d741b220d0d
+	fromColumn: Scenario.sensei_optimisationplan
+	toColumn: 'Optimisation Plan'.'Optimisation Plan Id'
+
+relationship b9e4e419-9fe6-cc99-5573-d4814e82109e
+	fromColumn: Scenario.'Initiative Id'
+	toColumn: Initiatives.'Initiative ID'
+
+relationship 103c49c2-ae9b-6f8e-a482-65ed15fb8be5
+	fromColumn: 'Status Updates'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship 2c11ccca-91df-857d-a0c6-d25b41882b6c
+	isActive: false
+	fromColumn: 'Financial Transaction'.'Financial Transaction Date'
+	toColumn: Date.'Calendar Date'
+
+relationship 40c9cec9-ffba-2101-7409-2143599e7984
+	isActive: false
+	fromColumn: 'Benefit Tracking'.'Benefit Date'
+	toColumn: Date.'Calendar Date'
+
+relationship 5ae2233e-17fb-435e-7c82-b407d673fdfd
+	fromColumn: 'Timesheet Info'.'Bookable Resource Id'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 66f167ee-96e0-4a55-9621-4d179466e87a
+	fromColumn: 'Resource Capacity'.'Bookable Resource Id'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship bf0124c0-7f69-320c-77f3-94c105e07f9d
+	fromColumn: 'Resource Requests'.'Bookable ResourceId'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 21c281c1-c7d1-fbae-1e60-f5049dd08f94
+	isActive: false
+	fromColumn: 'Resource Requests'.Date
+	toColumn: Date.'Calendar Date'
+
+relationship d0a865af-c974-a56a-c772-7c33354f3182
+	fromColumn: 'Resource Requests'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship 576fe175-0f05-7f66-c4e4-33bc6241efdc
+	fromColumn: 'Resource Capacity'.'Resource Capacity Date'
+	toColumn: Date.'Calendar Date'
+
+relationship 60dd7238-f7e0-28bd-398b-69b4fef0f455
+	isActive: false
+	fromColumn: 'Timesheet Info'.Date
+	toColumn: Date.'Calendar Date'
+
+relationship 6bf5a121-3419-b709-bff5-073d079ba379
+	isActive: false
+	fromColumn: 'Timesheet Info'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship 446d645e-d624-1fe0-60d8-71d08343786d
+	isActive: false
+	fromColumn: Projects.'Project Start Date'
+	toColumn: Date.'Calendar Date'
+
+relationship d075eeac-c868-cc1d-b0c6-cd73164c7f4e
+	isActive: false
+	fromColumn: Projects.'Target Finish Date'
+	toColumn: Date.'Calendar Date'
+
+relationship f23fb7e1-c540-2b01-d288-df58fb584da4
+	isActive: false
+	fromColumn: Projects.'Primary Goal Id'
+	toColumn: 'Strategic Goals'.'Strategic Goal Id'
+

@@ -1,0 +1,427 @@
+table Initiatives
+	lineageTag: 24dcd66d-6b1a-4851-811d-b52d9157c8be
+
+	column 'Initiative ID'
+		dataType: string
+		lineageTag: 82372ef2-8276-4e28-9179-b5e2705ff3aa
+		summarizeBy: none
+		sourceColumn: Initiative ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: f2289c9e-ab67-4791-b8b5-a3dac26ecdcd
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdby
+		dataType: string
+		isHidden
+		lineageTag: 8e32d2cf-b58f-4a92-b91d-298d2bd8b252
+		summarizeBy: none
+		sourceColumn: createdby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 7e352f13-c900-4100-bc23-a3d00d10b367
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedby
+		dataType: string
+		isHidden
+		lineageTag: f9b1badd-2763-434a-a790-fdeeb0abd1ef
+		summarizeBy: none
+		sourceColumn: modifiedby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfby
+		dataType: string
+		isHidden
+		lineageTag: 0e9e4ad7-4315-4fc1-8bc5-9430afdb9115
+		summarizeBy: none
+		sourceColumn: createdonbehalfby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfby
+		dataType: string
+		isHidden
+		lineageTag: 6f450344-655b-4e4a-947c-3fd39498ec29
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: b287fdd3-5a76-4a07-8af7-41c1022a2273
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 5a95805b-89af-4cb5-81a6-c6b01b515992
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		isHidden
+		lineageTag: 7b067910-e68b-4862-bbbe-7c04672a89a2
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: c6d07b54-acb9-46f1-b9e5-fb24a0e4549f
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		isHidden
+		lineageTag: e5d10251-00f0-44bb-8639-bb9b4bc02b53
+		summarizeBy: none
+		sourceColumn: owningbusinessunit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguser
+		dataType: string
+		isHidden
+		lineageTag: 3b4e9d2c-2c0b-4f2f-80ae-bb1555dd2239
+		summarizeBy: none
+		sourceColumn: owninguser
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteam
+		dataType: string
+		isHidden
+		lineageTag: e7643fe4-6e24-42b6-87f5-71d749f84982
+		summarizeBy: none
+		sourceColumn: owningteam
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		isHidden
+		lineageTag: 27a1c69f-bd6d-4fcd-894a-ed9df09af92b
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e38d5b3-4e6b-439c-8b31-a0ad91bcc8e9
+		summarizeBy: sum
+		sourceColumn: statecode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statecodename
+		dataType: string
+		isHidden
+		lineageTag: f520df43-425b-43bd-9cf2-53a81d5fa79a
+		summarizeBy: none
+		sourceColumn: statecodename
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3bc48c59-4529-4bd2-a3a1-e416473f2d32
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Status'
+		dataType: string
+		lineageTag: 8c7a48fc-b088-4975-9d4b-4f49b38ca221
+		summarizeBy: none
+		sourceColumn: Initiative Status
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Name'
+		dataType: string
+		lineageTag: b1e58947-683d-48c1-9428-a6b32fa36ee3
+		summarizeBy: none
+		sourceColumn: Initiative Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom Points'
+		dataType: double
+		lineageTag: c3cfed3f-794c-4499-bad5-7334551c9d3c
+		summarizeBy: none
+		sourceColumn: sensei_custompoints
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column formupdatedtoken
+		dataType: string
+		isHidden
+		lineageTag: 147b3e95-2a58-49d5-a93d-536318804823
+		summarizeBy: none
+		sourceColumn: sensei_formupdatedtoken
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Idea Id'
+		dataType: string
+		lineageTag: e0aaf42c-c64e-48be-96db-ebea4726274d
+		summarizeBy: none
+		sourceColumn: Idea Id
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column JSON
+		dataType: string
+		isHidden
+		lineageTag: c64f22e8-86d2-4a77-b948-747f57bd6374
+		summarizeBy: none
+		sourceColumn: sensei_json
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project id'
+		dataType: string
+		isHidden
+		lineageTag: 629041ff-9a3a-4c82-bd21-6755daf7f4cb
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposal Id'
+		dataType: string
+		isHidden
+		lineageTag: dcf55331-a7c9-4e39-b2c4-668f47a42b6b
+		summarizeBy: none
+		sourceColumn: Proposal Id
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Type'
+		dataType: string
+		lineageTag: cf0d6ab2-4a04-4a22-88e2-ed234f89f45a
+		summarizeBy: none
+		sourceColumn: Initiative Type
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Idea Name'
+		dataType: string
+		lineageTag: a2d158c0-2f1d-4c31-b276-dc6aea935e29
+		summarizeBy: none
+		sourceColumn: sensei_ideaname
+
+		changedProperty = IsHidden
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 65c9a5cc-68c8-4099-bf09-bf39a66707b0
+		summarizeBy: none
+		sourceColumn: sensei_projectname
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposal Name'
+		dataType: string
+		lineageTag: 7bb11447-0eb0-4a04-836d-19bb0d1e90a2
+		summarizeBy: none
+		sourceColumn: sensei_proposalname
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Initiatives = m
+		mode: import
+		source =
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties = false]),
+				
+				    // Access the specific table
+				    RawTable = Dataverse{[Name = "sensei_initiative", Schema = "dbo"]}[Data],
+				
+				    // Buffer the table to disable query folding
+				    BufferedTable = Table.Buffer(RawTable),
+				
+				    // Select relevant columns
+				    #"Selected Columns" = Table.SelectColumns(BufferedTable, {
+				        "sensei_initiativeid",
+				        "createdon",
+				        "createdby",
+				        "modifiedon",
+				        "modifiedby",
+				        "createdonbehalfby",
+				        "modifiedonbehalfby",
+				        "createdbyname",
+				        "modifiedbyname",
+				        "ownerid",
+				        "owneridname",
+				        "owningbusinessunit",
+				        "owninguser",
+				        "owningteam",
+				        "owningbusinessunitname",
+				        "statecode",
+				        "statecodename",
+				        "statuscode",
+				        "statuscodename",
+				        "sensei_name",
+				        "sensei_custompoints",
+				        "sensei_formupdatedtoken",
+				        "sensei_idea",
+				        "sensei_json",
+				        "sensei_project",
+				        "sensei_proposal",
+				        "sensei_type",
+				        "sensei_ideaname",
+				        "sensei_projectname",
+				        "sensei_proposalname"
+				    }),
+				
+				    // First round of renames
+				    #"Renamed Columns" = Table.RenameColumns(#"Selected Columns", {
+				        {"sensei_initiativeid", "Initiative ID"},
+				        {"sensei_project", "Project Id"},
+				        {"sensei_proposal", "Proposal Id"},
+				        {"sensei_idea", "Idea Id"}
+				    }),
+				
+				    // Filter rows (no-op filter to keep structure matching original)
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each true),
+				
+				    // Second round of renames
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows", {
+				        {"sensei_name", "Initiative Name"},
+				        {"statuscodename", "Initiatives Status"},
+				        {"sensei_type", "Initiative Type"}
+				    }),
+				
+				    // Uppercase the Initiative ID
+				    #"Uppercased Text" = Table.TransformColumns(#"Renamed Columns1", {
+				        {"Initiative ID", Text.Upper, type text}
+				    }),
+				
+				    // Final rename
+				    #"Renamed Columns2" = Table.RenameColumns(#"Uppercased Text", {
+				        {"Initiatives Status", "Initiative Status"}
+				    })
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

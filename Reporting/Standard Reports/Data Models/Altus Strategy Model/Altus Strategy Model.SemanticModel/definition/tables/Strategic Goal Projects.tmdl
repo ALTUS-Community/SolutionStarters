@@ -1,0 +1,172 @@
+table 'Strategic Goal Projects'
+	lineageTag: 9a21be26-513b-4c0f-8af0-c506d62b44c1
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: ab4c1039-d284-4086-b10e-cba6d2cc5f75
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 27026ac6-839a-4ac7-abb9-2cd4ccb541ad
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13af3a11-d687-4ea1-81f9-5ef3549e5955
+		summarizeBy: none
+		sourceColumn: Project Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Type'
+		dataType: string
+		lineageTag: 083db34e-3a22-45b8-ac7b-9c11e82ee021
+		summarizeBy: none
+		sourceColumn: Project Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: bd26a091-9868-4812-b2e3-a004c111b905
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name'
+		dataType: string
+		lineageTag: 7f87b683-f6d4-4eb3-b7ec-cab4bf56be8a
+		summarizeBy: none
+		sourceColumn: Strategic Goal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: 3a44e66c-7487-4f2f-9a77-5d70cd66611a
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: aa08b251-4c6d-441f-8b9e-7c7d400fe53e
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'strategicgoal projectid'
+		dataType: string
+		isHidden
+		lineageTag: 006e1861-08ad-4956-b501-b29070e8dc2f
+		summarizeBy: none
+		sourceColumn: strategicgoal projectid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Id'
+		dataType: string
+		lineageTag: 616a265d-a012-4be4-b6b8-d4f053e202f2
+		summarizeBy: none
+		sourceColumn: Strategic Goal Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Baselined'
+		dataType: string
+		lineageTag: 6a516c4d-8b5b-4de7-ab37-cc70e0952cf5
+		summarizeBy: none
+		sourceColumn: Is Baselined
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager'
+		dataType: string
+		lineageTag: 9d7558ac-cfd7-4a9d-8864-ca38bd208a13
+		summarizeBy: none
+		sourceColumn: Project Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Finish'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f455afd4-108b-42e4-a599-847cd9e2a819
+		summarizeBy: none
+		sourceColumn: Project Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sponsor
+		dataType: string
+		lineageTag: c56eaf39-86a8-40d2-b408-4e6817e372b3
+		summarizeBy: none
+		sourceColumn: Sponsor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Goal Projects' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				        SELECT
+				    ssp.sensei_projectid AS [sensei_projectid],
+				    ssp.sensei_sensei_strategicgoal_sensei_projectid AS [strategicgoal projectid],
+				    ssp.sensei_strategicgoalid AS [Strategic Goal Id],
+				    p.[sensei_departmentname] as [Department Name],
+				    p.[sensei_isbaselinedname] AS [Is Baselined],
+				    p.[sensei_portfolioname] as [Portfolio Name],
+				    p.[sensei_programname] as [Program Name],
+				    p.[sensei_projectmanagername] AS [Project Manager],
+				    p.[sensei_name] as [Project Name],
+				    p.[sensei_projectfinishdateonly] AS [Project Finish],
+				    p.[sensei_projectstart] AS [Project Start Date],
+				    p.[sensei_projecttypename] as [Project Type],
+				    p.[sensei_sponsorname] AS [Sponsor],
+				    sg.[sensei_name] as [Strategic Goal Name]
+				    
+				FROM
+				    sensei_sensei_strategicgoal_sensei_project AS ssp
+				LEFT JOIN
+				    sensei_project AS p
+				    ON ssp.sensei_projectid = p.[sensei_projectid]
+				LEFT JOIN
+				    [sensei_strategicgoal] AS sg
+				    ON ssp.sensei_strategicgoalid = sg.[sensei_strategicgoalid]
+				
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"sensei_projectid", "Project Id"}})
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

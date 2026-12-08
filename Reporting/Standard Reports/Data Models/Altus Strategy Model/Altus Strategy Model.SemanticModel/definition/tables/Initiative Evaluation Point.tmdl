@@ -1,0 +1,313 @@
+table 'Initiative Evaluation Point'
+	lineageTag: 4a9b4204-f7d9-4516-89e2-fae613a529a3
+
+	column 'Initiative Evaluation Point Id'
+		dataType: string
+		lineageTag: 2ecfe9f3-e4c2-4562-8901-a20be45c5896
+		summarizeBy: none
+		sourceColumn: Initiative Evaluation Point ID
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 17b120cb-2be8-45f9-a42c-092ce42cac39
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdby
+		dataType: string
+		isHidden
+		lineageTag: c231e21d-f82b-41fd-8392-8a9397b8face
+		summarizeBy: none
+		sourceColumn: createdby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 70a9841e-2797-4212-b5fb-6acbbe642ff6
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedby
+		dataType: string
+		isHidden
+		lineageTag: 81257723-8643-49fc-961b-c1bcbf317434
+		summarizeBy: none
+		sourceColumn: modifiedby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 14a10e61-b9c7-480c-9757-b07db6b823c3
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		isHidden
+		lineageTag: ce8cd660-9b95-4276-9b16-b176f76eb5b3
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		isHidden
+		lineageTag: 92617faf-384f-4bc7-889b-2198eb2c61b0
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		isHidden
+		lineageTag: cc47c184-c0bc-4c4c-8b4e-7bfbd835cc11
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		isHidden
+		lineageTag: fbf62edd-4c0d-495a-a18b-8b34ad97c20f
+		summarizeBy: none
+		sourceColumn: owningbusinessunit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguser
+		dataType: string
+		isHidden
+		lineageTag: 00bddb9e-b973-4a4c-ac25-d5c7b3b9d4db
+		summarizeBy: none
+		sourceColumn: owninguser
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteam
+		dataType: string
+		isHidden
+		lineageTag: 01c8e14e-2eb7-4c53-8cc7-5781ee4e4267
+		summarizeBy: none
+		sourceColumn: owningteam
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		lineageTag: cfc5d67a-ccdd-4629-af96-11a600ebb09d
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c072af93-c399-4b2b-a60f-ecf60069c6d1
+		summarizeBy: sum
+		sourceColumn: statecode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c2e9e54-4d6f-4b65-b89b-e5cc11989a26
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IEP Status'
+		dataType: string
+		lineageTag: 1e17384e-afd2-4afa-9a73-c0fe35c9c871
+		summarizeBy: none
+		sourceColumn: IEP Status
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative EP Name'
+		dataType: string
+		lineageTag: 5e2e0528-95b6-4460-88fa-a75943c89139
+		summarizeBy: none
+		sourceColumn: Initiative EP Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Id'
+		dataType: string
+		isHidden
+		lineageTag: 609da01a-3bfc-4d28-a004-0fee10d94814
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Id
+
+		changedProperty = IsHidden
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Point Id'
+		dataType: string
+		isHidden
+		lineageTag: 50bc0f6e-2b49-46b0-8dd0-79f53dbf0848
+		summarizeBy: none
+		sourceColumn: Evaluation Point Id
+
+		changedProperty = IsHidden
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative id'
+		dataType: string
+		isHidden
+		lineageTag: f4e08298-029a-4a99-bb51-e94e750a143f
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Name'
+		dataType: string
+		lineageTag: 6f8cc4c5-6630-4fd2-9bee-a7c95a8cbcb5
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Point Name'
+		dataType: string
+		lineageTag: 209171e8-65ac-4bc9-974e-dc1b23df379e
+		summarizeBy: none
+		sourceColumn: Evaluation Point Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Name'
+		dataType: string
+		lineageTag: 507351a8-df4c-4680-bb85-8af60caf5816
+		summarizeBy: none
+		sourceColumn: Initiative Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Initiative Evaluation Point' = m
+		mode: import
+		source =
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties = false]),
+				
+				    // Access the specific table
+				    RawTable = Dataverse{[Name = "sensei_initiativeevaluationpoint", Schema = "dbo"]}[Data],
+				
+				    // Buffer the table to disable query folding
+				    BufferedTable = Table.Buffer(RawTable),
+				
+				    // Select and rename necessary columns
+				    #"Selected Columns" = Table.SelectColumns(BufferedTable, {
+				        "sensei_initiativeevaluationpointid",
+				        "createdon",
+				        "createdby",
+				        "modifiedon",
+				        "modifiedby",
+				        "createdbyname",
+				        "modifiedbyname",
+				        "ownerid",
+				        "owneridname",
+				        "owningbusinessunit",
+				        "owninguser",
+				        "owningteam",
+				        "owningbusinessunitname",
+				        "statecode",
+				        "statecodename",
+				        "statuscode",
+				        "statuscodename",
+				        "sensei_name",
+				        "sensei_evaluationcriteria",
+				        "sensei_evaluationpoint",
+				        "sensei_initiative",
+				        "sensei_evaluationcriterianame",
+				        "sensei_evaluationpointname",
+				        "sensei_initiativename"
+				    }),
+				
+				    // Rename columns to match the desired output
+				    #"Renamed Columns" = Table.RenameColumns(#"Selected Columns",{{"sensei_initiativeevaluationpointid", "Initiative Evaluation Point ID"}, {"sensei_evaluationcriteria", "Evaluation Criteria Id"}, {"sensei_evaluationpoint", "Evaluation Point Id"}, {"sensei_initiative", "Initiative Id"}, {"sensei_name", "Initiative EP Name"}, {"statuscodename", "IEP Status"}, {"sensei_evaluationcriterianame", "Evaluation Criteria Name"}, {"sensei_evaluationpointname", "Evaluation Point Name"}, {"sensei_initiativename", "Initiative Name"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"statecodename"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

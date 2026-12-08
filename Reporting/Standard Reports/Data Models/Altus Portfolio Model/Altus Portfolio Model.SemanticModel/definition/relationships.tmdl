@@ -1,0 +1,348 @@
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a01
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Resource Assignment'.Task
+	toColumn: Tasks.'Task Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a02
+	fromColumn: Resources.User
+	toColumn: User.'System User Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a03
+	fromColumn: Risks.'Assigned To'
+	toColumn: User.'System User Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a04
+	fromColumn: Issues.'Assigned To'
+	toColumn: User.'System User Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a05
+	fromColumn: Decisions.'Assigned To'
+	toColumn: User.'System User Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a06
+	fromColumn: 'Change Requests'.'Assigned To'
+	toColumn: User.'System User Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a07
+	fromColumn: Deliverables.'Assigned To'
+	toColumn: User.'System User Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a08
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Work Task Status'.'Task Id'
+	toColumn: Tasks.'Task Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a09
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Work Risk KPI'.'Risk Id'
+	toColumn: Risks.'Risk Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a0a
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Work Issue KPI'.'Issue Id'
+	toColumn: Issues.'Issue Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a0b
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Work Decision KPI'.'Decision Id'
+	toColumn: Decisions.'Decision Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a0c
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Work Change Request KPI'.'Change Request Id'
+	toColumn: 'Change Requests'.'Change Request Id'
+
+relationship 3b7d9a10-6c2e-4f58-9a41-7e5c1d2f8a0d
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Work Deliverable KPI'.'Deliverable Id'
+	toColumn: Deliverables.'Deliverable Id'
+
+relationship 8e1411fd-7a80-978a-721a-19fda7b55c9f
+	fromColumn: 'Task Baseline'.'Baseline Id'
+	toColumn: Baseline.'Baseline Id'
+
+relationship 8223c8f9-2919-a616-ca7a-d5a40636f93e
+	fromColumn: 'Financial Transaction'.'Financial Transaction Date'
+	toColumn: Date.'Calendar Date'
+
+relationship 292b0917-f814-9575-27aa-fb515f33d92d
+	fromColumn: 'Financial Transaction'.'Financial Item Id'
+	toColumn: 'Financial Item'.'Financial Item Id'
+
+relationship 3e0c983d-18a2-4f85-c579-191b8e3b4823
+	fromColumn: 'Financial Item'.'Financial Category'
+	toColumn: 'Financial Category'.'Financial Category id'
+
+relationship 03bf2058-7e48-d925-8653-cd90b991369a
+	fromColumn: 'Status Updates'.'Status Date'
+	toColumn: Date.'Calendar Date'
+
+relationship 2d400336-d910-9aef-728b-db985ca7ce84
+	fromColumn: Assumption.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 714c0aca-39f2-39b0-f9a4-4cabdd0d4bfc
+	fromColumn: Benefits.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 2607fa5f-74bc-058d-a8b8-06ce142946a5
+	fromColumn: Constraints.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 9fbcbe2c-9054-ef5a-6835-ceadf53f0d2e
+	fromColumn: 'Key Dates'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship ff63ec92-75d6-e689-fc82-0e61e92fa43f
+	fromColumn: 'Lesson Learned'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 0466d753-742d-5a71-c052-eee2c707a76e
+	fromColumn: Stakeholders.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship c8f5ba89-8ae0-e132-abff-c71005951083
+	fromColumn: 'Status Updates'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship e83470e3-f986-3e52-7183-a7b4c3419ffa
+	fromColumn: 'Strategic Goal'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 3927b3e5-d4ca-ae5d-816a-5565477e3214
+	fromColumn: Assumption.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 3d10316f-f4c9-8f07-04ec-afc1e427903a
+	fromColumn: Benefits.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 265dc130-cf5b-00ab-8358-93713a9cdf83
+	fromColumn: Constraints.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 6d5c5a21-59fc-9cb7-bbf3-60528947d857
+	fromColumn: Deliverables.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 0150d848-2a94-bc20-a859-4bc0f3efa752
+	fromColumn: Issues.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 5b0769c5-bd43-3e1d-152d-e8ae8d02e319
+	fromColumn: 'Key Dates'.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship bf3b2857-48d8-28af-ad9a-599d9fb6237a
+	fromColumn: 'Lesson Learned'.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 51c7f5ee-daaa-e8f6-4615-38b8d9d73493
+	isActive: false
+	fromColumn: Programs.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 44d32fb0-a788-d250-7d4e-5ff1a115392e
+	fromColumn: 'Strategic Goal'.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 39c285c2-0f09-57c3-121e-9ae0d46170d5
+	fromColumn: Stakeholders.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 2fc1cc38-3567-4dcb-d628-55d01cd580ed
+	fromColumn: Project.'Owning Business Unit Id'
+	toColumn: 'Business Unit'.'Business Unit Id'
+
+relationship f214efb7-31d6-7a76-c92f-82cf9475ca5e
+	isActive: false
+	fromColumn: 'Project Financials'.'Owning Business Unit Id'
+	toColumn: 'Business Unit'.'Business Unit Id'
+
+relationship 2019f823-49b8-038a-258e-dcd5ed379ade
+	isActive: false
+	fromColumn: 'Strategic Themes'.'Owning Business Unit'
+	toColumn: 'Business Unit'.'Business Unit Id'
+
+relationship 26ce5f85-4cb4-90b8-df49-c68934b89373
+	isActive: false
+	fromColumn: User.'Business Unit Id'
+	toColumn: 'Business Unit'.'Business Unit Id'
+
+relationship b8b686b8-fc30-3988-c6c5-ef2fc2fa576e
+	fromColumn: Project.'Reporting Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship bf041503-edb4-2598-e749-d9c17da4ef2c
+	fromColumn: Project.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship 7d714d6a-668b-0ae5-ca31-796dfddb5896
+	fromColumn: Risks.RiskMatrixScore
+	toColumn: 'Risk Score Filter'.RiskMatrixScore
+
+relationship b1564894-18da-89e8-6e86-d83894b321f8
+	fromColumn: 'Resource Requests'.'Bookable ResourceId'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship c866488c-fad1-33c8-c3e3-c977b915120c
+	fromColumn: 'Resource Capacity'.'Bookable Resource Id'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 7eca3698-a6e7-2795-fc86-31bdf174aa97
+	fromColumn: 'Resource Assignment'.Resource
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 5807a347-21f4-49aa-1452-a977a12b8072
+	fromColumn: 'Resource Requests'.Date
+	toColumn: Date.'Calendar Date'
+
+relationship 33cca13f-7dc8-6c9b-d1e8-adb5156f67a2
+	fromColumn: 'Resource Capacity'.'Resource Capacity Date'
+	toColumn: Date.'Calendar Date'
+
+relationship edd42400-4785-9fdb-08c1-9e45d4c0b3c5
+	fromColumn: 'Resource Assignment'.'Owning Business Unit'
+	toColumn: 'Business Unit'.'Business Unit Id'
+
+relationship 30d9f89d-9eed-81ed-55ae-7d934d5c70dc
+	fromColumn: Issues.ProgramId_Resolved
+	toColumn: Programs.'Program Id'
+
+relationship 7ed9c62f-a7e5-59b6-09a1-200fcbe33fec
+	fromColumn: Risks.ProgramId_Resolved
+	toColumn: Programs.'Program Id'
+
+relationship 321c4ee2-8afa-54ed-7de8-4c90dc0971cb
+	fromColumn: 'Change Requests'.ProgramId_Resolved
+	toColumn: Programs.'Program Id'
+
+relationship a2d73705-18d0-8eed-2ba6-2769a69c3fb2
+	fromColumn: Deliverables.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship ba1d9cc3-35ce-5cb3-0e83-c32d82b5eda8
+	fromColumn: Decisions.ProgramId_Resolved
+	toColumn: Programs.'Program Id'
+
+relationship d85d09f8-3b6e-539a-b324-5e65d9a20936
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Financial Transaction'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship c22520ac-748d-8b0d-eb28-0e8187299483
+	crossFilteringBehavior: bothDirections
+	fromColumn: Project.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 7ef606ac-8f8f-be96-2bf9-5920923cd11b
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Project Financials'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship b9b9e420-88e0-75f1-216e-68806f08a405
+	fromColumn: 'Status Updates'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 43c69e6c-49ba-6c00-6d79-c1602d7fcd18
+	fromColumn: 'Change Requests'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship d94fea5c-2306-15b1-010f-82df88e33037
+	fromColumn: Deliverables.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 3d19c02b-4459-f53e-381d-9e12dbbe14bd
+	fromColumn: Issues.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 56cf3e6d-8d15-2978-4685-49ac5ba901b0
+	fromColumn: 'Key Dates'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 161a7677-d5e6-7aa3-c1e7-daaa84bc6d83
+	fromColumn: 'Lesson Learned'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 1c3e56cd-a6e8-f444-70aa-e9d5e1f570dd
+	fromColumn: 'Task Financials'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 2abcb4a9-4ab5-b6dc-0071-0654737da6fa
+	fromColumn: Tasks.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 2b59d3c4-686d-8cf1-7700-48da37593b81
+	fromColumn: 'Resource Requests'.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 81709ed3-2188-2c0e-81de-971e80460b3b
+	fromColumn: 'Predecessor Dependency'.'Project id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 7f965ce8-87ea-5132-d6bf-c084c673aa40
+	fromColumn: Baseline.'Project Id'
+	toColumn: Project.'Project Id'
+
+relationship 60d8e6eb-0b0a-3a26-c185-438e17bbc5f9
+	fromColumn: 'Successor Dependency'.'Project id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship 96e25eb8-0d0a-1903-4b27-49d56508b1f0
+	fromColumn: Benefits.'Project Id'
+	toColumn: ProjectBridge.'Project Id'
+
+relationship a9989e9a-7599-4a97-dafb-dbfee6aa08b2
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Project.'Project Id'
+	toColumn: 'Project Stages'.'Project Id'
+
+relationship 96090c2a-08f9-744c-9e84-fd0c67e24a9b
+	fromColumn: Risks.PortfolioId_Resolved
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship d67a3fce-b0ba-9ebd-22fa-df7b6c8fd590
+	fromColumn: Risks.ProjectId_Resolved
+	toColumn: ProjectBridge.'Project Id'
+
+relationship ea373549-ffe4-0fb1-19cd-35f8a4e5ec19
+	fromColumn: 'Change Requests'.PortfolioId_Resolved
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship e24ffaac-ceff-f2de-1746-a665360b1ff4
+	fromColumn: Decisions.PortfolioId_Resolved
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship f1395b85-bc96-8f85-88f2-5d67b64a2bd2
+	fromColumn: Decisions.ProjectId_Resolved
+	toColumn: ProjectBridge.'Project Id'
+
+relationship e8bc88c8-1eb2-9e62-b028-d68020bff9bb
+	fromColumn: Risks.Likelihood
+	toColumn: 'Risks Likelihood'.'Likelihood Id'
+
+relationship 9a332fc1-3e94-ddb6-c883-c7c92ea5e14c
+	fromColumn: Risks.Consequence
+	toColumn: 'Risks Consequence'.'Consequence Id'
+
+relationship 5f0f8a52-3c1e-4c5e-9d47-6a1b7a3c2e01
+	crossFilteringBehavior: bothDirections
+	fromColumn: Ideas.'Related Challenge Id'
+	toColumn: Challenge.'Challenge Id'
+
+relationship 5f0f8a52-3c1e-4c5e-9d47-6a1b7a3c2e02
+	fromColumn: Challenge.'Strategic Theme Id'
+	toColumn: 'Strategic Themes'.'Strategic Theme Id'
+
+relationship 5f0f8a52-3c1e-4c5e-9d47-6a1b7a3c2e03
+	fromCardinality: one
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Idea Links'.'Idea Id'
+	toColumn: Ideas.'Idea Id'

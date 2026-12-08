@@ -1,0 +1,45 @@
+table 'Resources Slicer'
+
+	column 'Resources Slicer'
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Resources Slicer Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Resources Slicer Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resources Slicer Fields'
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Resources Slicer Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resources Slicer Order'
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resources Slicer' = calculated
+		mode: import
+		source =
+				{
+				    ("Committed Hrs", NAMEOF('Measure'[Committed Hrs per Goal]), 0),
+				    ("Draft Hrs", NAMEOF('Measure'[Draft Hrs per Goal]), 1),
+				    ("Proposed Hrs", NAMEOF('Measure'[Proposed Hrs per Goal]), 2)
+				}
+
+	annotation PBI_Id = 48c2f85005df4d12b5361b7789adfad0
+

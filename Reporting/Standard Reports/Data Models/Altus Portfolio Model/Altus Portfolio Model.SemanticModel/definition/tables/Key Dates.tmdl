@@ -1,0 +1,283 @@
+table 'Key Dates'
+	lineageTag: ea518e46-d6a0-4875-8766-182ad04672ca
+
+	column 'Key Date Id'
+		dataType: string
+		lineageTag: e34bdfac-2676-429d-a45e-58c1dfeebbab
+		summarizeBy: none
+		sourceColumn: Key Date Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 639cc16e-a328-42bc-9230-3bb4c4598e99
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		lineageTag: 2c954735-04f5-4644-8c0b-7aa71950f7ef
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: ce30abd5-e8bb-4cdc-bb26-15de68b3ca00
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: 29cfa6a0-d9d8-4c20-b945-d79339bc6cda
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 418725ff-132a-43d6-a7fb-a9f340d52b7a
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 0f147247-3849-4f3e-9f4a-c8f75958b918
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: d056902f-4fe8-4280-98b9-6a1aeab3ede5
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 76e86d6a-a25e-4e0b-8bd3-5e690bc22ef0
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Id'
+		dataType: string
+		lineageTag: fdfdd350-148a-4cbd-a4d9-fcb793e4041b
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		lineageTag: d4597836-341d-48de-abd0-5d4441fe00e4
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team Id'
+		dataType: string
+		lineageTag: 7b4d80f9-3b1a-44cb-bc29-5f923a5f4cd3
+		summarizeBy: none
+		sourceColumn: Owning Team Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 122a41ff-6d9f-4c48-9595-29bc36488fee
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 793c78ad-f2dc-44ed-b99b-95e10aa2dc4b
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key Dates Status'
+		dataType: string
+		lineageTag: 1e56d982-6344-4e3c-8428-57e4ca555615
+		summarizeBy: none
+		sourceColumn: Key Dates Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key Date Name'
+		dataType: string
+		lineageTag: 1d61ac5d-c880-4c94-b7d6-5379201f9b6f
+		summarizeBy: none
+		sourceColumn: Key Date Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 3b2b78ca-549c-49bb-9cc9-4f5fe195a194
+		summarizeBy: none
+		sourceColumn: Key Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Description
+		dataType: string
+		lineageTag: bedad3bc-534e-440f-8510-e72f5e40f3d3
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id
+		dataType: string
+		lineageTag: b994bdce-429a-44b5-a084-82875f660bea
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		lineageTag: 1457209e-db45-44f4-ad0e-beaf9b09097d
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		lineageTag: 44d9cca6-29db-4391-9539-671d63cb5bab
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: 00c897e0-eb04-418f-95bd-dd93917fb4e0
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 592d3651-0080-4ab1-989d-90d5f7bd098e
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: ede5917f-bb94-4117-aaf2-a1dee6a8bd0a
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: aeb99efd-0d9b-4926-b55d-e8ff709f12eb
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key Dates' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						keydate.sensei_keydateid AS [Key Date Id],
+						keydate.createdon AS [Created On],
+						keydate.createdby AS [Created By],
+						keydate.modifiedon AS [Modified On],
+						keydate.modifiedby AS [Modified By],
+						keydate.createdbyname AS [Created By Name],
+						keydate.modifiedbyname AS [Modified By Name],
+						keydate.ownerid AS [Owner Id],
+						keydate.owneridname AS [Owner Name],
+						keydate.owningbusinessunit AS [Owning Business Unit Id],
+						keydate.owninguser AS [Owning User],
+						keydate.owningteam AS [Owning Team Id],
+						keydate.owningbusinessunitname AS [Owning Business Unit Name],
+						keydate.statuscode AS [Status Code],
+						keydate.statuscodename AS [Key Dates Status],
+						keydate.sensei_name AS [Key Date Name],
+						keydate.sensei_date AS [Key Date],
+						keydate.sensei_description AS [Description],
+						keydate.sensei_id AS [Sensei Id],
+						keydate.sensei_portfolio AS [Portfolio Id],
+						keydate.sensei_program AS [Program Id],
+						keydate.sensei_project AS [Project Id],
+						keydate.sensei_portfolioname AS [Portfolio Name],
+						keydate.sensei_programname AS [Program Name],
+						keydate.sensei_projectname AS [Project Name]
+				  FROM  dbo.sensei_keydate AS keydate
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Sensei Id", "Id"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

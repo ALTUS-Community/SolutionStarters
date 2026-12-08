@@ -1,0 +1,72 @@
+table 'Intake Measures'
+
+	measure 'Count of Proposals' = COUNTROWS ( Proposals )
+		formatString: 0
+		displayFolder: Intake
+
+	measure 'Days In Stage' = ```
+
+			VAR Calc = SUM ( Proposals[Days In Stage] )
+			RETURN
+			    IF ( ISINSCOPE ( Proposals[Proposal Name] ), Calc, BLANK () )
+			```
+		formatString: 0
+		displayFolder: Intake
+
+	measure 'Proposed Benefits' = ```
+
+			VAR Calc = SUM ( Proposals[Financial Benefits] )
+			RETURN
+			    IF ( ISBLANK ( Calc ), 0, Calc )
+			```
+		formatString: #,0
+		displayFolder: Intake
+
+	measure 'Proposed Costs' = ```
+
+			VAR Calc = SUM ( Proposals[Proposal Costs] )
+			RETURN
+			    IF ( ISBLANK ( Calc ), 0, Calc )
+			```
+		formatString: #,0
+		displayFolder: Intake
+
+	measure 'Proposed ROI' = DIVIDE ( [Proposed Benefits], [Proposed Costs] )
+		formatString: 0.00
+		displayFolder: Intake
+
+	measure 'Total Request Hrs' = [Committed Hrs] + [Draft Hrs] + [Proposed Hrs]
+		formatString: 0.0
+		displayFolder: Intake
+
+	measure 'Resources Target Utilization' = ```
+
+			SUMX (
+			    'Resource Capacity',
+			    'Resource Capacity'[Capacity] * ( 'Resource Capacity'[Target Utilization] / 100 )
+			)
+			```
+		formatString: 0.0
+		displayFolder: Intake
+
+	measure 'Last Refresh' = FORMAT ( MAX ( 'Last Refresh'[LastRefresh] ), "DD/MM/YY HH:MM AMPM" )
+		displayFolder: Intake
+
+	/// Placeholder: the Portfolio Intake report conditionally formats on a 'Key Date KPI' measure that the old Resource model never defined. Returns blank so those rules do nothing.
+	measure 'Key Date KPI' = BLANK ()
+		isHidden
+		displayFolder: Intake
+
+	column Column
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Intake Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+

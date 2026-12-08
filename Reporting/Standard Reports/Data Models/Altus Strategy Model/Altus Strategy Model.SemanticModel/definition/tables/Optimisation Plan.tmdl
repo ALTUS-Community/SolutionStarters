@@ -1,0 +1,264 @@
+table 'Optimisation Plan'
+
+	column 'Optimisation Plan Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Optimisation Plan Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Owning User Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Owning Team Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Status Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Optimisation Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Optimisation Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Optimisation Plan Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Optimisation Plan Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Currency Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget (Base Currency)'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Budget (Base Currency)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: End Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Optimisation Plan' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				SELECT 
+				    sensei_optimisationplanid       AS [Optimisation Plan Id],
+				    createdon                       AS [Created On],
+				    modifiedon                      AS [Modified On],
+				    createdbyname                   AS [Created By Name],
+				    modifiedbyname                  AS [Modified By Name],
+				    owneridname                     AS [Owner Name],
+				    owningbusinessunit              AS [Owning Business Unit Id],
+				    owninguser                      AS [Owning User Id],
+				    owningteam                      AS [Owning Team Id],
+				    statecodename                   AS [Statecodename],
+				    statuscode                      AS [Status Code],
+				    statuscodename                  AS [Status Name],
+				    sensei_name                     AS [Optimisation Plan Name],
+				    sensei_budget                   AS [Budget],
+				    transactioncurrencyid           AS [Currency Id],
+				    transactioncurrencyidname       AS [Currency Name],
+				    exchangerate                    AS [Exchange Rate],
+				    sensei_budget_base              AS [Budget (Base Currency)],
+				    sensei_enddate                  AS [End Date],
+				    --sensei_objective                AS [Objective],
+				    sensei_startdate                AS [Start Date],
+				    sensei_description              AS [Description]
+				FROM 
+				    dbo.sensei_optimisationplan
+								
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Statecodename] = "Active")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Statecodename", "Status"}, {"Status Name", "Optimisation Status"}})
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

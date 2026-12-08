@@ -1,0 +1,541 @@
+table 'Financial Item'
+	lineageTag: 303024dc-40f0-45f9-9849-8b7e3b837afa
+
+	column 'Financial Item Id'
+		dataType: string
+		lineageTag: b46ec041-2c18-4a4f-b2b5-ac05fbd117e4
+		summarizeBy: none
+		sourceColumn: Financial Item Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: d19c6fcd-6efc-49b8-8b46-38c43eee5264
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 5a1b9d58-aa1c-46ab-bb9e-e37afe1a09c5
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Modifiedby
+		dataType: string
+		isHidden
+		lineageTag: 72cb2916-10e3-465f-bf03-4ef6bf3a5c46
+		summarizeBy: none
+		sourceColumn: Modifiedby
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: dfb39ed6-890a-43fc-a6a0-6af0e655dfdf
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 4e8f31bd-8efb-4a02-bbc4-39ef2ffdcb42
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownerid
+		dataType: string
+		isHidden
+		lineageTag: 1666e9da-e2b1-44d4-b5fc-62b061d4edec
+		summarizeBy: none
+		sourceColumn: Ownerid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ownerid Name'
+		dataType: string
+		isHidden
+		lineageTag: 3a805452-3b34-4bdf-a937-0ee0f7fca7fa
+		summarizeBy: none
+		sourceColumn: Ownerid Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owneridyominame
+		dataType: string
+		isHidden
+		lineageTag: 6dc7e88a-c2c0-4e1d-bd54-3333361b8910
+		summarizeBy: none
+		sourceColumn: Owneridyominame
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning BusinessUnit'
+		dataType: string
+		isHidden
+		lineageTag: 4e49c2df-f06b-4d69-a288-464f6195c906
+		summarizeBy: none
+		sourceColumn: Owning BusinessUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		isHidden
+		lineageTag: 05e3b3fd-1b2e-49f0-b4e5-d5274f060f69
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		isHidden
+		lineageTag: 924401f0-5353-479a-ba5a-4b4cc5c20a35
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning BusinessUnit Name'
+		dataType: string
+		isHidden
+		lineageTag: cf936284-660c-49be-93c0-aea9b03123a1
+		summarizeBy: none
+		sourceColumn: Owning BusinessUnit Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statuscode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24722ebf-4cf9-400f-82b8-b5eb2dbb5774
+		summarizeBy: sum
+		sourceColumn: Statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Item Status'
+		dataType: string
+		lineageTag: eb9b4eb7-10ef-44f6-bae8-76c4a1b818ef
+		summarizeBy: none
+		sourceColumn: Financial Item Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Importsequencenumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2787e84f-8df1-4407-b4c8-44ac9c69cdfa
+		summarizeBy: sum
+		sourceColumn: Importsequencenumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Item Name'
+		dataType: string
+		lineageTag: 6a604b6b-87dc-4af9-be62-1b782df4cf01
+		summarizeBy: none
+		sourceColumn: Financial Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actualcostlocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 823650d9-b5f5-4086-9d53-42d0a6b59cb5
+		summarizeBy: none
+		sourceColumn: Actualcostlocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actualcostlockedname
+		dataType: string
+		lineageTag: 436015a6-3d67-4a86-a37b-95db25621b46
+		summarizeBy: none
+		sourceColumn: Actualcostlockedname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budgetlocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3aea43ac-9085-47bc-bc8a-3bf8aec1d60c
+		summarizeBy: none
+		sourceColumn: Budgetlocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budgetlockedname
+		dataType: string
+		lineageTag: c98f35ce-0ca9-471c-8741-d5c870447f5e
+		summarizeBy: none
+		sourceColumn: Budgetlockedname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ea156ab-a02d-456e-a8bf-8c5383418a7f
+		summarizeBy: sum
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: f80deea7-5e0c-47aa-a90e-043263e7ac82
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Id'
+		dataType: string
+		isHidden
+		lineageTag: dbccdaed-adbc-4e2e-a7dd-a871871772d0
+		summarizeBy: none
+		sourceColumn: External Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Metadata'
+		dataType: string
+		isHidden
+		lineageTag: af08e2f1-f2ca-47d2-a2cb-7a9a05813e61
+		summarizeBy: none
+		sourceColumn: External Metadata
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Name'
+		dataType: string
+		isHidden
+		lineageTag: dbad8cf0-9523-4ff8-8760-0e644d027d4f
+		summarizeBy: none
+		sourceColumn: External Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Syncdate'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4659eb6b-6507-4f44-a431-1b31a1d41a9c
+		summarizeBy: none
+		sourceColumn: External Syncdate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Tooltip'
+		dataType: string
+		isHidden
+		lineageTag: 81efd6cf-1ffb-47fc-bed4-45e6350c1ca6
+		summarizeBy: none
+		sourceColumn: External Tooltip
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Type'
+		dataType: string
+		isHidden
+		lineageTag: 56eaa1c5-3db3-4a57-9d69-f4783460f260
+		summarizeBy: none
+		sourceColumn: External Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External URL'
+		dataType: string
+		isHidden
+		lineageTag: f60a54a2-cc51-4774-b57c-1c540f1ad94f
+		summarizeBy: none
+		sourceColumn: External URL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Category'
+		dataType: string
+		lineageTag: f581862f-6b35-4b73-86d6-e5a7ddfc7c6c
+		summarizeBy: none
+		sourceColumn: Financial Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forecastcostlocked
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 12a2fa33-a579-47d7-9a20-b5bc7cec1b3e
+		summarizeBy: none
+		sourceColumn: Forecastcostlocked
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forecastcostlockedname
+		dataType: string
+		lineageTag: d93c6cea-065c-4533-9c2a-668d01b11138
+		summarizeBy: none
+		sourceColumn: Forecastcostlockedname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		isHidden
+		lineageTag: 327e9ea1-bc12-410e-85ca-62fdd46030e0
+		summarizeBy: none
+		sourceColumn: Note
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		isHidden
+		lineageTag: fbab12b8-d04c-4939-a512-5678406507d1
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		isHidden
+		lineageTag: 99179351-40a8-44e3-a221-6c84e2c80b5a
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		lineageTag: c45dcf8d-3a75-4832-b366-28746b8797aa
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Task
+		dataType: string
+		isHidden
+		lineageTag: 9eea4bb2-b1ea-4034-b7e5-1325c2126fec
+		summarizeBy: none
+		sourceColumn: Task
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01ddd271-b82e-4eee-8a1f-548bbd124f3b
+		summarizeBy: sum
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Item Type Name'
+		dataType: string
+		lineageTag: 9449cf18-f30f-401d-aa90-bf5dad0548c5
+		summarizeBy: none
+		sourceColumn: Financial Item Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Financialcategoryname
+		dataType: string
+		lineageTag: e33fdb64-e626-48bf-bad2-7b9ce31fc898
+		summarizeBy: none
+		sourceColumn: Financialcategoryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 3c3f2cf8-6279-40c2-963a-aac74f42b9d0
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 616fa536-c601-47cc-9c24-18cd289af5d6
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 636876f5-c165-4aba-9190-b3075e908f8c
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Name'
+		dataType: string
+		lineageTag: 19dec601-d050-4224-84d1-546ece837be1
+		summarizeBy: none
+		sourceColumn: Task Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Financial Item' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT 
+						financialitem.sensei_financialitemid AS [Financial Item Id],
+						CONVERT(DATE, financialitem.createdon) AS [Created On],
+						CONVERT(DATE, financialitem.modifiedon) AS [Modified On],
+						financialitem.modifiedby AS [Modifiedby],
+						financialitem.createdbyname AS [Created By Name],
+						financialitem.modifiedbyname AS [Modified By Name],
+						financialitem.ownerid AS [Ownerid],
+						financialitem.owneridname AS [Ownerid Name],
+						financialitem.owneridyominame AS [Owneridyominame],
+						financialitem.owningbusinessunit AS [Owning BusinessUnit],
+						financialitem.owninguser AS [Owning User],
+						financialitem.owningteam AS [Owning Team],
+						financialitem.owningbusinessunitname AS [Owning BusinessUnit Name],
+						financialitem.statuscode AS [Statuscode],
+						financialitem.statuscodename AS [Financial Item Status],
+						financialitem.importsequencenumber AS [Importsequencenumber],
+						financialitem.sensei_name AS [Name],
+						financialitem.sensei_actualcostlocked AS [Actualcostlocked],
+						financialitem.sensei_actualcostlockedname AS [Actualcostlockedname],
+						financialitem.sensei_budgetlocked AS [Budgetlocked],
+						financialitem.sensei_budgetlockedname AS [Budgetlockedname],
+						financialitem.sensei_department AS [Department],
+						financialitem.sensei_departmentname AS [Department Name],
+						financialitem.sensei_externalid AS [External Id],
+						financialitem.sensei_externalmetadata AS [External Metadata],
+						financialitem.sensei_externalname AS [External Name],
+						financialitem.sensei_externalsyncdate AS [External Syncdate],
+						financialitem.sensei_externaltooltip AS [External Tooltip],
+						financialitem.sensei_externaltype AS [External Type],
+						financialitem.sensei_externalurl AS [External URL],
+						financialitem.sensei_financialcategory AS [Financial Category],
+						financialitem.sensei_forecastcostlocked AS [Forecastcostlocked],
+						financialitem.sensei_forecastcostlockedname AS [Forecastcostlockedname],
+						financialitem.sensei_note AS [Note],
+						financialitem.sensei_portfolio AS [Portfolio Id],
+						financialitem.sensei_program AS [Program Id],
+						financialitem.sensei_project AS [Project Id],
+						financialitem.sensei_task AS [Task],
+						financialitem.sensei_type AS [Type],
+						financialitem.sensei_typename AS [Typename],
+						financialitem.sensei_financialcategoryname AS [Financialcategoryname],
+						financialitem.sensei_portfolioname AS [Portfolio Name],
+						financialitem.sensei_programname AS [Program Name],
+						financialitem.sensei_projectname AS [Project Name],
+						financialitem.sensei_taskname AS [Task Name]
+				   FROM dbo.sensei_financialitem AS financialitem
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Name", "Financial Item Name"}, {"Typename", "Financial Item Type Name"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,199 @@
+table Challenge
+
+	column 'Challenge Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Challenge Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Challenge Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Challenge Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Ideas'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Review Ideas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Close Challenge To New Ideas'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Close Challenge To New Ideas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Launch Challenge'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Launch Challenge
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Identify Stakeholders'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Identify Stakeholders
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Close Challenge'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Close Challenge
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Launch Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Launch Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Idea Review Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Idea Review Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Completion Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Completion Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Challenge Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Challenge Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impact
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Challenge Sponsor Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Challenge Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Strategic Theme Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Challenge_URL
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Challenge_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Challenge = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+				        c.sensei_challengeid AS [Challenge Id],
+				        c.sensei_name AS [Challenge Name],
+				        CONVERT(int, c.sensei_reviewideas) AS [Review Ideas],
+				        CONVERT(int, c.sensei_closechallengetonewideas) AS [Close Challenge To New Ideas],
+				        CONVERT(int, c.sensei_launchchallenge) AS [Launch Challenge],
+				        CONVERT(int, c.sensei_identifystakeholders) AS [Identify Stakeholders],
+				        CONVERT(int, c.sensei_closechallenge) AS [Close Challenge],
+				        CAST(c.sensei_launchdate AS DATE) AS [Launch Date],
+				        CAST(c.sensei_ideareviewdate AS DATE) AS [Idea Review Date],
+				        CAST(c.sensei_completiondate AS DATE) AS [Completion Date],
+				        c.statuscodename AS [Challenge Status],
+				        c.sensei_priority AS [Priority],
+				        c.sensei_impact AS [Impact],
+				        c.sensei_challengesponsorname AS [Challenge Sponsor Name],
+				        c.sensei_strategictheme AS [Strategic Theme Id],
+				        CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_challenge&id=',c.sensei_challengeid) AS Challenge_URL
+				    FROM dbo.sensei_challenge AS c
+				        CROSS JOIN (
+				                      SELECT appmoduleid
+				                        FROM appmodule
+				                       WHERE uniquename = 'sensei_kaizen'
+				                   ) AS app
+				    ",
+
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

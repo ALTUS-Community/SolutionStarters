@@ -1,0 +1,387 @@
+table Date
+	lineageTag: 99feb3fe-ef97-4650-a4a5-c275d1c9818f
+
+	column 'Calendar Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 290a534d-09b3-49ad-aaf7-59c0a836a6f0
+		summarizeBy: none
+		sourceColumn: Calendar Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Calendar Month Year'
+		dataType: string
+		lineageTag: 4122d5fd-8d2d-43c6-b47e-ca753cff4912
+		summarizeBy: none
+		sourceColumn: Calendar Month Year
+		sortByColumn: SortOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Month Name'
+		dataType: string
+		lineageTag: e84bbaf9-6b22-4b78-8cfb-e22ae2697694
+		summarizeBy: none
+		sourceColumn: Calendar Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d4b2255-e7ed-4379-8458-36956fcd03e2
+		summarizeBy: none
+		sourceColumn: Calendar Month Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Week StartDate'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: a0e194f3-09f1-4a0a-9e70-efacc396a421
+		summarizeBy: none
+		sourceColumn: Calendar Week StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Is Weekday'
+		dataType: int64
+		formatString: 0
+		lineageTag: e93b85b4-b978-445f-86b3-a31dfe3be1a6
+		summarizeBy: none
+		sourceColumn: Is Weekday
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Qtr Name'
+		dataType: string
+		lineageTag: 7468c458-8561-4f0d-89fb-30a1d9d21d55
+		summarizeBy: none
+		sourceColumn: Calendar Qtr Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: string
+		lineageTag: 2ba109cd-04bb-4bfe-8447-68b3bef2b0f4
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month Number'
+		dataType: string
+		lineageTag: ea4f8c64-7246-4ed4-849d-ab4ad013ffec
+		summarizeBy: none
+		sourceColumn: Fiscal Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Start Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 1d6c0e98-a45b-4d65-909d-6b1f3ad8b82c
+		summarizeBy: none
+		sourceColumn: Fiscal Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Fiscal End Date'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: e63865e4-5b04-4e5d-aced-39a8cfe73f6b
+		summarizeBy: none
+		sourceColumn: Fiscal End Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Calendar Year' = FORMAT('Date'[Calendar Date], "YYYY")
+		lineageTag: c3dc0b45-6abb-4e9a-8b9c-285e55ea1f29
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder = ```
+			YEAR([Calendar Date]) * 100 + MONTH([Calendar Date])
+			
+			```
+		isHidden
+		formatString: 0
+		lineageTag: cd5c45eb-5ba8-42f9-be9e-d0d4e65d2e2f
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Date Of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3dbeeb0a-c142-48df-bf6c-a4b927b09157
+		summarizeBy: none
+		sourceColumn: First Date Of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f78c653-b96c-4988-81e3-85f9bcbe5961
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d0cb95-41d3-4224-8890-9b879dd5def0
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Week EndDate'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 920a3f84-0053-40f1-b3c9-9c60f93419d6
+		summarizeBy: none
+		sourceColumn: Calendar Week EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Calendar Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a4d7c66-6540-4c4a-bd5e-cced49d6cf99
+		summarizeBy: sum
+		sourceColumn: Calendar Week Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Period'
+		dataType: string
+		lineageTag: e1b963cd-1d42-4ba1-8f84-dec41b679d1d
+		summarizeBy: none
+		sourceColumn: Fiscal Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Period'
+		dataType: string
+		lineageTag: 119e5e5a-6bb0-40a3-8c47-54c27d671933
+		summarizeBy: none
+		sourceColumn: Timesheet Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Period StartDate'
+		dataType: dateTime
+		formatString: dd-mmm-yy
+		lineageTag: 1b0b6eb9-48fc-4070-9bde-1f301d6510ec
+		summarizeBy: none
+		sourceColumn: Timesheet Period StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Timesheet Period EndDate'
+		dataType: dateTime
+		formatString: dd-mmm-yy
+		lineageTag: 80d02a35-67c0-442f-aa4a-b942083f56ca
+		summarizeBy: none
+		sourceColumn: Timesheet Period EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'In PrevMonth To Next6Months' = ```
+			
+			VAR TodayDate = TODAY()
+			VAR StartPrevMonth = EOMONTH(TodayDate, -2) + 1
+			VAR EndNext6Months = EOMONTH(TodayDate, 4)
+			RETURN
+			IF (
+			    'Date'[Calendar Date] >= StartPrevMonth
+			        && 'Date'[Calendar Date] <= EndNext6Months,
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 7e9f3fe1-aaa8-4ae4-adfe-d285502c3746
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Resource Request Filtering' = ```
+
+			VAR MinDate = MIN ( 'Resource Requests'[Date] )
+			VAR MaxDate = MAX ( 'Resource Requests'[Date] )
+			RETURN
+			    IF ( 'Date'[Calendar Date] >= MinDate && 'Date'[Calendar Date] <= MaxDate, 1, 0 )
+
+			```
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source = ```
+				let
+				    // Define Start and End Dates
+				    StartDate = #date(2000, 1, 1),
+				    EndDate = #date(2075, 12, 31),
+				    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+				
+				    // Generate Date List
+				    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),
+				    DateTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+				
+				    // Add Calendar Columns
+				    AddFirstOfMonth = Table.AddColumn(DateTable, "FirstDateOfTheMonth", each Date.StartOfMonth([Date]), type date),
+				    AddMonth = Table.AddColumn(AddFirstOfMonth, "Month", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonth, "MonthName", each Date.ToText([Date], "MMM"), type text),
+				    AddDay = Table.AddColumn(AddMonthName, "Day", each Date.Day([Date]), Int64.Type),
+				    AddYear = Table.AddColumn(AddDay, "Year", each Date.Year([Date]), Int64.Type),
+				
+				    // Fiscal Year Month (July = 1)
+				    AddFYMonth = Table.AddColumn(AddYear, "FYMonth", each if Date.Month([Date]) >= 7 then Date.Month([Date]) - 6 else Date.Month([Date]) + 6, Int64.Type),
+				
+				    // Fiscal Year Label: FY00, FY01, etc.
+				    AddFiscalYear = Table.AddColumn(AddFYMonth, "FiscalYear", each 
+				        let
+				            year = Date.Year([Date]),
+				            fy = if Date.Month([Date]) >= 7 then year + 1 else year,
+				            fyText = Text.PadStart(Text.End(Text.From(fy), 2), 2, "0")
+				        in
+				            "FY" & fyText, type text),
+				
+				    // Fiscal Quarter Name: Q1 = Jul–Sep, Q2 = Oct–Dec, Q3 = Jan–Mar, Q4 = Apr–Jun
+				    AddQtrName = Table.AddColumn(AddFiscalYear, "QtrName", each 
+				        let
+				            m = Date.Month([Date]),
+				            fiscalQtr = 
+				                if m >= 7 and m <= 9 then "Q1" else
+				                if m >= 10 and m <= 12 then "Q2" else
+				                if m >= 1 and m <= 3 then "Q3" else "Q4"
+				        in
+				            fiscalQtr, type text),
+				
+				    // Fiscal Year End Date (always 30 June)
+				    AddFYEndDate = Table.AddColumn(AddQtrName, "FYEndDate", each 
+				        let
+				            fy = if Date.Month([Date]) >= 7 then Date.Year([Date]) + 1 else Date.Year([Date])
+				        in
+				            #date(fy, 6, 30), type date),
+				
+				    // Fiscal Year Start Date (1 Jan of calendar year)
+				    AddFYStartDate = Table.AddColumn(AddFYEndDate, "FYStartDate", each #date(Date.Year([Date]), 1, 1), type date),
+				
+				    // Week Info
+				    AddWeekStart = Table.AddColumn(AddFYStartDate, "WeekStartDate", each Date.StartOfWeek([Date], Day.Monday), type date),
+				    AddWeekEnd = Table.AddColumn(AddWeekStart, "WeekEndDate", each Date.EndOfWeek([Date], Day.Monday), type date),
+				
+				    // Custom Week Number: Week 1 is the week that contains Jan 1
+				    AddWeekNumber = Table.AddColumn(AddWeekEnd, "WeekNumber", each 
+				        let
+				            yearStart = #date(Date.Year([Date]), 1, 1),
+				            startOfFirstWeek = Date.StartOfWeek(yearStart, Day.Monday),
+				            daysSinceStart = Duration.Days([Date] - startOfFirstWeek),
+				            weekNum = Number.IntegerDivide(daysSinceStart, 7) + 1
+				        in
+				            weekNum, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(AddWeekNumber,{{"Date", "Calendar Date"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Calendar Date", "FirstDateOfTheMonth", "MonthName", "Month", "Day", "Year", "FYMonth", "FiscalYear", "QtrName", "FYEndDate", "FYStartDate", "WeekStartDate", "WeekEndDate", "WeekNumber"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"Calendar Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "FirstDateofMonthFormat", each Date.ToText([Calendar Date], [Format = "MMM-yy"])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"FirstDateofMonthFormat", type text}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "IsWeekday", each if Date.DayOfWeek([Calendar Date]) <= 4 then 1 else 0),
+				    #"Filtered Rows1" = Table.SelectRows(#"Added Custom1", each true),
+				
+				    // Add ConfigSetting column from Configsettings[sensei_value]{0}
+				    firstValue = Configsettings[sensei_value]{0},
+				    result = Table.AddColumn(#"Filtered Rows1", "ConfigSetting", each firstValue),
+				    #"Added Custom2" = Table.AddColumn(result, "AdjustedYear", each if Date.Month([Calendar Date]) < [ConfigSetting] then Date.Year([Calendar Date]) - 1 else Date.Year([Calendar Date])),
+				    #"Filtered Rows2" = Table.SelectRows(#"Added Custom2", each [AdjustedYear] >= 2000),
+				    #"Added Custom3" = Table.AddColumn(#"Filtered Rows2", "FiscalYear_Config", each "FY" & Text.End(Text.From([AdjustedYear]), 2)),
+				    #"Added Custom4" = Table.AddColumn(#"Added Custom3", "FYStartDate_Config", each "1/" & Text.From([ConfigSetting]) & "/" & Text.From([AdjustedYear])),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom4",{{"FYStartDate_Config", type date}}),
+				    #"Added Custom5" = Table.AddColumn(#"Changed Type2", "FYEndDate_Config", each Date.EndOfMonth(Date.AddMonths([FYStartDate_Config], 11))),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom5",{{"FYEndDate_Config", type date}}),
+				
+				    // Add FYMonth_Config using MonthDiff function
+				    MonthDiff = (date1 as date, date2 as date) as number =>
+				    let
+				        startDate = if date1 < date2 then date1 else date2,
+				        endDate = if date1 > date2 then date1 else date2,
+				        startMonth = Date.Month(startDate),
+				        startYear = Date.Year(startDate),
+				        endMonth = Date.Month(endDate),
+				        endYear = Date.Year(endDate),
+				        diff = (endYear - startYear) * 12 + endMonth - startMonth
+				    in
+				        diff,
+				    #"Added FYMonth_Config" = Table.AddColumn(#"Changed Type3", "FYMonth_Config", each MonthDiff([FirstDateOfTheMonth], [FYStartDate_Config]) + 1),
+				    #"Added Custom6" = Table.AddColumn(#"Added FYMonth_Config", "QtrName_Config", each if [FYMonth_Config] >= 1 and [FYMonth_Config] <= 3 then "Q1"
+				            else if [FYMonth_Config] >= 4 and [FYMonth_Config] <= 6 then "Q2"
+				            else if [FYMonth_Config] >= 7 and [FYMonth_Config] <= 9 then "Q3"
+				            else if [FYMonth_Config] >= 10 and [FYMonth_Config] <= 12 then "Q4"
+				            else "Q0"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Custom6",{{"IsWeekday", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type4",{"FYMonth", "FiscalYear", "QtrName", "FYEndDate", "FYStartDate", "ConfigSetting", "AdjustedYear"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"FiscalYear_Config", "FiscalYear"}, {"FYStartDate_Config", "FYStartDate"}, {"FYEndDate_Config", "FYEndDate"}, {"FYMonth_Config", "FYMonth"}, {"QtrName_Config", "QtrName"}}),
+				       #"Changed Type5" = Table.TransformColumnTypes(#"Renamed Columns1",{{"FiscalYear", type text}, {"FYMonth", type text}, {"QtrName", type text}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type5", {{"FiscalYear", null}, {"FYMonth", null}, {"QtrName", null}}),
+				    #"Sorted Rows" = Table.Sort(#"Replaced Errors",{{"Calendar Date", Order.Ascending}}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Sorted Rows",{{"Calendar Date", type datetime}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type6", {"Calendar Date"}, Fiscalperiod, {"Date"}, "Fiscalperiod", JoinKind.LeftOuter),
+				    #"Expanded Fiscalperiod" = Table.ExpandTableColumn(#"Merged Queries", "Fiscalperiod", {"sensei_periodname"}, {"Fiscalperiod.sensei_periodname"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded Fiscalperiod",{{"Fiscalperiod.sensei_periodname", "sensei_periodname"}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns2", {"Calendar Date"}, #"Timesheet Period", {"TimesheetPeriodDate"}, "Timesheet Period", JoinKind.LeftOuter),
+				    #"Expanded Timesheet Period" = Table.ExpandTableColumn(#"Merged Queries1", "Timesheet Period", {"sensei_name", "sensei_start", "sensei_finish"}, {"Timesheet Period.sensei_name", "Timesheet Period.sensei_start", "Timesheet Period.sensei_finish"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Expanded Timesheet Period",{{"Timesheet Period.sensei_name", "Timesheet Period"}, {"Timesheet Period.sensei_start", "TimesheetPeriodStart"}, {"Timesheet Period.sensei_finish", "TimesheetPeriodEnd"}, {"sensei_periodname", "FiscalPeriod"}, {"FYMonth", "FiscalMonthNumber"}, {"Month", "MonthNumber"}}),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Calendar Date", type date}, {"TimesheetPeriodStart", type date}, {"TimesheetPeriodEnd", type date}}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Changed Type7",{{"FirstDateofMonthFormat", "Calendar Month Year"}, {"FirstDateOfTheMonth", "First Date Of Month"}, {"MonthName", "Calendar Month Name"}, {"MonthNumber", "Calendar Month Number"}, {"WeekNumber", "Calendar Week Number"}, {"WeekStartDate", "Calendar Week StartDate"}, {"WeekEndDate", "Calendar Week EndDate"}, {"IsWeekday", "Is Weekday"}, {"QtrName", "Calendar Qtr Name"}, {"FiscalYear", "Fiscal Year"}, {"FiscalMonthNumber", "Fiscal Month Number"}, {"FYStartDate", "Fiscal Start Date"}, {"FYEndDate", "Fiscal End Date"}, {"FiscalPeriod", "Fiscal Period"}, {"TimesheetPeriodStart", "Timesheet Period StartDate"}, {"TimesheetPeriodEnd", "Timesheet Period EndDate"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns4", {"Calendar Date"})
+				in
+				    #"Removed Duplicates"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

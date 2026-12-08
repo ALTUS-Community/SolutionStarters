@@ -1,0 +1,102 @@
+table 'Evaluation Criteria Strategic Goal'
+	isHidden
+	lineageTag: cdf51981-8fa3-4e86-b738-3c991c0bd969
+
+	column 'Evaluation Criteria Strategic Goal ID'
+		dataType: string
+		isHidden
+		lineageTag: 6153c324-b595-419d-b59f-88c2249b8e5f
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Strategic Goal ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal ID'
+		dataType: string
+		isHidden
+		lineageTag: 9895e066-5517-4ae1-ade3-5a6f7ece3371
+		summarizeBy: none
+		sourceColumn: Strategic Goal ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria ID'
+		dataType: string
+		isHidden
+		lineageTag: 44008c2d-46a4-45a6-9b53-bc910694aadc
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Name' = ```
+			
+			LOOKUPVALUE('Evaluation Criteria'[Evaluation Criteria Name],
+			             'Evaluation Criteria'[Evaluation Criteria ID], 
+			             'Evaluation Criteria Strategic Goal'[Evaluation Criteria ID])
+			
+			```
+		isHidden
+		lineageTag: eaaa2f32-a88b-4a39-a60b-2b274a372c8c
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name' = ```
+			
+			LOOKUPVALUE('Strategic Goals'[Strategic Goal Name],
+			             'Strategic Goals'[Strategic Goal Id], 
+			             'Evaluation Criteria Strategic Goal'[Strategic Goal ID])
+			```
+		isHidden
+		lineageTag: 0b214809-800d-42f7-9438-de1729fdd2fc
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Evaluation Criteria Strategic Goal' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+				SELECT [sensei_evaluationcriteria_strategicgoalid] AS [Evaluation Criteria Strategic Goal ID],
+				       [sensei_strategicgoalid] AS [Strategic Goal ID],
+				       [sensei_evaluationcriteriaid] AS [Evaluation Criteria ID]
+				FROM [dbo].[sensei_evaluationcriteria_strategicgoal]
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

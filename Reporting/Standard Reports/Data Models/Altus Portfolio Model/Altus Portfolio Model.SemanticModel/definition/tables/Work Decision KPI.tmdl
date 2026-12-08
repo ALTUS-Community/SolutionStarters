@@ -1,0 +1,38 @@
+table 'Work Decision KPI'
+
+	column 'Decision Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Decision Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kpi Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Kpi Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Work Decision KPI' = calculated
+		mode: import
+		source = ```
+
+				SELECTCOLUMNS (
+				    Decisions,
+				    "Decision Id", Decisions[Decision Id],
+				    "Kpi Name",
+				        SWITCH (
+				            TRUE (),
+				            Decisions[Decisions Status] = "Completed", "Completed",
+				            Decisions[Decisions Status] = "Closed", "Closed",
+				            ISBLANK ( Decisions[Due Date] ), "Future",
+				            Decisions[Due Date] < NOW () + TIME ( 10, 0, 0 ), "Overdue",
+				            "Future"
+				        )
+				)
+				```
+
+	annotation PBI_Id = 7c0e3a9d5b6f4d2e8a1b3c4d5e6f7a84
+

@@ -1,0 +1,101 @@
+table Fiscalperiod
+	isHidden
+	lineageTag: e77c7056-5310-44ac-8713-f0636122a8c9
+
+	column 'Fiscal Period'
+		dataType: string
+		isHidden
+		lineageTag: e0635ac1-ece0-4f31-915d-b34cd50ebe8d
+		summarizeBy: none
+		sourceColumn: sensei_fiscalperiodid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Finish'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: b0556e8d-a25c-4be2-a931-22ec321674b3
+		summarizeBy: none
+		sourceColumn: sensei_finish
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Period Start'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 423af4eb-7245-43e6-a5dc-30c9e2a0e5b1
+		summarizeBy: none
+		sourceColumn: sensei_start
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Period Name'
+		dataType: string
+		isHidden
+		lineageTag: 783d68cb-ea5e-4dfb-a057-75a6a5969170
+		summarizeBy: none
+		sourceColumn: sensei_periodname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: ee8a657f-fbfc-4a62-ac11-ae92f7529a2c
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition Fiscalperiod = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(Environment, []),
+				    dbo_sensei_fiscalperiod = Source{[Schema="dbo",Item="sensei_fiscalperiod"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(dbo_sensei_fiscalperiod,{"sensei_fiscalperiodid", "sensei_periodname", "sensei_finish", "sensei_start"}),
+				    #"Invoked Custom Function" = Table.AddColumn(#"Removed Other Columns", "GenerateDates", each GenerateDates([sensei_start], [sensei_finish])),
+				    #"Expanded GenerateDates" = Table.ExpandListColumn(#"Invoked Custom Function", "GenerateDates"),
+				    #"Expanded GenerateDates1" = Table.ExpandTableColumn(#"Expanded GenerateDates", "GenerateDates", {"Column1"}, {"GenerateDates.Column1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded GenerateDates1",{{"GenerateDates.Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type datetime}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

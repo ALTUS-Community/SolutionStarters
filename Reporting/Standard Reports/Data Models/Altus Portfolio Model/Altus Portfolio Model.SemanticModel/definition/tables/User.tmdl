@@ -1,0 +1,115 @@
+table User
+	lineageTag: f1a74588-7f25-4387-95d9-9032865a784e
+
+	column 'System User Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 9ca526a5-5b93-4d7b-bc66-3c9e4dbfa2c6
+		summarizeBy: none
+		sourceColumn: System User Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organisation Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 56150cb5-c893-4cdb-9492-bb0c7f2df1d1
+		summarizeBy: none
+		sourceColumn: Organisation Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 99f095e1-153b-4c65-97e0-9838560a6e96
+		summarizeBy: none
+		sourceColumn: Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent System User Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: c26b1d2d-af5c-4012-807a-49ab75505f64
+		summarizeBy: none
+		sourceColumn: Parent System User Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 29f52f25-8c27-44f1-bef8-baa754870f62
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6e2f6cdc-4b9c-4b87-9ee8-f182e5a13157
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 372410a5-b1c3-4a0f-a46f-73cfe27b86cb
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal Email Address'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6462eab2-e322-4590-b653-b49a5294a960
+		summarizeBy: none
+		sourceColumn: Internal Email Address
+
+		annotation SummarizationSetBy = Automatic
+
+	partition User = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+					SELECT
+						systemuserid AS [System User Id],
+						organizationid AS [Organisation Id],
+						businessunitid AS [Business Unit Id],
+						parentsystemuserid AS [Parent System User Id],
+						firstname AS [First Name],
+						lastname AS [Last Name],
+						fullname AS [Full Name],
+						internalemailaddress AS [Internal Email Address]
+				  FROM  systemuser
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

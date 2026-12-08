@@ -1,0 +1,5 @@
+role RLS_Work
+	modelPermission: read
+
+	tablePermission User = [Internal Email Address] = USERPRINCIPALNAME ()
+

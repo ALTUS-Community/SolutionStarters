@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e2f7dbd54e4003e363e2",
+  "displayName": "Tooltip Tree",
+  "displayOption": "ActualSize",
+  "height": 200,
+  "width": 420,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

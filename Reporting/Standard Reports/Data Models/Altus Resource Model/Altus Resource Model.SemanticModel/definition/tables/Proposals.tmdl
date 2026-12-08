@@ -1,0 +1,195 @@
+table Proposals
+
+	column 'Proposal Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Proposal Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Owning Business Unit Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposal Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Proposal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Effort'
+		dataType: double
+		sourceColumn: Estimated Effort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Benefits'
+		dataType: double
+		sourceColumn: Financial Benefits
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Investment Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposal Costs'
+		dataType: double
+		sourceColumn: Proposal Costs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Start'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Proposed Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Proposed Finish'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Proposed Finish
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Sponsor Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Stage'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Current Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stage Started On'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Stage Started On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days In Stage'
+		dataType: int64
+		formatString: 0
+		sourceColumn: Days In Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Funnel Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Funnel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Progress'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Progress
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Proposals = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    SQL = "
+				SELECT
+				    p.sensei_proposalid AS [Proposal Id],
+				    p.createdon AS [Created On],
+				    p.owningbusinessunit AS [Owning Business Unit Id],
+				    CAST(p.statuscode AS NVARCHAR(20)) AS [Status Code],
+				    p.statuscodename AS [Status],
+				    p.sensei_name AS [Proposal Name],
+				    p.sensei_departmentname AS [Department Name],
+				    p.sensei_estimatedeffort AS [Estimated Effort],
+				    p.sensei_financialbenefits AS [Financial Benefits],
+				    p.sensei_investmentcategoryname AS [Investment Category Name],
+				    p.sensei_proposalcosts AS [Proposal Costs],
+				    p.sensei_proposedstart AS [Proposed Start],
+				    p.sensei_proposedfinish AS [Proposed Finish],
+				    p.sensei_sponsorname AS [Sponsor Name],
+				    p.sensei_projectmanagername AS [Project Manager Name],
+				    s.activestageidname AS [Current Stage],
+				    s.activestagestartedon AS [Stage Started On]
+				FROM dbo.sensei_proposal p
+				     LEFT JOIN dbo.sensei_proposalprocessatsumeru s
+				               ON s.bpf_sensei_proposalid = p.sensei_proposalid
+				WHERE p.sensei_statusname = 'Active'
+				",
+				    Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding=true]),
+				    // A proposal can have more than one process instance: keep the most recent
+				    Sorted = Table.Buffer(Table.Sort(Source, {{"Stage Started On", Order.Descending}})),
+				    OnePerProposal = Table.Distinct(Sorted, {"Proposal Id"}),
+				    Typed = Table.TransformColumnTypes(OnePerProposal, {{"Created On", type date}, {"Proposed Start", type date}, {"Proposed Finish", type date}, {"Stage Started On", type datetime}}),
+				    AddDaysInStage = Table.AddColumn(Typed, "Days In Stage", each if [Stage Started On] = null then null else Duration.Days(DateTime.LocalNow() - [Stage Started On]), Int64.Type),
+				    AddFunnelType = Table.AddColumn(AddDaysInStage, "Funnel Type", each "Proposal", type text),
+				    AddProgress = Table.AddColumn(AddFunnelType, "Project Progress", each "None", type text)
+				in
+				    AddProgress
+				```
+
+	annotation PBI_ResultType = Table
+

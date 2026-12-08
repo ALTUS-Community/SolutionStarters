@@ -1,0 +1,85 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+extendedProperty SQLBI_BRAVO_ManageDatesConfiguration =
+		{
+		  "templateUri": "file:///C:/Users/USER/AppData/Local/Bravo/.temp/ManageDates/Templates/Config-07.template.json",
+		  "isCurrent": false,
+		  "isCustom": false,
+		  "name": "Config-07",
+		  "description": "Weekly calendar",
+		  "isoFormat": "en-AU",
+		  "isoTranslation": "en-AU",
+		  "autoScan": 0,
+		  "onlyTablesColumns": [],
+		  "exceptTablesColumns": [],
+		  "isoCountry": "US",
+		  "firstYear": 2000,
+		  "lastYear": 2075,
+		  "autoNaming": 1,
+		  "targetMeasures": [],
+		  "defaults": {
+		    "firstFiscalMonth": 7,
+		    "firstDayOfWeek": 1,
+		    "workingDayType": "Working day",
+		    "nonWorkingDayType": "Non-working day",
+		    "typeStartFiscalYear": 1,
+		    "quarterWeekType": 445,
+		    "weeklyType": 0
+		  },
+		  "dateAvailable": true,
+		  "dateEnabled": true,
+		  "dateTableName": "Dim_Date",
+		  "dateTableValidation": 1,
+		  "dateReferenceTableName": "DateAutoTemplate",
+		  "dateReferenceTableValidation": 1,
+		  "holidaysAvailable": true,
+		  "holidaysEnabled": false,
+		  "holidaysTableName": "Holidays",
+		  "holidaysTableValidation": 0,
+		  "holidaysDefinitionTableName": "HolidaysDefinition",
+		  "holidaysDefinitionTableValidation": 0,
+		  "timeIntelligenceAvailable": true,
+		  "timeIntelligenceEnabled": false
+		}
+
+annotation PBI_QueryOrder = ["Portfolio","Programs","Projects","Project Resources","Tasks","Resources","Resource Assignment","Resource Capacity","Resource Requests","Tasks Info","Fiscalperiod","Configsettings","Calendar Exception","Timesheet Period","Timesheet Info","GenerateDates","Date","BusinessUnit","User","Environment","Server","Database","DefaultHrsPerDay","Altus Transaction Currency"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Tasks
+ref table Resources
+ref table 'Resource Assignment'
+ref table 'Tasks Info'
+ref table Fiscalperiod
+ref table Configsettings
+ref table 'Timesheet Period'
+ref table BusinessUnit
+ref table User
+ref table Date
+ref table 'Resource Requests'
+ref table Measure
+ref table 'Timesheet Info'
+ref table 'Calendar Exception'
+ref table 'Resource Capacity'
+ref table Projects
+ref table 'Project Resources'
+ref table Programs
+ref table Portfolio
+ref table DefaultHrsPerDay
+ref table 'Resource Slicer'
+ref table 'Resource Request Type'
+ref table 'Altus Transaction Currency'
+ref table Proposals
+ref table 'Last Refresh'
+ref table 'Intake Measures'
+
+ref cultureInfo en-US
+

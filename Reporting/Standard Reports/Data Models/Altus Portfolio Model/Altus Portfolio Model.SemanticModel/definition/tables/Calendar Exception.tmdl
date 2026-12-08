@@ -1,0 +1,128 @@
+table 'Calendar Exception'
+	isHidden
+	lineageTag: 24428fd2-9576-4486-b534-01b39ddc1047
+
+	column Name
+		dataType: string
+		isHidden
+		lineageTag: fdb38d5c-1b2c-4ee9-a90b-724fdb301716
+		summarizeBy: none
+		sourceColumn: sensei_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_bookableresource
+		dataType: string
+		isHidden
+		lineageTag: 6c73849f-8703-4e73-b4ff-a6797975ecdd
+		summarizeBy: none
+		sourceColumn: sensei_bookableresource
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_enterprisecalendar
+		dataType: string
+		isHidden
+		lineageTag: a4c3342b-6d82-4862-ae03-55146c1bdd43
+		summarizeBy: none
+		sourceColumn: sensei_enterprisecalendar
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 1c76cab6-a7c6-49cb-8951-0a26ef00b345
+		summarizeBy: none
+		sourceColumn: sensei_from
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column To
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: a8f06051-551d-4241-a0db-677d92e4f500
+		summarizeBy: none
+		sourceColumn: sensei_to
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Bookable Resource'
+		dataType: string
+		isHidden
+		lineageTag: 8ccf7bde-da59-4a47-8b95-bf1e16af60d8
+		summarizeBy: none
+		sourceColumn: sensei_bookableresourcename
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise Calendar'
+		dataType: string
+		isHidden
+		lineageTag: f2dbf3f9-f5a6-499f-9bc6-608059f0eb47
+		summarizeBy: none
+		sourceColumn: sensei_enterprisecalendarname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 878e2d02-82fb-4dc6-834f-40db9b088da8
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Calendar Exception' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(Environment, []),
+				    dbo_sensei_calendarexception = Source{[Schema="dbo",Item="sensei_calendarexception"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(dbo_sensei_calendarexception,{"sensei_name", "sensei_bookableresource", "sensei_enterprisecalendar", "sensei_from", "sensei_to", "sensei_bookableresourcename", "sensei_enterprisecalendarname"}),
+				    #"Invoked Custom Function" = Table.AddColumn(#"Removed Other Columns", "GenerateDates", each GenerateDates([sensei_from], [sensei_to])),
+				    #"Expanded GenerateDates" = Table.ExpandListColumn(#"Invoked Custom Function", "GenerateDates"),
+				    #"Expanded GenerateDates1" = Table.ExpandTableColumn(#"Expanded GenerateDates", "GenerateDates", {"Column1"}, {"GenerateDates.Column1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded GenerateDates1",{{"GenerateDates.Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}, {"sensei_to", type date}, {"sensei_from", type date}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

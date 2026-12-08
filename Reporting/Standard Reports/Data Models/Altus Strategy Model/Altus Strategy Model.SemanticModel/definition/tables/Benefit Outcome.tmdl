@@ -1,0 +1,205 @@
+table 'Benefit Outcome'
+
+	column 'Benefit Outcome Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Outcome Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdon
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedon
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column createdbyname
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedbyname
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owneridname
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitname
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscode
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Outcome Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Outcome Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Outcome Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Outcome Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cataegory Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: count
+		sourceColumn: Cataegory Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Progress Update'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Progress Update
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Benefit Outcome' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				SELECT [sensei_benefitoutcomeid]
+				      ,[createdon]
+				      ,[modifiedon]
+				      ,[createdbyname]
+				      ,[modifiedbyname]
+				      ,[owneridname]
+				      ,[owningbusinessunitname]
+				      ,[statuscode]
+				      ,[statuscodename]
+				      ,[sensei_name] as [Benefit Outcome Name]
+				      ,[sensei_benefit] as [Benefit Id]
+				      ,[sensei_category] as [Cataegory Id]
+				      ,[sensei_categoryname] as [Category Name]
+				      ,[sensei_description] as [Description]
+				      ,[sensei_duedate] as [Due Date]
+				      ,[sensei_progressupdate] as [Progress Update]
+				      ,[sensei_benefitname] as [Benefit Name]
+				  FROM [dbo].[sensei_benefitoutcome]
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"sensei_benefitoutcomeid", "Benefit Outcome Id"}, {"statuscodename", "Benefit Outcome Status"}})
+				in
+				   #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

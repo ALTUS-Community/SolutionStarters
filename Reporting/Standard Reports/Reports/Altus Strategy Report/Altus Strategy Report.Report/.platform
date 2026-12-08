@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Altus Strategy Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "edcaf176-c49a-4ff2-b6e9-3abbee957d35"
+  }
+}

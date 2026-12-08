@@ -1,0 +1,184 @@
+table 'Strategic Themes'
+	lineageTag: 3e5c652c-1702-48ec-a7d4-1e2562324926
+
+	column 'Strategic Theme Id'
+		dataType: string
+		lineageTag: f5335c87-9854-4f1f-b34a-bcc896d64398
+		summarizeBy: none
+		sourceColumn: Strategic Theme Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 1781220c-b8de-4a28-8117-3f32277d39bf
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		lineageTag: bd82f29e-0c9f-4263-a7d6-b2e87225411f
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 48d77ad2-c413-4c30-9343-88ff1f3eaf11
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: df5d5cfb-b974-4530-a477-fdc376d93684
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: b5cbd1dc-db33-48ad-81be-19f09123049b
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 50288bce-5f85-4796-a358-96a16fd0b756
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: ed538023-2fc8-49d6-ace6-a424c049c7cc
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 2e5e465b-b961-48e0-ae50-350a2584a5e7
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2311820d-b9a3-42a6-944b-9ca804e47245
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Themes Status'
+		dataType: string
+		lineageTag: 3003a6f2-c05c-4103-8b3b-e0cfccc97377
+		summarizeBy: none
+		sourceColumn: Strategic Themes Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme Name'
+		dataType: string
+		lineageTag: c1883690-33cb-400a-b58c-613b1a99a5e0
+		summarizeBy: none
+		sourceColumn: Strategic Theme Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: bf71d728-1d06-480b-9459-ce856f977f96
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sponsor
+		dataType: string
+		lineageTag: d9a7b058-1246-41db-a9e1-8e7e891f6af5
+		summarizeBy: none
+		sourceColumn: Sponsor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sponsor Name'
+		dataType: string
+		lineageTag: 9aa0113e-a99f-4b4a-8bf8-c865a0f35360
+		summarizeBy: none
+		sourceColumn: Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Themes' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						sensei_strategicthemeid AS [Strategic Theme Id],
+						createdon AS [Created On],
+						createdby AS [Created By],
+						modifiedon AS [Modified On],
+						modifiedby AS [Modified By],
+						ownerid AS [Owner Id],
+						owneridname AS [Owner Name],
+						owningbusinessunit AS [Owning Business Unit],
+						owningbusinessunitname AS [Owning Business Unit Name],
+						statuscode AS [Status Code],
+						statuscodename AS [Strategic Themes Status],
+						sensei_name AS [Strategic Theme Name],
+						sensei_description AS [Description],
+						sensei_sponsor AS [Sponsor],
+						sensei_sponsorname AS [Sponsor Name]
+				  FROM  dbo.sensei_strategictheme
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

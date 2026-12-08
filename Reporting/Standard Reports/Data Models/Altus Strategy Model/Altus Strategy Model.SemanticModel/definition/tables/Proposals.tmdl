@@ -1,0 +1,878 @@
+table Proposals
+	lineageTag: 2a9a351b-2e6c-4611-9572-accb63e58ae7
+
+	column 'Proposal ID'
+		dataType: string
+		lineageTag: a51e9447-5288-4bcf-8e4d-489375e43b67
+		summarizeBy: none
+		sourceColumn: Proposal ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 8ee7a229-1336-42b9-bafa-060cb5429969
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		lineageTag: fbc73111-138e-4709-ad13-e61e3ddd627d
+		summarizeBy: none
+		sourceColumn: Created By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4f253f58-f082-4557-822b-a69b72908ab1
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		isHidden
+		lineageTag: 634490ef-873a-47cb-b585-7304117ad4aa
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On Behalf By'
+		dataType: string
+		isHidden
+		lineageTag: b9a2b28f-ada9-4df9-9855-8e73e18eafe8
+		summarizeBy: none
+		sourceColumn: Created On Behalf By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On Behalf By'
+		dataType: string
+		isHidden
+		lineageTag: a7e49521-7dfe-4f31-9733-560044079980
+		summarizeBy: none
+		sourceColumn: Modified On Behalf By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: aa297f27-87d3-4e51-857f-b65b10a60d02
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: b5e32832-c664-4fc5-8ae5-ab1bfc82e9d8
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner ID'
+		dataType: string
+		isHidden
+		lineageTag: 7f0c78f7-9cc3-4f98-a764-e26bd49c29da
+		summarizeBy: none
+		sourceColumn: Owner ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: bacb6b41-ee08-42b0-9dfd-3db1f35f8e7c
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		lineageTag: 0d0e6fe6-af61-47ad-8b84-9d03847ad1f5
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		isHidden
+		lineageTag: 9e3ad555-b279-48ae-995b-66eced2b7200
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		isHidden
+		lineageTag: dbab480c-c4b2-4d0d-996d-04e4c53a681e
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		isHidden
+		lineageTag: dccda249-70a1-4b5f-a308-a3487c8f43de
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b9c199b4-9736-46eb-9024-7d86ac2f0703
+		summarizeBy: count
+		sourceColumn: State Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code Name'
+		dataType: string
+		isHidden
+		lineageTag: 2d20280c-3848-4487-8761-cead248152a3
+		summarizeBy: none
+		sourceColumn: State Code Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03d6a9ba-1c55-4428-a084-e3fa132741d7
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposals Status'
+		dataType: string
+		lineageTag: 8e46c5e1-341f-4295-bde5-231f7c25bd79
+		summarizeBy: none
+		sourceColumn: Proposals Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposals Name'
+		dataType: string
+		lineageTag: d35a2ffa-02b6-4cd0-9acd-0d0278810398
+		summarizeBy: none
+		sourceColumn: Proposals Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Process ID'
+		dataType: string
+		isHidden
+		lineageTag: 61566c5a-c254-4250-8190-ac1f279f7e5a
+		summarizeBy: none
+		sourceColumn: Process ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stage ID'
+		dataType: string
+		isHidden
+		lineageTag: ac9312a4-6504-422e-8614-c3f416ac7186
+		summarizeBy: none
+		sourceColumn: Stage ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traversed Path'
+		dataType: string
+		isHidden
+		lineageTag: c0b4a74b-c99e-438e-9d5b-8f30f24c1c71
+		summarizeBy: none
+		sourceColumn: Traversed Path
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Benefits'
+		dataType: string
+		lineageTag: 0d7d77da-ed8c-45ce-b7f6-3b76e481822c
+		summarizeBy: none
+		sourceColumn: Business Benefits
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e90565a-1ecb-41ed-9a2a-1c8c4ab9e79b
+		summarizeBy: sum
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: 48671d76-3cca-464d-ab67-a770b5aa25ae
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Effort'
+		dataType: double
+		isHidden
+		lineageTag: 1440d1c7-ba4c-4d27-abeb-5a2ca3c130e8
+		summarizeBy: sum
+		sourceColumn: Estimated Effort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Financial Benefits'
+		dataType: double
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: 4d60d69f-1309-4158-af96-7f094e33dae1
+		summarizeBy: none
+		sourceColumn: Financial Benefits
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	column 'Investment Category'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9959df98-7d2e-4ba6-a15a-ea24ecbb66af
+		summarizeBy: sum
+		sourceColumn: Investment Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category Name'
+		dataType: string
+		lineageTag: 9cc5a108-c5b1-4027-a0b8-8098ce830312
+		summarizeBy: none
+		sourceColumn: Investment Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: cc86b282-e67a-43c2-a377-d23337617dcb
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outcome Comments'
+		dataType: string
+		lineageTag: 8c4e61b6-c844-4518-8ecf-1b7113815306
+		summarizeBy: none
+		sourceColumn: Outcome Comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Problem Statement'
+		dataType: string
+		lineageTag: 402d3489-b877-45f7-89fd-fb73496c3d8b
+		summarizeBy: none
+		sourceColumn: Problem Statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		lineageTag: 795824e2-1381-4dc8-a2d2-09e78f8efce2
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager'
+		dataType: string
+		isHidden
+		lineageTag: 3e447c17-cb07-4d40-910e-f32536796e65
+		summarizeBy: none
+		sourceColumn: Project Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposal Costs'
+		dataType: double
+		lineageTag: 4fc5d55d-a52d-44dc-927e-65b47414038f
+		summarizeBy: sum
+		sourceColumn: Proposal Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Description
+		dataType: string
+		lineageTag: 0e090ee5-b931-4975-8556-a278550f2ba2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Finish'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: cbf6bcdc-06a2-4fa5-a922-07aa37328253
+		summarizeBy: none
+		sourceColumn: Proposed Finish
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Proposed Go-Live Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 01fedd24-fbcb-418c-a887-e5cb1ab3d25e
+		summarizeBy: none
+		sourceColumn: Proposed Go-Live Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Start'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 98ce105c-debc-467d-902f-263a862bd212
+		summarizeBy: none
+		sourceColumn: Proposed Start
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Sponsor
+		dataType: string
+		isHidden
+		lineageTag: b5b2a516-66bd-43db-9740-c4641fc1f581
+		summarizeBy: none
+		sourceColumn: Sponsor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37c2c627-70d2-4c15-998d-ea2325ccd3fd
+		summarizeBy: sum
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Name'
+		dataType: string
+		lineageTag: bd7ca4fc-94c7-482f-a3a9-31ce66023693
+		summarizeBy: none
+		sourceColumn: Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submit Approval'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e9d942a1-6b3d-48ca-951e-450cc933c2ab
+		summarizeBy: none
+		sourceColumn: Submit Approval
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submit Approval Name'
+		dataType: string
+		lineageTag: 1d0aabf0-3329-49a8-bd32-78a45c31d421
+		summarizeBy: none
+		sourceColumn: Submit Approval Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROI
+		dataType: double
+		lineageTag: 42cf04e6-7171-4ffe-a636-b03a192dd5e5
+		summarizeBy: sum
+		sourceColumn: ROI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 22ec6ffd-36b9-4b07-b79c-a93910d8502b
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sponsor Name'
+		dataType: string
+		lineageTag: 329557fc-f9b8-4c54-9f00-9278a24aeb18
+		summarizeBy: none
+		sourceColumn: Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager Name'
+		dataType: string
+		isHidden
+		lineageTag: 33b32380-4a17-4945-892c-af3f51150919
+		summarizeBy: none
+		sourceColumn: Project Manager Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approved Cost'
+		dataType: double
+		isHidden
+		lineageTag: 416911b1-5623-4163-9a04-7d0a66e7c1bc
+		summarizeBy: sum
+		sourceColumn: Approved Cost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency ID'
+		dataType: string
+		isHidden
+		lineageTag: 378b7c3d-2b21-428e-825c-513adcbf1b77
+		summarizeBy: none
+		sourceColumn: Transaction Currency ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Currency Name'
+		dataType: string
+		isHidden
+		lineageTag: 29be51fc-ab64-4a45-8886-2595d4a97c9f
+		summarizeBy: none
+		sourceColumn: Transaction Currency Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		isHidden
+		lineageTag: 9bca3ef5-6b21-4de4-a48f-18d2d45d7f5a
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approved Cost (Base)'
+		dataType: double
+		isHidden
+		lineageTag: 83264a5f-a5a5-4611-8570-6c0da589fb8a
+		summarizeBy: sum
+		sourceColumn: Approved Cost (Base)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approved Effort Finish Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: a5426a1f-4a41-4f9a-9533-554d36adc30b
+		summarizeBy: none
+		sourceColumn: Approved Effort Finish Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approved Effort Start Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 9b17d79b-ba8c-4b19-8030-8be0d098957c
+		summarizeBy: none
+		sourceColumn: Approved Effort Start Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approved Estimated Effort'
+		dataType: double
+		isHidden
+		lineageTag: 3779ca01-72d6-476f-b7ad-ef028ad83355
+		summarizeBy: sum
+		sourceColumn: Approved Estimated Effort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approved Sell'
+		dataType: double
+		isHidden
+		lineageTag: 117ebff0-3830-4d55-b658-ab4037f17bc3
+		summarizeBy: sum
+		sourceColumn: Approved Sell
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approved Sell (Base)'
+		dataType: double
+		isHidden
+		lineageTag: 447f66cf-59b1-4707-b9e9-0a3c6b8f7db3
+		summarizeBy: sum
+		sourceColumn: Approved Sell (Base)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Initiative Id'
+		dataType: string
+		isHidden
+		lineageTag: 7ee6643f-df35-4b60-973d-ab3548e66bde
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Cost'
+		dataType: double
+		isHidden
+		lineageTag: 0a157b2a-dfd6-42f8-8db7-930325facaa8
+		summarizeBy: sum
+		sourceColumn: Proposed Cost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Proposed Cost (Base)'
+		dataType: double
+		isHidden
+		lineageTag: 9b429c22-300c-4cdd-9fc0-b74860bd2521
+		summarizeBy: sum
+		sourceColumn: Proposed Cost (Base)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Proposed Effort Finish Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1afd75dc-a851-41dc-90af-e5bbb572c7db
+		summarizeBy: none
+		sourceColumn: Proposed Effort Finish Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Effort Start Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e3b74b76-f8ca-44b2-be86-a270ddc807a1
+		summarizeBy: none
+		sourceColumn: Proposed Effort Start Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Sell'
+		dataType: double
+		isHidden
+		lineageTag: c17d65eb-b6a1-4d86-92a5-e1a1ad6c70d6
+		summarizeBy: sum
+		sourceColumn: Proposed Sell
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Proposed Sell (Base)'
+		dataType: double
+		isHidden
+		lineageTag: 92381dc0-fee1-4dbe-a9d4-b5c180862592
+		summarizeBy: sum
+		sourceColumn: Proposed Sell (Base)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Submit Approval at Sumeru'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d160c07-391e-4d7c-9f1b-95e09fd18b08
+		summarizeBy: none
+		sourceColumn: Submit Approval at Sumeru
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submit Approval at Sumeru Name'
+		dataType: string
+		isHidden
+		lineageTag: f203c733-7989-4570-9d80-418fb876d9ee
+		summarizeBy: none
+		sourceColumn: Submit Approval at Sumeru Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Name'
+		dataType: string
+		lineageTag: 9b5ec7ff-6d11-4f79-8ef0-6cfdc933e540
+		summarizeBy: none
+		sourceColumn: Initiative Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proposal_URL
+		dataType: string
+		lineageTag: a3281e23-27e9-4425-bed3-4ca343cc1c22
+		summarizeBy: none
+		sourceColumn: Proposal_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Proposals = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				
+				SELECT [sensei_proposalid] AS [Proposal ID],
+				       [createdon] AS [Created On],
+				       [createdby] AS [Created By],
+				       [modifiedon] AS [Modified On],
+				       [modifiedby] AS [Modified By],
+				       [createdonbehalfby] AS [Created On Behalf By],
+				       [modifiedonbehalfby] AS [Modified On Behalf By],
+				       [createdbyname] AS [Created By Name],
+				       [modifiedbyname] AS [Modified By Name],
+				       [ownerid] AS [Owner ID],
+				       [owneridname] AS [Owner Name],
+				       [owningbusinessunit] AS [Owning Business Unit],
+				       [owninguser] AS [Owning User],
+				       [owningteam] AS [Owning Team],
+				       [owningbusinessunitname] AS [Owning Business Unit Name],
+				       [statecode] AS [State Code],
+				       [statecodename] AS [State Code Name],
+				       [statuscode] AS [Status Code],
+				       [statuscodename] AS [Status Code Name],
+				       [sensei_name] AS [Name],
+				       [processid] AS [Process ID],
+				       [stageid] AS [Stage ID],
+				       [traversedpath] AS [Traversed Path],
+				       [sensei_businessbenefits] AS [Business Benefits],
+				       [sensei_department] AS [Department],
+				       [sensei_departmentname] AS [Department Name],
+				       [sensei_estimatedeffort] AS [Estimated Effort],
+				       [sensei_financialbenefits] AS [Financial Benefits],
+				       [sensei_investmentcategory] AS [Investment Category],
+				       [sensei_investmentcategoryname] AS [Investment Category Name],
+				       [sensei_outcome] AS [Outcome],
+				       [sensei_outcomecomments] AS [Outcome Comments],
+				       [sensei_problemstatement] AS [Problem Statement],
+				       [sensei_project] AS [Project],
+				       [sensei_projectmanager] AS [Project Manager],
+				       [sensei_proposalcosts] AS [Proposal Costs],
+				       [sensei_proposaldescription] AS [Proposal Description],
+				       [sensei_proposedfinish] AS [Proposed Finish],
+				       [sensei_proposedgolivedate] AS [Proposed Go-Live Date],
+				       [sensei_proposedstart] AS [Proposed Start],
+				       [sensei_sponsor] AS [Sponsor],
+				       [sensei_status] AS [Status],
+				       [sensei_statusname] AS [Status Name],
+				       [sensei_submitapproval] AS [Submit Approval],
+				       [sensei_submitapprovalname] AS [Submit Approval Name],
+				       [sensei_roi] AS [ROI],
+				       [sensei_projectname] AS [Project Name],
+				       [sensei_sponsorname] AS [Sponsor Name],
+				       [sensei_projectmanagername] AS [Project Manager Name],
+				       [sensei_approvedcost] AS [Approved Cost],
+				       [transactioncurrencyid] AS [Transaction Currency ID],
+				       [transactioncurrencyidname] AS [Transaction Currency Name],
+				       [exchangerate] AS [Exchange Rate],
+				       [sensei_approvedcost_base] AS [Approved Cost (Base)],
+				       [sensei_approvedeffortfinishdate] AS [Approved Effort Finish Date],
+				       [sensei_approvedeffortstartdate] AS [Approved Effort Start Date],
+				       [sensei_approvedestimatedeffort] AS [Approved Estimated Effort],
+				       [sensei_approvedsell] AS [Approved Sell],
+				       [sensei_approvedsell_base] AS [Approved Sell (Base)],
+				       [sensei_initiative] AS [Initiative],
+				       [sensei_proposedcost] AS [Proposed Cost],
+				       [sensei_proposedcost_base] AS [Proposed Cost (Base)],
+				       [sensei_proposedeffortfinishdate] AS [Proposed Effort Finish Date],
+				       [sensei_proposedeffortstartdate] AS [Proposed Effort Start Date],
+				       [sensei_proposedsell] AS [Proposed Sell],
+				       [sensei_proposedsell_base] AS [Proposed Sell (Base)],
+				       [sensei_submitapprovalatsumeru] AS [Submit Approval at Sumeru],
+				       [sensei_submitapprovalatsumeruname] AS [Submit Approval at Sumeru Name],
+				       [sensei_initiativename] AS [Initiative Name],
+					   CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_proposal&id=',[sensei_proposalid]) as Proposal_URL
+				FROM [dbo].[sensei_proposal]
+					CROSS JOIN (
+								  SELECT appmoduleid 
+									FROM appmodule 
+								   WHERE uniquename = 'sensei_kaizen'
+								   ) AS app
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Project", "Project Id"}, {"Initiative", "Initiative Id"}, {"Name", "Proposals Name"}, {"Status Code Name", "Proposals Status"}, {"Proposal Description", "Description"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

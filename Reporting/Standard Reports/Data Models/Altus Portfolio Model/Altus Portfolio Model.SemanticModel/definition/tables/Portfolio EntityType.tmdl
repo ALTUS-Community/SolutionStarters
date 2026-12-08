@@ -1,0 +1,29 @@
+table 'Portfolio EntityType'
+	isHidden
+	lineageTag: 728dd338-48b7-4940-a4f0-78b6373cbf9a
+
+	column 'Entity Type'
+		isHidden
+		lineageTag: 98baf318-3e7c-4906-9986-1c7e1a5d0e45
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Entity Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Portfolio EntityType' = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Entity Type", STRING,
+				    {
+				        { "Project" },
+				        { "Program" }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 5e844c86942c47bfbc0287f87202c861
+

@@ -1,0 +1,806 @@
+table Risks
+	lineageTag: ae203a89-21a7-442d-a3c3-e5a5401196b2
+
+	column 'Risk Id'
+		dataType: string
+		lineageTag: 71341419-ab8a-41ef-9220-717b52c7d8d6
+		summarizeBy: none
+		sourceColumn: Risk Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 8347e9bb-9063-4363-96e3-1d436b92fc87
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		isHidden
+		lineageTag: f3e99652-d9cc-4e41-854d-037818f5253d
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: f81eca4b-8d6e-4fb7-9774-822c3b855906
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		lineageTag: 2335c76a-14f4-404c-b0fb-fe51ef58af17
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 83b41682-691c-4e90-a75b-4e7bac8fbec7
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: cd5e5bb5-e4de-468a-b3b7-adc6c85c0f27
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: 10642ba4-388e-4321-a1e1-6d0debc64783
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 625bbaa0-e24d-4f2f-a196-2e5bfe9124bc
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		isHidden
+		lineageTag: eb4a0ba9-3f3a-4251-b5ea-cd82b30c46e6
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		isHidden
+		lineageTag: ea2e31d2-ba69-421b-a5b9-1eb78417fa18
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		isHidden
+		lineageTag: 1630de71-2da3-4f2f-8461-656a83c1215e
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 83d0187f-6527-4aba-977c-58284fa1e9c7
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: da8e8444-2b11-4946-a9c4-a16f982df8a9
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Status'
+		dataType: string
+		lineageTag: 11862076-9cf6-47d7-ad4b-1a8207300acd
+		summarizeBy: none
+		sourceColumn: Risk Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Name'
+		dataType: string
+		lineageTag: 03080b89-451a-4a75-8a1f-13a4215be4a9
+		summarizeBy: none
+		sourceColumn: Risk Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		isHidden
+		lineageTag: a4ab4a01-f9af-4353-815b-d80d50e6bb51
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Benefit
+		dataType: string
+		lineageTag: 3143cf44-60a2-4396-909e-82e4a133f482
+		summarizeBy: none
+		sourceColumn: Benefit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: int64
+		formatString: 0
+		lineageTag: d235f5be-9ede-46c4-90f1-9e685b1eddeb
+		summarizeBy: sum
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 6d63d544-e671-46e2-8d3e-2d50f0f40d4e
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consequence
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e24a7f9-c16c-473b-851a-2c8db0117eae
+		summarizeBy: none
+		sourceColumn: Consequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consequence Name'
+		dataType: string
+		lineageTag: 8c2dfb52-0abc-41f6-a52b-dce4aa97ab4e
+		summarizeBy: none
+		sourceColumn: Consequence Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contingency Plan'
+		dataType: string
+		lineageTag: 8f3937e2-25fe-45de-b797-4221429523f9
+		summarizeBy: none
+		sourceColumn: Contingency Plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		lineageTag: e01b9410-726a-41f9-93c3-4c473aac303c
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency Id'
+		dataType: string
+		isHidden
+		lineageTag: de7e9caf-e7f0-4254-bbed-a6d943a11f95
+		summarizeBy: none
+		sourceColumn: Transaction Currency Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Currency Name'
+		dataType: string
+		lineageTag: 26bf79ae-9f79-4238-a7b2-7447fde83125
+		summarizeBy: none
+		sourceColumn: Transaction Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		lineageTag: 628aad63-0b8b-415a-9bc0-950a0de2509c
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Base'
+		dataType: double
+		lineageTag: 5b98a7fd-7335-41d2-976b-a3c0d1db530b
+		summarizeBy: sum
+		sourceColumn: Cost Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Description
+		dataType: string
+		lineageTag: 168180dc-e5c9-46f1-bba3-153e82533c0d
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bb0b6833-5149-45ed-a2aa-ba8a0fa3324c
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Risk Internal Id'
+		dataType: string
+		isHidden
+		lineageTag: d61b40a0-3376-4bad-9aff-fe62759f5cf8
+		summarizeBy: none
+		sourceColumn: Risk Internal Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Likelihood
+		dataType: int64
+		formatString: 0
+		lineageTag: 85ca4091-c5c4-48aa-86b8-307eed36c458
+		summarizeBy: none
+		sourceColumn: Likelihood
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Likelihood Name'
+		dataType: string
+		lineageTag: 3daa41b0-6ddc-4e9c-a92e-00e0d0cb8383
+		summarizeBy: none
+		sourceColumn: Likelihood Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mitigation Plan'
+		dataType: string
+		lineageTag: f9ed1685-d5aa-415f-ba29-e82bc2d44dc7
+		summarizeBy: none
+		sourceColumn: Mitigation Plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		isHidden
+		lineageTag: a8eed133-f46a-4f3d-9c13-f364bb23d420
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		isHidden
+		lineageTag: e87b198c-a7b4-4045-948a-f783dea7b446
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		lineageTag: ed8d9e07-0e25-42fd-a43e-d82b134c7b0e
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trigger
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c12ba13-4822-43fd-b07b-f82ed358cde9
+		summarizeBy: sum
+		sourceColumn: Trigger
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trigger Name'
+		dataType: string
+		lineageTag: 0931855d-b4df-42a0-a366-f89b8ccbda39
+		summarizeBy: none
+		sourceColumn: Trigger Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trigger Description'
+		dataType: string
+		lineageTag: 5a05c066-241a-4d88-96ed-9d4c44cb3025
+		summarizeBy: none
+		sourceColumn: Trigger Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consequence Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1afce28f-6d86-46fd-8807-73e8295077bf
+		summarizeBy: sum
+		sourceColumn: Consequence Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Likelihood Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: 069307df-023b-4979-9b64-658b0d90935f
+		summarizeBy: sum
+		sourceColumn: Likelihood Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fc62749-fb59-45bb-a1f4-526e8a3693d8
+		summarizeBy: sum
+		sourceColumn: Risk Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: a4d5d991-01a4-4932-bce1-292fa1f3924f
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Name'
+		dataType: string
+		lineageTag: c2aea5d5-c719-4929-b7ed-2f1322b4baf1
+		summarizeBy: none
+		sourceColumn: Benefit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 070209b7-8e5e-4f8f-ab88-d7f43ee10876
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 77c553c7-3147-4715-8002-d0c43a92cfa3
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To Name'
+		dataType: string
+		lineageTag: 10262c0a-7e38-4eab-b314-9efd7555df81
+		summarizeBy: none
+		sourceColumn: Assigned To Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To Yomi Name'
+		dataType: string
+		isHidden
+		lineageTag: d9594021-28d8-447e-afac-a23aaff0f954
+		summarizeBy: none
+		sourceColumn: Assigned To Yomi Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Owner'
+		dataType: string
+		lineageTag: be9a50f6-6c54-4a89-84a5-8e80a74a0045
+		summarizeBy: none
+		sourceColumn: Risk Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Owner Name'
+		dataType: string
+		lineageTag: f3ec8563-4d2f-425b-a50b-5ca98a0664f4
+		summarizeBy: none
+		sourceColumn: Risk Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In Program Report'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 719d6d25-9656-44a6-b589-3346ef068dab
+		summarizeBy: none
+		sourceColumn: Include In Program Report
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In Program Report Name'
+		dataType: string
+		lineageTag: 020f26e0-e231-4f9e-9f4d-6acf8845304e
+		summarizeBy: none
+		sourceColumn: Include In Program Report Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In PSR'
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d8d5478d-0a7c-4796-934a-3d5fddde809b
+		summarizeBy: none
+		sourceColumn: Include In PSR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In PSR Name'
+		dataType: string
+		lineageTag: 40d7da1d-ffb9-405b-9895-e7c4d834c46e
+		summarizeBy: none
+		sourceColumn: Include In PSR Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskMatrixScore = ```
+			
+			VAR Likelihood = RIGHT(FORMAT('Risks'[Likelihood], "0"), 1)
+			VAR Consequence = RIGHT(FORMAT('Risks'[Consequence], "0"), 1)
+			RETURN
+			Likelihood & Consequence
+			
+			```
+		lineageTag: d77e47b2-c362-45d9-a5ce-c7ec6d68114c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date Display' = ```
+			
+			IF( 
+			    ISBLANK( 'Risks'[Due Date] ), 
+			    "No Due Date", 
+			    FORMAT( 'Risks'[Due Date], "dd/mm/yy" ) 
+			)
+			
+			```
+		lineageTag: 88297f4e-2949-4d3a-844e-e502663dfef6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProjectId
+		dataType: string
+		lineageTag: b5ec63f5-ca13-455e-bb4f-83b95a5fc15e
+		summarizeBy: none
+		sourceColumn: Proj_ProjectId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProgramId
+		dataType: string
+		lineageTag: 6a7325c2-3b85-4b13-914a-2a5553a1bce1
+		summarizeBy: none
+		sourceColumn: Proj_ProgramId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProjectName
+		dataType: string
+		lineageTag: 0c2babe4-b982-4b28-ae1f-8d172881e4e0
+		summarizeBy: none
+		sourceColumn: Proj_ProjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramId_Resolved
+		dataType: string
+		lineageTag: 530d5e92-a61e-440c-a1f2-3f65961e268e
+		summarizeBy: none
+		sourceColumn: ProgramId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column PortfolioId_Resolved
+		dataType: string
+		lineageTag: db4bee0d-79d5-4f38-be5a-bee1d3bc0738
+		summarizeBy: none
+		sourceColumn: PortfolioId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_PortfolioId
+		dataType: string
+		lineageTag: dd2e4edf-975e-44c3-98de-3abb14bf92c3
+		summarizeBy: none
+		sourceColumn: Proj_PortfolioId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Risk_URL
+		dataType: string
+		lineageTag: d8b1abdb-4580-44c3-a96c-fcbf9ca9cbe0
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Risk_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProgramName
+		dataType: string
+		lineageTag: 660f82b2-119f-4631-b6dd-a022a2ec5c5a
+		summarizeBy: none
+		sourceColumn: Proj_ProgramName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prog_ProgramId
+		dataType: string
+		lineageTag: 10d1c240-c1b6-46c1-92e0-f2c7832d7bad
+		summarizeBy: none
+		sourceColumn: Prog_ProgramId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prog_ProgramName
+		dataType: string
+		lineageTag: a31cf560-3a19-4b89-9d77-b06de51e83b8
+		summarizeBy: none
+		sourceColumn: Prog_ProgramName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prog_PortfolioId
+		dataType: string
+		lineageTag: 226812bf-58d7-471b-98db-cda4e01b7524
+		summarizeBy: none
+		sourceColumn: Prog_PortfolioId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prog_PortfolioName
+		dataType: string
+		lineageTag: 9a43f89e-4604-4742-a78b-d2181b516e82
+		summarizeBy: none
+		sourceColumn: Prog_PortfolioName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Level'
+		dataType: string
+		lineageTag: ecc32d0f-95dd-4c01-96b7-5d660f6fabde
+		summarizeBy: none
+		sourceColumn: Risk Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectId_Resolved
+		dataType: string
+		lineageTag: 4746f50d-6d4f-46ed-80bd-10bfc58f8fed
+		summarizeBy: none
+		sourceColumn: ProjectId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Risks = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				
+				    // Define the SQL query
+				    SQL = "
+				    SELECT 
+				        risk.sensei_riskid                                  AS [Risk Id],
+				        CONVERT(date, risk.createdon)                       AS [Created On],
+				        risk.createdby                                      AS [createdbyid],
+				        CONVERT(date, risk.modifiedon)                      AS [Modified On],
+				        risk.modifiedby                                     AS [modifiedbyid],
+				        risk.createdbyname                                  AS [Created By Name],
+				        risk.modifiedbyname                                 AS [Modified By Name],
+				        risk.ownerid                                        AS [Owner Id],
+				        risk.owneridname                                    AS [Owner Name],
+				        risk.owningbusinessunit                             AS [owningbusinessunitid],
+				        risk.owninguser                                     AS [owninguserid],
+				        risk.owningteam                                     AS [owningteamid],
+				        risk.owningbusinessunitname                         AS [Owning Business Unit Name],
+				        risk.statuscode                                     AS [Status Code],
+				        risk.statuscodename                                 AS [Risk Status],
+				        risk.sensei_name                                    AS [Risk Name],
+				        risk.sensei_assignedto                              AS [Assigned To],
+				        risk.sensei_benefit                                 AS [Benefit],
+				        risk.sensei_category                                AS [Category],
+				        risk.sensei_categoryname                            AS [Category Name],
+				        risk.sensei_consequence                             AS [Consequence],
+				        risk.sensei_consequencename                         AS [Consequence Name],
+				        risk.sensei_contingencyplan                         AS [Contingency Plan],
+				        risk.sensei_cost                                    AS [Cost],
+				        risk.transactioncurrencyid                          AS [Transaction Currency Id],
+				        risk.transactioncurrencyidname                      AS [Transaction Currency Name],
+				        risk.exchangerate                                   AS [Exchange Rate],
+				        risk.sensei_cost_base                               AS [Cost Base],
+				        risk.sensei_description                             AS [Description],
+				        CONVERT(date, risk.sensei_duedate)                  AS [Due Date],
+				        risk.sensei_id                                      AS [Risk Internal Id],
+				        risk.sensei_likelihood                              AS [Likelihood],
+				        risk.sensei_likelihoodname                          AS [Likelihood Name],
+				        risk.sensei_mitigationplan                          AS [Mitigation Plan],
+				        risk.sensei_portfolio                               AS [Portfolio Id],
+				        risk.sensei_program                                 AS [Program Id],
+				        risk.sensei_project                                 AS [Project Id],
+				        risk.sensei_trigger                                 AS [Trigger],
+				        risk.sensei_triggername                             AS [Trigger Name],
+				        risk.sensei_triggerdescription                      AS [Trigger Description],
+				        risk.sensei_consequenceindex                        AS [Consequence Index],
+				        risk.sensei_likelihoodindex                         AS [Likelihood Index],
+				        risk.sensei_riskscore                               AS [Risk Score],
+				        risk.sensei_projectname                             AS [Project Name],
+				        risk.sensei_benefitname                             AS [Benefit Name],
+				        risk.sensei_portfolioname                           AS [Portfolio Name],
+				        risk.sensei_programname                             AS [Program Name],
+				        risk.sensei_assignedtoname                          AS [Assigned To Name],
+				        risk.sensei_assignedtoyominame                      AS [Assigned To Yomi Name],
+				        risk.sensei_riskowner                               AS [Risk Owner],
+				        risk.sensei_riskownername                           AS [Risk Owner Name],
+				        risk.sensei_includeinprogramreport                  AS [Include In Program Report],
+				        risk.sensei_includeinprogramreportname              AS [Include In Program Report Name],
+				        risk.sensei_includeinpsr                            AS [Include In PSR],
+				        risk.sensei_includeinpsrname                        AS [Include In PSR Name],
+				
+				
+				        p.sensei_projectid                                  AS Proj_ProjectId,
+				        p.sensei_program                                    AS Proj_ProgramId,
+				        p.sensei_reportingportfolio                         AS Proj_PortfolioId,
+				        p.sensei_name                                       AS Proj_ProjectName,
+				        p.sensei_programname                                AS Proj_ProgramName,
+				
+				  
+				        pg.sensei_programid                                 AS Prog_ProgramId,
+				        pg.sensei_name                                      AS Prog_ProgramName,
+				        pg.sensei_portfolio                                 AS Prog_PortfolioId,
+				        pg.sensei_portfolioname                             AS Prog_PortfolioName,
+				
+				
+				         CAST(
+				            COALESCE(
+				                NULLIF(LTRIM(RTRIM(risk.sensei_project)), ''),
+				                NULLIF(LTRIM(RTRIM(p.sensei_projectid)), '')
+				            ) AS NVARCHAR(100)
+				        ) AS ProjectId_Resolved,
+				
+				        CAST(
+				            COALESCE(
+				                NULLIF(LTRIM(RTRIM(risk.sensei_program)), ''),
+				                NULLIF(LTRIM(RTRIM(p.sensei_program)), '')
+				            ) AS NVARCHAR(100)
+				        ) AS ProgramId_Resolved,
+				
+				    CAST(
+				    COALESCE(
+				                NULLIF(LTRIM(RTRIM(risk.sensei_portfolio)), ''),
+				                NULLIF(LTRIM(RTRIM(p.sensei_reportingportfolio)), ''),   -- from Project
+				                NULLIF(LTRIM(RTRIM(pg.sensei_portfolio)), '')            -- fallback from Program
+				            ) AS NVARCHAR(100)
+				        ) AS PortfolioId_Resolved,
+				
+				
+				      --  CASE 
+				       --     WHEN p.sensei_name IS NOT NULL THEN p.sensei_name
+				      --      ELSE NULL
+				      --  END AS [Resolved Project Name],
+				    CASE 
+				        WHEN p.sensei_projectid IS NOT NULL THEN 'Project'
+				        WHEN pg.sensei_programid IS NOT NULL THEN 'Program'
+				        WHEN risk.sensei_portfolio IS NOT NULL THEN 'Portfolio'
+				        ELSE 'Unassigned'
+				END AS [Risk Level],
+				
+				
+				        CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_risk&id=',risk.sensei_riskid) AS [Risk_URL]
+				
+				    FROM dbo.sensei_risk AS risk
+				        LEFT JOIN dbo.sensei_project AS p
+				            ON LTRIM(RTRIM(p.sensei_projectid)) = LTRIM(RTRIM(risk.sensei_project))
+				        LEFT JOIN dbo.sensei_program AS pg
+				            ON LTRIM(RTRIM(pg.sensei_programid)) = LTRIM(RTRIM(risk.sensei_program))
+				        CROSS JOIN (
+				            SELECT appmoduleid 
+				            FROM appmodule 
+				            WHERE uniquename = 'sensei_kaizen'
+				        ) AS app
+				    ",
+				
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,
+				        SQL,
+				        null,
+				        [EnableFolding = true]
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

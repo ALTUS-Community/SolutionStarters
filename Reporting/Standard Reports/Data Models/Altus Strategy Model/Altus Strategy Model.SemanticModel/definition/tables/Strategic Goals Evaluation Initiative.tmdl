@@ -1,0 +1,485 @@
+table 'Strategic Goals Evaluation Initiative'
+	lineageTag: 3ff3c687-6055-4354-92af-78fd1b623ebe
+
+	column 'Category Id'
+		dataType: string
+		isHidden
+		lineageTag: c98f4f44-1917-4700-830f-15c4a2288d07
+		summarizeBy: none
+		sourceColumn: Category Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 3dcb39e6-6a27-4376-8b44-0cb9d4b408fd
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Description'
+		dataType: string
+		lineageTag: c8c83c55-8077-4d8e-92f5-9ae57333d211
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Id'
+		dataType: string
+		isHidden
+		lineageTag: 82c30f26-c59a-4d0f-b264-e04f3518cbab
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impact Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93a5f3a2-f2ef-4e03-937d-99274ee045fe
+		summarizeBy: count
+		sourceColumn: Impact Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impact Name'
+		dataType: string
+		lineageTag: 53dfd7de-e8b2-4fec-8983-ea198f6e0eed
+		summarizeBy: none
+		sourceColumn: Impact Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Name'
+		dataType: string
+		lineageTag: 284f80b1-1758-466c-8af7-d3b5171a4b52
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Models'
+		dataType: int64
+		formatString: 0
+		lineageTag: fbb91be8-22fa-44d9-9ccc-9cdfa97c5f1c
+		summarizeBy: none
+		sourceColumn: Number of Models
+
+		annotation SummarizationSetBy = User
+
+	column 'Number of Models Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 296b025a-dde2-4815-b25e-7b05e7fa1b83
+		summarizeBy: none
+		sourceColumn: Number of Models Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Id'
+		dataType: string
+		isHidden
+		lineageTag: 1faae81f-4441-4ba1-bd6c-ff4c2a6315b9
+		summarizeBy: none
+		sourceColumn: Strategic Goal Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name'
+		dataType: string
+		lineageTag: 0aa3c1ee-360b-4728-b914-4a6bbac48090
+		summarizeBy: none
+		sourceColumn: Strategic Goal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objective
+		dataType: string
+		lineageTag: 6504ab38-a2c1-4ccd-8e4f-4df6deae215f
+		summarizeBy: none
+		sourceColumn: Objective
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		isHidden
+		lineageTag: 5a67e132-8a60-4af9-baa2-8a89a317992f
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: a08bf254-7e93-4b5b-a3b5-645627c2daeb
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		isHidden
+		lineageTag: fcbadd1d-c8b0-476f-8a74-137a8aa24c9f
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: fbe5c645-8877-4c53-8a71-38a43de589e7
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme Id'
+		dataType: string
+		isHidden
+		lineageTag: 524859ec-c7e5-4d15-a1c0-849e38f5894f
+		summarizeBy: none
+		sourceColumn: Strategic Theme Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme Name'
+		dataType: string
+		lineageTag: 44e822e8-f329-4911-91b6-d3a7b9dbc477
+		summarizeBy: none
+		sourceColumn: Strategic Theme Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: f43917de-2730-4cbb-9f02-be6706199e69
+		summarizeBy: none
+		sourceColumn: Target Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Unit of Measure Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca6ba3f6-87ab-4a89-9a1f-8161ee995cf1
+		summarizeBy: none
+		sourceColumn: Unit of Measure Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Unit of Measure Name'
+		dataType: string
+		lineageTag: 408d4ef5-5683-41fc-9fea-f07e9ce774f9
+		summarizeBy: none
+		sourceColumn: Unit of Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: a24fc1f7-8212-4135-a362-e647335f94f5
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Evaluation Point Id'
+		dataType: string
+		isHidden
+		lineageTag: e77bc86d-a2a8-4928-be9d-fb2ac123e0ee
+		summarizeBy: none
+		sourceColumn: Evaluation Point Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Point Name'
+		dataType: string
+		lineageTag: ff653e6d-ff47-4208-bf98-9dd08963f8e5
+		summarizeBy: none
+		sourceColumn: Evaluation Point Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Points
+		dataType: int64
+		formatString: 0
+		lineageTag: dbdaae24-b684-4fed-9b78-3ad94e945cd9
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: double
+		lineageTag: 0c8b8b6f-0db7-4aac-a699-334cbbba9bf9
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statement
+		dataType: string
+		lineageTag: f93d5c52-42f2-4d16-89a5-30b4c7747723
+		summarizeBy: none
+		sourceColumn: Statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Id'
+		dataType: string
+		isHidden
+		lineageTag: 63e5aaae-cca7-447f-bcab-e4572cae1ff0
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Name'
+		dataType: string
+		lineageTag: bf322966-96a8-4a8a-80bf-e181b26894c9
+		summarizeBy: none
+		sourceColumn: Initiative Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Initiative Evaluation Point Name'
+		dataType: string
+		lineageTag: 19220d6d-94c2-454e-af62-f7ceebbe7374
+		summarizeBy: none
+		sourceColumn: Initiative Evaluation Point Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Model Id'
+		dataType: string
+		isHidden
+		lineageTag: 244a4d48-9a6e-42a6-b13b-fab6deb9112e
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Model Name'
+		dataType: string
+		lineageTag: 3ef3aa4d-55bf-45a4-8851-1a82e4f72e22
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: int64
+		formatString: 0
+		lineageTag: e7d9edb1-2e08-4f52-a315-f2d46c2f09a6
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Prioritisation Model Status'
+		dataType: string
+		lineageTag: e5a8b57c-3bc2-46e7-9f20-75d06e86fe6a
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Type'
+		dataType: string
+		lineageTag: 57901cf4-e988-420b-9e04-345347a4f0c8
+		summarizeBy: none
+		sourceColumn: Initiative Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Idea Id'
+		dataType: string
+		isHidden
+		lineageTag: 8948eb33-49e8-43a5-a265-0b7427e858b0
+		summarizeBy: none
+		sourceColumn: Idea Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		lineageTag: 0d2313e0-1776-44d2-ad2d-0ea742e36ac5
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposal Id'
+		dataType: string
+		isHidden
+		lineageTag: 1a5aa066-b4cf-4a1f-8dae-4585b6f1dd12
+		summarizeBy: none
+		sourceColumn: Proposal Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: f2f0b8e0-fa83-444b-9453-8fff7606b0df
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impact Score Grouped' = ```
+			
+			VAR ThisGoal = 'Strategic Goals Evaluation Initiative'[Strategic Goal Name]
+			VAR ThisInitiative = 'Strategic Goals Evaluation Initiative'[Initiative Name]
+			RETURN
+			CALCULATE(
+			    SUMX(
+			        FILTER(
+			            'Strategic Goals Evaluation Initiative',
+			            'Strategic Goals Evaluation Initiative'[Strategic Goal Name] = ThisGoal &&
+			            'Strategic Goals Evaluation Initiative'[Initiative Name] = ThisInitiative
+			        ),
+			        VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			        VAR WeightValue = 'Strategic Goals Evaluation Initiative'[Weight]
+			        VAR IsNegative = CONTAINSSTRING(LOWER('Strategic Goals Evaluation Initiative'[Impact Name]), "negative")
+			        VAR AdjustedPoints = IF(IsNegative, -1 * PointsValue, PointsValue)
+			        RETURN AdjustedPoints * WeightValue
+			    )
+			)
+			
+			```
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Goals Evaluation Initiative' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				               select  ec.sensei_category as [Category Id],
+						ec.sensei_categoryname as [Category Name],
+						ec.sensei_description as [Description],
+						ec.sensei_evaluationcriteriaid as [Evaluation Criteria Id],
+						ec.sensei_impact as [Impact Id],
+						ec.sensei_impactname as [Impact Name],
+						ec.sensei_name as [Evaluation Criteria Name],
+						ec.sensei_numberofmodels as [Number of Models],
+						ec.sensei_numberofmodels_date as [Number of Models Date],
+						sg.sensei_strategicgoalid as [Strategic Goald Id],
+						sg.sensei_name as [Strategic Goal Name],
+						sg.sensei_objective as [Objective],
+						sg.sensei_portfolio as [Portfolio Id],
+						sg.sensei_portfolioname as [Portfolio Name],
+						sg.sensei_program as [Program Id],
+						sg.sensei_programname as [Program Name],
+						sg.sensei_strategictheme as [Strategic Theme Id],
+						sg.sensei_strategicthemename as [Strategic Theme Name],
+						sg.sensei_targetdate as [Target Date],
+						sg.sensei_unitofmeasure as [Unit of MeasureId],
+						sg.sensei_unitofmeasurename as [Unit of Measure Name],
+						sg.sensei_value as [Value],
+						iep.sensei_evaluationpoint as [Evaluation Point Id],
+						iep.sensei_evaluationpointname as [Evaluation Point Name],
+						ep.sensei_points as [Points],
+						ep.sensei_sortorder as [Sort Order],
+						ep.sensei_statement as [Statement],
+						iep.sensei_initiative as [Initiative Id],
+						iep.sensei_initiativename as [Initiative Name],
+						i.sensei_type as [Initiative Type],
+						i.sensei_idea as [Idea Id],
+						i.sensei_project as [Project Id],
+						i.sensei_projectname as [Project Name],
+						i.sensei_proposal as [Proposal Id],
+						iep.sensei_evaluationpointname as [Initiative Evaluation Point Name],
+						pec.sensei_prioritisationmodel as [Prioritisation Model Id],
+						pec.sensei_prioritisationmodelname as [Prioritisation Model Name],
+						pec.sensei_weight as [Weight],
+						pec.statuscodename as [Priorotisation Model Status]
+					   
+				  from sensei_initiativeevaluationpoint iep
+				       left outer join sensei_evaluationcriteria ec on ec.sensei_evaluationcriteriaid = iep.sensei_evaluationcriteria 
+					    left outer join  sensei_evaluationcriteriacategory ecc on ecc.sensei_evaluationcriteriacategoryid = ec.sensei_category
+				  left outer join sensei_evaluationcriteria_strategicgoal ecg on ec.sensei_evaluationcriteriaid = ecg.sensei_evaluationcriteriaid  
+				  left outer join sensei_strategicgoal sg on sg.sensei_strategicgoalid = ecg.sensei_strategicgoalid
+				 left outer join sensei_evaluationpoint ep on ep.sensei_evaluationpointid = iep.sensei_evaluationpoint
+				  
+				  left outer join sensei_initiative i on i.sensei_initiativeid = iep.sensei_initiative
+				  left outer join sensei_prioritisationmodelevaluationcriteria pec on pec.sensei_evaluationcriteria = ec.sensei_evaluationcriteriaid
+				
+				  where iep.sensei_evaluationcriteria is not null and  ec.statecodename = 'Active' and ecc.statecodename = 'Active'
+				  
+				
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Strategic Goald Id", "Strategic Goal Id"}, {"Priorotisation Model Status", "Prioritisation Model Status"}, {"Unit of MeasureId", "Unit of Measure Id"}, {"Description", "Evaluation Criteria Description"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each ([Initiative Name] <> null)),
+				    #"Uppercased Text" = Table.TransformColumns(#"Filtered Rows",{{"Project Id", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

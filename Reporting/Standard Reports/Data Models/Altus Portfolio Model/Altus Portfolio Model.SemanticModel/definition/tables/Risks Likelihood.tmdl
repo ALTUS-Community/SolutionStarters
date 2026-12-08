@@ -1,0 +1,58 @@
+table 'Risks Likelihood'
+	lineageTag: 4b9ca131-824b-4627-9b38-8f65453c28ab
+
+	column 'Likelihood Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b133736-8c5c-48e6-849f-1607478cbfd5
+		summarizeBy: none
+		sourceColumn: Likelihood Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Likelihood
+		dataType: string
+		lineageTag: 7a09a565-386b-43ee-a426-cd7da4ed1ab8
+		summarizeBy: none
+		sourceColumn: Likelihood
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Risks Likelihood' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+				SELECT 
+				    [choicevalue] AS sensei_likelihood
+					,[choicename] AS Likelihood
+				  FROM [dbo].[choicelabels]
+				  WHERE
+					[tablename] = 'sensei_risk'
+					AND [columnname] = 'sensei_likelihood'
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"sensei_likelihood", "Likelihood Id"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,188 @@
+table 'Innovation Measures'
+
+	column LastRefresh
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Innovation Last Refresh' = ```
+
+			FORMAT ( MAX ( 'Innovation Measures'[LastRefresh] ), "DD/MM/YY hh:mm AM/PM" )
+			```
+		displayFolder: Miscellaneous
+
+	measure '# Count of Ideas' = ```
+
+			COUNTROWS ( Ideas )
+			```
+		formatString: #,0
+		displayFolder: Ideas
+
+	measure 'Funnel Cost' = ```
+
+			CALCULATE ( SUM ( Ideas[Estimated Cost] ) )
+			```
+		formatString: #,0
+		displayFolder: Ideas
+
+	measure 'Idea Effort Score' = ```
+
+			VAR CALC = CALCULATE ( SUM ( Ideas[Effort Score] ) )
+			RETURN
+			    IF ( ISINSCOPE ( Ideas[Idea Name] ), CALC, BLANK () )
+			```
+		formatString: 0
+		displayFolder: Ideas
+
+	measure 'Idea Impact Score' = ```
+
+			VAR CALC = CALCULATE ( SUM ( Ideas[Impact Score] ) )
+			RETURN
+			    IF ( ISINSCOPE ( Ideas[Idea Name] ), CALC, BLANK () )
+			```
+		formatString: 0
+		displayFolder: Ideas
+
+	measure 'Idea Risk Score' = ```
+
+			VAR CALC = CALCULATE ( SUM ( Ideas[Risk Score] ) )
+			RETURN
+			    IF ( ISINSCOPE ( Ideas[Idea Name] ), CALC, BLANK () )
+			```
+		formatString: 0
+		displayFolder: Ideas
+
+	measure 'Count of Challenges' = ```
+
+			COUNTROWS ( Challenge )
+			```
+		formatString: 0
+		displayFolder: Challenges
+
+	measure 'Challenge Impact' = ```
+
+			CALCULATE ( SUM ( Challenge[Impact] ) )
+			```
+		formatString: 0
+		displayFolder: Challenges
+
+	measure 'Challenge Priority' = ```
+
+			CALCULATE ( SUM ( Challenge[Priority] ) )
+			```
+		formatString: 0
+		displayFolder: Challenges
+
+	measure 'Status Done Image' = ```
+
+			"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%2322A06B'/><path d='M7 12.5l3.2 3.2L17 9' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+			```
+		isHidden
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure 'Status Pending Image' = ```
+
+			"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='none' stroke='%23B3B0AD' stroke-width='2'/></svg>"
+			```
+		isHidden
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Stakeholders Status' = ```
+
+			IF (
+			    ISINSCOPE ( Challenge[Challenge Name] ),
+			    IF ( CALCULATE ( SUM ( Challenge[Identify Stakeholders] ) ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Launched Status' = ```
+
+			IF (
+			    ISINSCOPE ( Challenge[Challenge Name] ),
+			    IF ( CALCULATE ( SUM ( Challenge[Launch Challenge] ) ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Closed to new ideas Status' = ```
+
+			IF (
+			    ISINSCOPE ( Challenge[Challenge Name] ),
+			    IF ( CALCULATE ( SUM ( Challenge[Close Challenge To New Ideas] ) ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Reviewed Status' = ```
+
+			IF (
+			    ISINSCOPE ( Challenge[Challenge Name] ),
+			    IF ( CALCULATE ( SUM ( Challenge[Review Ideas] ) ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Closed Status' = ```
+
+			IF (
+			    ISINSCOPE ( Challenge[Challenge Name] ),
+			    IF ( CALCULATE ( SUM ( Challenge[Close Challenge] ) ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Proposal for Idea Status' = ```
+
+			IF (
+			    ISINSCOPE ( Ideas[Idea Name] ),
+			    IF ( CALCULATE ( COUNTROWS ( Ideas ), Ideas[Create Proposal] = TRUE () ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Ideas Submitted Status' = ```
+
+			IF (
+			    ISINSCOPE ( Ideas[Idea Name] ),
+			    IF ( CALCULATE ( COUNTROWS ( Ideas ), Ideas[Submit for Review] = TRUE () ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	measure '_Ideas Reviewed Status' = ```
+
+			IF (
+			    ISINSCOPE ( Ideas[Idea Name] ),
+			    IF ( CALCULATE ( COUNTROWS ( Ideas ), Ideas[Review Completed] = TRUE () ) > 0, [Status Done Image], [Status Pending Image] )
+			)
+			```
+		dataCategory: ImageUrl
+		displayFolder: Status Icons
+
+	partition 'Innovation Measures' = m
+		mode: import
+		source = ```
+				let
+				    Source = #table(type table [LastRefresh = datetime], {{DateTime.LocalNow()}})
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

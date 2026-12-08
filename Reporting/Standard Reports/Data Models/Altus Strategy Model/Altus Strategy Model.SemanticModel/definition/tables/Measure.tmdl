@@ -1,0 +1,1543 @@
+table Measure
+	lineageTag: 830fc034-0a3f-4c9a-8443-d47203f50797
+
+	measure Points = ```
+			
+			SUMX(
+			    VALUES('Evaluation Point'[Evaluation Criteria ID]), 
+			    CALCULATE(SUM('Evaluation Point'[Points]))
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: General
+		lineageTag: 02007750-9763-4a47-b71d-11b56bfa8045
+
+	measure 'Active Initiatives' = ```
+			
+			VAR Initiatives = 
+			    CALCULATE(
+			        DISTINCTCOUNTNOBLANK('Initiative Evaluation Prioritisation'[Initiative Id]),
+			        'Initiative Evaluation Prioritisation'[Initiative Status] = "Active"
+			    )
+			RETURN
+			 IF (ISBLANK(Initiatives),0,Initiatives)
+			```
+		formatString: 0
+		isHidden
+		displayFolder: General
+		lineageTag: a615b290-b804-4c43-879d-3af7f63b90d7
+
+	measure 'Rank Measure' = ```
+			
+			VAR maxRank = 
+			    CALCULATE(
+			        MAX('Initiative Evaluation Prioritisation'[Rank]),
+			        REMOVEFILTERS('Evaluation Criteria')
+			    )
+			RETURN 
+			    IF(ISBLANK(maxRank), "-", maxRank)
+			
+			```
+		formatString: 0
+		displayFolder: Prioritisation
+		lineageTag: 499f56eb-7cd7-46ca-aa32-51a183c9e951
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Score Measure' = ```
+			
+			VAR Maxscore = 
+			    CALCULATE(
+			        MAX('Initiative Evaluation Prioritisation'[Score]),
+			        REMOVEFILTERS('Evaluation Criteria')
+			    )
+			RETURN 
+			    IF(ISBLANK(Maxscore), "-", Maxscore)
+			
+			```
+		formatString: 0
+		displayFolder: Prioritisation
+		lineageTag: c8f61734-cfd5-4999-b35e-76b3fc910b71
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Prioritisation Gradient Color' = ```
+			
+			VAR EvalPoint = SELECTEDVALUE('Initiative Evaluation Prioritisation'[Evaluation Point Name])
+			VAR ImpactEP = CALCULATE(
+			    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Impact Name]),
+			    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = EvalPoint
+			)
+			VAR PointsVal = CALCULATE(
+			    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Points]),
+			    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = EvalPoint
+			)
+			
+			RETURN
+			IF(ISBLANK(PointsVal), BLANK(),
+			    VAR MinPoints_Pos = 
+			        CALCULATE(
+			            MIN('Initiative Evaluation Prioritisation'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Initiative Evaluation Prioritisation', 'Initiative Evaluation Prioritisation'[Evaluation Point Name],'Initiative Evaluation Prioritisation'[Evaluation Criteria Name]),
+			                'Initiative Evaluation Prioritisation'[Impact Name] = "Positive"
+			            )
+			        )
+			    VAR MaxPoints_Pos = 
+			        CALCULATE(
+			            MAX('Initiative Evaluation Prioritisation'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Initiative Evaluation Prioritisation', 'Initiative Evaluation Prioritisation'[Evaluation Point Name],'Initiative Evaluation Prioritisation'[Evaluation Criteria Name]),
+			                'Initiative Evaluation Prioritisation'[Impact Name] = "Positive"
+			            )
+			        )
+			    VAR MidPoints_Pos = MinPoints_Pos + QUOTIENT(MaxPoints_Pos - MinPoints_Pos, 2)
+			
+			    VAR MinPoints_Neg = 
+			        CALCULATE(
+			            MIN('Initiative Evaluation Prioritisation'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Initiative Evaluation Prioritisation', 'Initiative Evaluation Prioritisation'[Evaluation Point Name],'Initiative Evaluation Prioritisation'[Evaluation Criteria Name]),
+			                'Initiative Evaluation Prioritisation'[Impact Name] = "Negative"
+			            )
+			        )
+			    VAR MaxPoints_Neg = 
+			        CALCULATE(
+			            MAX('Initiative Evaluation Prioritisation'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Initiative Evaluation Prioritisation', 'Initiative Evaluation Prioritisation'[Evaluation Point Name],'Initiative Evaluation Prioritisation'[Evaluation Criteria Name]),
+			                'Initiative Evaluation Prioritisation'[Impact Name] = "Negative"
+			            )
+			        )
+			    VAR MidPoints_Neg = MinPoints_Neg + QUOTIENT(MaxPoints_Neg - MinPoints_Neg, 2)
+			
+			    VAR PosGradient = 
+			        SWITCH(
+			            TRUE(),
+			            PointsVal < MidPoints_Pos, "#f3fff5",
+			            PointsVal >= MidPoints_Pos && PointsVal < MaxPoints_Pos, "#E3F8E7",
+			            PointsVal >= MaxPoints_Pos, "#ADD9B3",
+			            BLANK()
+			        )
+			
+			    VAR NegGradient = 
+			        SWITCH(
+			            TRUE(),
+			            PointsVal < MidPoints_Neg, "#fcece8",
+			            PointsVal >= MidPoints_Neg && PointsVal < MaxPoints_Neg, "#F9CEC9",
+			            PointsVal >= MaxPoints_Neg, "#F2A8A0",
+			            BLANK()
+			        )
+			
+			    RETURN 
+			    IF(
+			        ImpactEP = "Positive", 
+			        PosGradient, 
+			        IF(
+			            ImpactEP = "Negative", 
+			            NegGradient, 
+			            BLANK()
+			        )
+			    )
+			)
+			
+			```
+		isHidden
+		displayFolder: Prioritisation
+		lineageTag: 580c7c51-924b-4389-9d39-5af1c01d2f7f
+
+	measure GradientColorTest = ```
+			
+			VAR EvalPoint = SELECTEDVALUE('Initiative Evaluation Prioritisation'[Evaluation Point Name])
+			VAR ImpactEP = CALCULATE(
+			    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Impact Name]),
+			    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = EvalPoint
+			)
+			VAR PointsVal = CALCULATE(
+			    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Points]),
+			    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = EvalPoint
+			)
+			
+			-- Green Gradient for Positive Impact
+			VAR MinPoints_Pos = CALCULATE(MIN('Initiative Evaluation Prioritisation'[Points]), 'Initiative Evaluation Prioritisation'[Impact Name] = "Positive")
+			VAR MaxPoints_Pos = CALCULATE(MAX('Initiative Evaluation Prioritisation'[Points]), 'Initiative Evaluation Prioritisation'[Impact Name] = "Positive")
+			VAR Range_Pos = MaxPoints_Pos - MinPoints_Pos
+			VAR MidPoints_Pos = (MinPoints_Pos + MaxPoints_Pos) / 2
+			
+			-- Red Gradient for Negative Impact
+			VAR MinPoints_Neg = CALCULATE(MIN('Initiative Evaluation Prioritisation'[Points]), 'Initiative Evaluation Prioritisation'[Impact Name] = "Negative")
+			VAR MaxPoints_Neg = CALCULATE(MAX('Initiative Evaluation Prioritisation'[Points]), 'Initiative Evaluation Prioritisation'[Impact Name] = "Negative")
+			VAR Range_Neg = MaxPoints_Neg - MinPoints_Neg
+			VAR MidPoints_Neg = (MinPoints_Neg + MaxPoints_Neg) / 2
+			
+			-- Apply color for Positive Impact based on dynamic range
+			VAR PosGradient = 
+			    SWITCH(
+			        TRUE(),
+			        PointsVal <= 2, "#f3fff5",     -- Light Green for lower half of range
+			        PointsVal > 2 && PointsVal < 3, "#f3fff9",  -- Medium Green for middle
+			        PointsVal >= 4, "#ADD9B3",      -- Dark Green for upper half
+			        BLANK()
+			    )
+			
+			-- Apply color for Negative Impact based on dynamic range
+			VAR NegGradient = 
+			    SWITCH(
+			        TRUE(),
+			        PointsVal <= 2, "#fcece8",     -- Light Red for lower half of range
+			        PointsVal > 2 && PointsVal < 3, "#fcece9",  -- Medium Red for middle
+			        PointsVal >= 4, "#F2A8A0",      -- Dark Red for upper half
+			        BLANK()
+			    )
+			
+			-- Return the correct gradient depending on Impact Name
+			RETURN 
+			IF(
+			    ImpactEP = "Positive", 
+			    PosGradient, 
+			    IF(
+			        ImpactEP = "Negative", 
+			        NegGradient, 
+			        BLANK()
+			    )
+			)
+			
+			```
+		isHidden
+		displayFolder: Prioritisation
+		lineageTag: 17d5242c-4cfa-4199-ad79-17fc59534e86
+
+	measure GradientScoreColor = ```
+			
+			VAR EvalScore = SELECTEDVALUE('Initiative Evaluation Prioritisation'[Score])
+			VAR CurrentPlanId = SELECTEDVALUE('Initiative Evaluation Prioritisation'[Plan Id])
+			
+			RETURN
+			IF(
+			    ISBLANK(EvalScore) || ISBLANK(CurrentPlanId),
+			    BLANK(),
+			
+			    VAR MinScore =
+			        CALCULATE(
+			            MIN('Initiative Evaluation Prioritisation'[Score]),
+			            ALLEXCEPT(
+			                'Initiative Evaluation Prioritisation',
+			                'Initiative Evaluation Prioritisation'[Plan Id]
+			            )
+			        )
+			
+			    VAR MaxScore =
+			        CALCULATE(
+			            MAX('Initiative Evaluation Prioritisation'[Score]),
+			            ALLEXCEPT(
+			                'Initiative Evaluation Prioritisation',
+			                'Initiative Evaluation Prioritisation'[Plan Id]
+			            )
+			        )
+			
+			    VAR MidScore = MinScore + DIVIDE(MaxScore - MinScore, 2, 0)
+			
+			    RETURN
+			        SWITCH(
+			            TRUE(),
+			            EvalScore < MidScore, "#F6FBFF",            -- Light Blue
+			            EvalScore >= MidScore && EvalScore < MaxScore, "#E6F4FF",  -- Medium Blue
+			            EvalScore >= MaxScore, "#71B7F4",           -- Dark Blue
+			            BLANK()
+			        )
+			)
+			
+			```
+		isHidden
+		displayFolder: Prioritisation
+		lineageTag: 6ea5520f-5d57-4c76-825d-feb510ac1953
+
+	measure ImpactFontColor = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE('Strategic Goals Evaluation Initiative'[Evaluation Criteria Name]) 
+			        && SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Impact Name]) = "Negative", 
+			        "#FF0000",  -- Red for Negative impact at Evaluation Criteria level
+			    ISINSCOPE('Strategic Goals Evaluation Initiative'[Evaluation Criteria Name]), 
+			        "#000000",  -- Black for Positive or other values at Evaluation Criteria level
+			    BLANK()  -- No formatting at Goal or Initiative levels
+			)
+			
+			```
+		isHidden
+		displayFolder: Goals
+		lineageTag: 26dc4c6a-f2ad-4db8-9156-e2ef2cbc90c1
+
+	measure 'Goal Evaluation Point' = ```
+			
+			VAR SelectedGoal = SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Strategic Goal Name])
+			VAR SelectedCriteria = SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Evaluation Criteria Name])
+			VAR SelectedInitiative = SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Initiative Name])
+			VAR EvaluationPoint = 
+			    CALCULATE(
+			        FIRSTNONBLANK('Strategic Goals Evaluation Initiative'[Evaluation Point Name], 1),
+			        'Strategic Goals Evaluation Initiative'[Strategic Goal Name] = SelectedGoal &&
+			        'Strategic Goals Evaluation Initiative'[Evaluation Criteria Name] = SelectedCriteria &&
+			        'Strategic Goals Evaluation Initiative'[Initiative Name] = SelectedInitiative
+			    )
+			RETURN
+			    IF(ISBLANK(EvaluationPoint), "-", EvaluationPoint)
+			
+			```
+		displayFolder: Goals
+		lineageTag: 34aad67b-14e4-4ca0-bf6c-0730d15cc9d9
+
+	measure 'Impact Count' = ```
+			
+			CALCULATE(
+			   COUNT('Strategic Goals Evaluation Initiative'[Impact Name]),
+			    FILTER(
+			        'Strategic Goals Evaluation Initiative',
+			        'Strategic Goals Evaluation Initiative'[Evaluation Criteria Name])
+			    )
+			
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Goals
+		lineageTag: 2b4c9342-67b8-4927-8782-a23f70e4d3dd
+
+	measure GoalsGradientColor = ```
+			
+			VAR EvalPoint = SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Evaluation Point Name])
+			VAR ImpactEP = CALCULATE(
+			    SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Impact Name]),
+			    'Strategic Goals Evaluation Initiative'[Evaluation Point Name] = EvalPoint
+			)
+			VAR PointsVal = CALCULATE(
+			    SELECTEDVALUE('Strategic Goals Evaluation Initiative'[Points]),
+			   'Strategic Goals Evaluation Initiative'[Evaluation Point Name] = EvalPoint
+			)
+			
+			RETURN
+			IF(ISBLANK(PointsVal), BLANK(),
+			    VAR MinPoints_Pos = 
+			        CALCULATE(
+			            MIN('Strategic Goals Evaluation Initiative'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Strategic Goals Evaluation Initiative', 'Strategic Goals Evaluation Initiative'[Evaluation Point Name],'Strategic Goals Evaluation Initiative'[Evaluation Criteria Name]),
+			                'Strategic Goals Evaluation Initiative'[Impact Name] = "Positive"
+			            )
+			        )
+			    VAR MaxPoints_Pos = 
+			        CALCULATE(
+			            MAX('Strategic Goals Evaluation Initiative'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Strategic Goals Evaluation Initiative', 'Strategic Goals Evaluation Initiative'[Evaluation Point Name],'Strategic Goals Evaluation Initiative'[Evaluation Criteria Name]),
+			                'Strategic Goals Evaluation Initiative'[Impact Name] = "Positive"
+			            )
+			        )
+			    VAR MidPoints_Pos = MinPoints_Pos + QUOTIENT(MaxPoints_Pos - MinPoints_Pos, 2)
+			
+			    VAR MinPoints_Neg = 
+			        CALCULATE(
+			            MIN('Strategic Goals Evaluation Initiative'[Points]),
+			            FILTER(
+			                ALLEXCEPT('Strategic Goals Evaluation Initiative', 'Strategic Goals Evaluation Initiative'[Evaluation Point Name],'Strategic Goals Evaluation Initiative'[Evaluation Criteria Name]),
+			                'Strategic Goals Evaluation Initiative'[Impact Name] = "Negative"
+			            )
+			        )
+			    VAR MaxPoints_Neg = 
+			        CALCULATE(
+			            MAX('Strategic Goals Evaluation Initiative'[Points]),
+			            FILTER(
+			               ALLEXCEPT('Strategic Goals Evaluation Initiative', 'Strategic Goals Evaluation Initiative'[Evaluation Point Name],'Strategic Goals Evaluation Initiative'[Evaluation Criteria Name]),
+			              'Strategic Goals Evaluation Initiative'[Impact Name] = "Negative"
+			            )
+			        )
+			    VAR MidPoints_Neg = MinPoints_Neg + QUOTIENT(MaxPoints_Neg - MinPoints_Neg, 2)
+			
+			    VAR PosGradient = 
+			        SWITCH(
+			            TRUE(),
+			            PointsVal < MidPoints_Pos, "#f3fff5",
+			            PointsVal >= MidPoints_Pos && PointsVal < MaxPoints_Pos, "#E3F8E7",
+			            PointsVal >= MaxPoints_Pos, "#ADD9B3",
+			            BLANK()
+			        )
+			
+			    VAR NegGradient = 
+			        SWITCH(
+			            TRUE(),
+			            PointsVal < MidPoints_Neg, "#fcece8",
+			            PointsVal >= MidPoints_Neg && PointsVal < MaxPoints_Neg, "#F9CEC9",
+			            PointsVal >= MaxPoints_Neg, "#F2A8A0",
+			            BLANK()
+			        )
+			
+			    RETURN 
+			    IF(
+			        ImpactEP = "Positive", 
+			        PosGradient, 
+			        IF(
+			            ImpactEP = "Negative", 
+			            NegGradient, 
+			            BLANK()
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: Goals
+		lineageTag: 511c07cf-e58f-4cb1-8e09-eae2a1579398
+
+	measure '$ Actual per Goal' = ```
+			
+			VAR HasSG   = ISCROSSFILTERED ( 'Strategic Goals'[Strategic Goal Id] )
+			VAR HasSGEI = ISCROSSFILTERED ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] )
+			RETURN
+			IF (
+			    HasSG || HasSGEI,
+			    -- When a goal is selected
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			
+			        // Active projects only
+			        Projects[Project Status] = "Active",
+			
+			        -- Map SGEI goal filters into Strategic Goals
+			        TREATAS (
+			            VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			            'Strategic Goals'[Strategic Goal Id]
+			        ),
+			
+			        // Connect Projects ↔ Goals by Primary Goal
+			        USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			
+			        // Date slicers via FT → Date only
+			        USERELATIONSHIP ( 'Financial Transaction'[Financial Transaction Date], 'Date'[Calendar Date] )
+			    ),
+			    -- When no goal is selected → all active projects
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			        Projects[Project Status] = "Active",
+			        USERELATIONSHIP ( 'Financial Transaction'[Financial Transaction Date], 'Date'[Calendar Date] )
+			    )
+			)
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Budget per Goal' = ```
+			
+			VAR HasSG   = ISCROSSFILTERED ( 'Strategic Goals'[Strategic Goal Id] )
+			VAR HasSGEI = ISCROSSFILTERED ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] )
+			RETURN
+			IF (
+			    HasSG || HasSGEI,
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			        
+			        Projects[Project Status] = "Active",
+			
+			        -- Map SGEI selections to Strategic Goals
+			        TREATAS (
+			            VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			            'Strategic Goals'[Strategic Goal Id]
+			        ),
+			
+			        USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			        USERELATIONSHIP ( 'Financial Transaction'[Financial Transaction Date], 'Date'[Calendar Date] )
+			    ),
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			        Projects[Project Status] = "Active",
+			        USERELATIONSHIP ( 'Financial Transaction'[Financial Transaction Date], 'Date'[Calendar Date] )
+			    )
+			)
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Matrix Gradient Combined' = ```
+			
+			VAR Plan = SELECTEDVALUE(InitiativeCriteriaWideView[Plan])
+			VAR Initiative = SELECTEDVALUE(InitiativeCriteriaWideView[Initiative])
+			VAR ColLabel = SELECTEDVALUE(InitiativeCriteriaWideView[Column Label])
+			VAR CellValue = SELECTEDVALUE(InitiativeCriteriaWideView[Value])
+			
+			RETURN
+			IF(
+			    ISBLANK(Plan) || ISBLANK(Initiative) || ISBLANK(ColLabel),
+			    BLANK(),
+			
+			    VAR ScoreColor =
+			        IF(
+			            ColLabel = "Score",
+			            VAR EvalScore =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Score]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan,
+			                    'Initiative Evaluation Prioritisation'[Initiative Name] = Initiative
+			                )
+			            VAR PlanId =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Plan Id]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan
+			                )
+			
+			            VAR MinScore =
+			                CALCULATE(
+			                    MIN('Initiative Evaluation Prioritisation'[Score]),
+			                    FILTER(
+			                        ALL('Initiative Evaluation Prioritisation'),
+			                        'Initiative Evaluation Prioritisation'[Plan Id] = PlanId
+			                    )
+			                )
+			            VAR MaxScore =
+			                CALCULATE(
+			                    MAX('Initiative Evaluation Prioritisation'[Score]),
+			                    FILTER(
+			                        ALL('Initiative Evaluation Prioritisation'),
+			                        'Initiative Evaluation Prioritisation'[Plan Id] = PlanId
+			                    )
+			                )
+			            VAR MidScore = MinScore + DIVIDE(MaxScore - MinScore, 2, 0)
+			
+			            RETURN
+			                SWITCH(
+			                    TRUE(),
+			                    EvalScore < MidScore, "#F6FBFF",
+			                    EvalScore >= MidScore && EvalScore < MaxScore, "#E6F4FF",
+			                    EvalScore >= MaxScore, "#71B7F4",
+			                    BLANK()
+			                )
+			        )
+			
+			    VAR PointColor =
+			        IF(
+			            NOT ColLabel IN { "Rank", "Score" },
+			            VAR ImpactEP =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Impact Name]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan,
+			                    'Initiative Evaluation Prioritisation'[Initiative Name] = Initiative,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Criteria Name] = ColLabel,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = CellValue
+			                )
+			            VAR PointsVal =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Points]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan,
+			                    'Initiative Evaluation Prioritisation'[Initiative Name] = Initiative,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Criteria Name] = ColLabel,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = CellValue
+			                )
+			
+			            VAR MinPoints_Pos = CALCULATE(
+			                MIN('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Positive"
+			                )
+			            )
+			            VAR MaxPoints_Pos = CALCULATE(
+			                MAX('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Positive"
+			                )
+			            )
+			            VAR MidPoints_Pos = MinPoints_Pos + QUOTIENT(MaxPoints_Pos - MinPoints_Pos, 2)
+			
+			            VAR MinPoints_Neg = CALCULATE(
+			                MIN('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Negative"
+			                )
+			            )
+			            VAR MaxPoints_Neg = CALCULATE(
+			                MAX('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Negative"
+			                )
+			            )
+			            VAR MidPoints_Neg = MinPoints_Neg + QUOTIENT(MaxPoints_Neg - MinPoints_Neg, 2)
+			
+			            VAR PosGradient =
+			                SWITCH(
+			                    TRUE(),
+			                    PointsVal < MidPoints_Pos, "#f3fff5",
+			                    PointsVal >= MidPoints_Pos && PointsVal < MaxPoints_Pos, "#E3F8E7",
+			                    PointsVal >= MaxPoints_Pos, "#ADD9B3",
+			                    BLANK()
+			                )
+			            VAR NegGradient =
+			                SWITCH(
+			                    TRUE(),
+			                    PointsVal < MidPoints_Neg, "#fcece8",
+			                    PointsVal >= MidPoints_Neg && PointsVal < MaxPoints_Neg, "#F9CEC9",
+			                    PointsVal >= MaxPoints_Neg, "#F2A8A0",
+			                    BLANK()
+			                )
+			
+			            RETURN
+			                IF(ImpactEP = "Positive", PosGradient,
+			                   IF(ImpactEP = "Negative", NegGradient, BLANK()))
+			        )
+			
+			    RETURN
+			        COALESCE(ScoreColor, PointColor)
+			)
+			
+			```
+		displayFolder: Prioritisation
+
+	measure 'Evaluation Point Value' = ```
+			
+			VAR Points = MAX('Initiative Evaluation Prioritisation'[Points])
+			VAR Weights = MAX('Initiative Evaluation Prioritisation'[Weight])
+			VAR ImpactName = MAX('Initiative Evaluation Prioritisation'[Impact Name])
+			VAR RawValue = Points * Weights
+			RETURN
+			    IF(
+			        ISNUMBER(Points) && ISNUMBER(Weights),
+			        IF(ImpactName = "Negative", -1 * RawValue, RawValue),
+			        BLANK()
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Prioritisation
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ShowMeasureValue = ```
+			
+			VAR Metric = MAX('MeasureNames'[Metric])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        // Fix for Evaluation Point Name
+			        Metric = "Evaluation Point Name",
+			            MAXX(
+			                'Initiative Evaluation Prioritisation',
+			                'Initiative Evaluation Prioritisation'[Evaluation Point Name]
+			            ),
+			
+			        Metric = "Impact Score",
+			            [Evaluation Point Value],
+			
+			        Metric = "Rank",
+			            [Rank Measure],
+			
+			        Metric = "Score",
+			            [Score Measure],
+			
+			        BLANK()
+			    )
+			
+			
+			```
+		displayFolder: Prioritisation
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ShowMeasureFormula = ```
+			
+			VAR MetricName = MAX('MeasureNames'[Metric])
+			VAR Points = MAX('Initiative Evaluation Prioritisation'[Points])
+			VAR Weights = MAX('Initiative Evaluation Prioritisation'[Weight])
+			VAR ImpactName = MAX('Initiative Evaluation Prioritisation'[Impact Name])
+			VAR AdjustedPoints = IF(ImpactName = "Negative", -1 * Points, Points)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        MetricName = "Evaluation Point" &&
+			        ISNUMBER(Points) && ISNUMBER(Weights),
+			            "Points * Weight (" & 
+			            FORMAT(AdjustedPoints, "General Number") & 
+			            " * " & 
+			            FORMAT(Weights, "General Number") & 
+			            ")",
+			        BLANK()
+			    )
+			
+			
+			```
+		displayFolder: Prioritisation
+
+	measure 'Impact Score Per Goal' = ```
+			
+			CALCULATE(
+			    SUMX (
+			        'Strategic Goals Evaluation Initiative',
+			        VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			        VAR IsNegativeImpact =
+			            CONTAINSSTRING (
+			                LOWER ( 'Strategic Goals Evaluation Initiative'[Impact Name] ),
+			                "negative"
+			            )
+			        RETURN IF ( IsNegativeImpact, -1 * PointsValue, PointsValue )
+			    ),
+			  
+			    USERELATIONSHIP (
+			        Projects[Primary Goal Id],
+			        'Strategic Goals'[Strategic Goal Id]
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Goals
+
+	measure 'Impact Score Projects' = ```
+			
+			VAR SelectedProjectId = SELECTEDVALUE(Projects[Project Id])
+			RETURN
+			CALCULATE(
+			    SUMX(
+			        FILTER(
+			            'Strategic Goals Evaluation Initiative',
+			            'Strategic Goals Evaluation Initiative'[Initiative Type] = "Project"
+			                && 'Strategic Goals Evaluation Initiative'[Project Id] = SelectedProjectId
+			        ),
+			        VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			        VAR IsNegativeImpact = CONTAINSSTRING(
+			            LOWER('Strategic Goals Evaluation Initiative'[Impact Name]),
+			            "negative"
+			        )
+			        RETURN IF(IsNegativeImpact, -1 * PointsValue, PointsValue)
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Goals
+
+	measure 'Matrix Gradient Combined New' = ```
+			
+			VAR Plan = SELECTEDVALUE(InitiativeCriteriaWideView[Plan])
+			VAR InitiativeFull = SELECTEDVALUE(InitiativeCriteriaWideView[Initiative])
+			VAR ColLabel = SELECTEDVALUE(InitiativeCriteriaWideView[Column Label])
+			VAR CellValue = SELECTEDVALUE(InitiativeCriteriaWideView[Value])
+			
+			-- Extract Initiative Name from composite Initiative (e.g., "Plan - Initiative")
+			VAR HasDash = FIND(" - ", InitiativeFull, 1, -1)
+			VAR InitiativeName =
+			    IF(
+			        HasDash > 0,
+			        TRIM(MID(InitiativeFull, HasDash + 3, LEN(InitiativeFull))),
+			        InitiativeFull
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(Plan) || ISBLANK(InitiativeName) || ISBLANK(ColLabel),
+			    BLANK(),
+			
+			    VAR ScoreColor =
+			        IF(
+			            ColLabel = "Score",
+			            VAR EvalScore =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Score]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan,
+			                    'Initiative Evaluation Prioritisation'[Initiative Name] = InitiativeName
+			                )
+			            VAR PlanId =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Plan Id]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan
+			                )
+			            VAR MinScore =
+			                CALCULATE(
+			                    MIN('Initiative Evaluation Prioritisation'[Score]),
+			                    FILTER(
+			                        ALL('Initiative Evaluation Prioritisation'),
+			                        'Initiative Evaluation Prioritisation'[Plan Id] = PlanId
+			                    )
+			                )
+			            VAR MaxScore =
+			                CALCULATE(
+			                    MAX('Initiative Evaluation Prioritisation'[Score]),
+			                    FILTER(
+			                        ALL('Initiative Evaluation Prioritisation'),
+			                        'Initiative Evaluation Prioritisation'[Plan Id] = PlanId
+			                    )
+			                )
+			            VAR MidScore = MinScore + DIVIDE(MaxScore - MinScore, 2, 0)
+			
+			            RETURN
+			                SWITCH(
+			                    TRUE(),
+			                    EvalScore < MidScore, "#F6FBFF",
+			                    EvalScore >= MidScore && EvalScore < MaxScore, "#E6F4FF",
+			                    EvalScore >= MaxScore, "#71B7F4",
+			                    BLANK()
+			                )
+			        )
+			
+			    VAR PointColor =
+			        IF(
+			            NOT ColLabel IN { "Rank", "Score" },
+			            VAR ImpactEP =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Impact Name]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan,
+			                    'Initiative Evaluation Prioritisation'[Initiative Name] = InitiativeName,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Criteria Name] = ColLabel,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = CellValue
+			                )
+			            VAR PointsVal =
+			                CALCULATE(
+			                    SELECTEDVALUE('Initiative Evaluation Prioritisation'[Points]),
+			                    'Initiative Evaluation Prioritisation'[Prioritisation Plan Name] = Plan,
+			                    'Initiative Evaluation Prioritisation'[Initiative Name] = InitiativeName,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Criteria Name] = ColLabel,
+			                    'Initiative Evaluation Prioritisation'[Evaluation Point Name] = CellValue
+			                )
+			
+			            VAR MinPoints_Pos = CALCULATE(
+			                MIN('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Positive"
+			                )
+			            )
+			            VAR MaxPoints_Pos = CALCULATE(
+			                MAX('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Positive"
+			                )
+			            )
+			            VAR MidPoints_Pos = MinPoints_Pos + QUOTIENT(MaxPoints_Pos - MinPoints_Pos, 2)
+			
+			            VAR MinPoints_Neg = CALCULATE(
+			                MIN('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Negative"
+			                )
+			            )
+			            VAR MaxPoints_Neg = CALCULATE(
+			                MAX('Initiative Evaluation Prioritisation'[Points]),
+			                FILTER(
+			                    ALL('Initiative Evaluation Prioritisation'),
+			                    'Initiative Evaluation Prioritisation'[Impact Name] = "Negative"
+			                )
+			            )
+			            VAR MidPoints_Neg = MinPoints_Neg + QUOTIENT(MaxPoints_Neg - MinPoints_Neg, 2)
+			
+			            VAR PosGradient =
+			                SWITCH(
+			                    TRUE(),
+			                    PointsVal < MidPoints_Pos, "#f3fff5",
+			                    PointsVal >= MidPoints_Pos && PointsVal < MaxPoints_Pos, "#E3F8E7",
+			                    PointsVal >= MaxPoints_Pos, "#ADD9B3",
+			                    BLANK()
+			                )
+			            VAR NegGradient =
+			                SWITCH(
+			                    TRUE(),
+			                    PointsVal < MidPoints_Neg, "#fcece8",
+			                    PointsVal >= MidPoints_Neg && PointsVal < MaxPoints_Neg, "#F9CEC9",
+			                    PointsVal >= MaxPoints_Neg, "#F2A8A0",
+			                    BLANK()
+			                )
+			
+			            RETURN
+			                IF(ImpactEP = "Positive", PosGradient,
+			                   IF(ImpactEP = "Negative", NegGradient, BLANK()))
+			        )
+			
+			    RETURN
+			        COALESCE(ScoreColor, PointColor)
+			)
+			
+			```
+		displayFolder: Prioritisation
+
+	measure 'Initiative Count' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Strategic Goals Evaluation Initiative'[Initiative Id]),
+			    FILTER(
+			        'Strategic Goals Evaluation Initiative',
+			        NOT ISBLANK('Strategic Goals Evaluation Initiative'[Initiative Name]) &&
+			        NOT ISBLANK('Strategic Goals Evaluation Initiative'[Initiative Type]) &&
+			        'Strategic Goals Evaluation Initiative'[Strategic Goal Id] IN VALUES('Strategic Goals'[Strategic Goal Id])
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Goals
+
+	measure 'Impact Score Proposal' = ```
+			
+			VAR SelectedProposalId = SELECTEDVALUE(Projects[Project Id])
+			RETURN
+			CALCULATE(
+			    SUMX(
+			        FILTER(
+			            'Strategic Goals Evaluation Initiative',
+			            'Strategic Goals Evaluation Initiative'[Initiative Type] = "Proposal"
+			                && 'Strategic Goals Evaluation Initiative'[Proposal Id] = SelectedProposalId
+			        ),
+			        VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			        VAR IsNegativeImpact = CONTAINSSTRING(
+			            LOWER('Strategic Goals Evaluation Initiative'[Impact Name]),
+			            "negative"
+			        )
+			        RETURN IF(IsNegativeImpact, -1 * PointsValue, PointsValue)
+			    )
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Goals
+
+	measure 'Impact Score Idea' = ```
+			
+			VAR SelectedIdeaId = SELECTEDVALUE(Projects[Project Id])
+			RETURN
+			CALCULATE(
+			    SUMX(
+			        FILTER(
+			            'Strategic Goals Evaluation Initiative',
+			            'Strategic Goals Evaluation Initiative'[Initiative Type] = "Idea"
+			                && 'Strategic Goals Evaluation Initiative'[Idea Id] = SelectedIdeaId
+			        ),
+			        VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			        VAR IsNegativeImpact = CONTAINSSTRING(
+			            LOWER('Strategic Goals Evaluation Initiative'[Impact Name]),
+			            "negative"
+			        )
+			        RETURN IF(IsNegativeImpact, -1 * PointsValue, PointsValue)
+			    )
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Goals
+
+	measure 'Benefit Actual Value' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefit Tracking'[Unit of Measure])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        MeasureType = "Cost", SUM('Benefit Tracking'[Actual Cost]),
+			        MeasureType = "Revenue", SUM('Benefit Tracking'[Actual Revenue]),
+			        MeasureType = "Percent", SUM('Benefit Tracking'[Actual Percent]),
+			        MeasureType = "Number", SUM('Benefit Tracking'[Actual Number]),
+			        NOT ISBLANK(MeasureType), BLANK(),
+			        BLANK()
+			    )
+			
+			```
+		displayFolder: Benefits
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Benefit Actual Title' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefit Tracking'[Unit of Measure])
+			RETURN
+			    "Actual " & MeasureType
+			
+			```
+		displayFolder: Benefits
+
+	measure 'Benefit Forecast Value' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefit Tracking'[Unit of Measure])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        MeasureType = "Cost", SUM('Benefit Tracking'[Forecast Cost]),
+			        MeasureType = "Revenue", SUM('Benefit Tracking'[Forecast Revenue]),
+			        MeasureType = "Percent", SUM('Benefit Tracking'[Forecast Percent]),
+			        MeasureType = "Number", SUM('Benefit Tracking'[Forecast Number]),
+			        NOT ISBLANK(MeasureType), BLANK(),
+			        BLANK()
+			    )
+			
+			```
+		displayFolder: Benefits
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Benefit Planned Value' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefit Tracking'[Unit of Measure])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        MeasureType = "Cost", SUM('Benefit Tracking'[Planned Cost]),
+			        MeasureType = "Revenue", SUM('Benefit Tracking'[Planned Revenue]),
+			        MeasureType = "Percent", SUM('Benefit Tracking'[Planned Percent]),
+			        MeasureType = "Number", SUM('Benefit Tracking'[Planned Number]),
+			        NOT ISBLANK(MeasureType), BLANK(),
+			        BLANK()
+			    )
+			
+			```
+		displayFolder: Benefits
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Benefit Goal Value' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefits'[Unit of Measure])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        MeasureType = "Cost", SUM('Benefits'[Goal Cost]),
+			        MeasureType = "Revenue", SUM('Benefits'[Goal Revenue]),
+			        MeasureType = "Percent", SUM('Benefits'[Goal Percent]),
+			        MeasureType = "Number", SUM('Benefits'[Goal Number]),
+			        NOT ISBLANK(MeasureType), BLANK(),
+			        BLANK()
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Benefits
+
+	measure 'Benefit Forecast Title' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefit Tracking'[Unit of Measure])
+			RETURN
+			    "Forecast " & MeasureType
+			
+			```
+		displayFolder: Benefits
+
+	measure 'Benefit Planned Title' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefit Tracking'[Unit of Measure])
+			RETURN
+			    "Planned " & MeasureType
+			
+			```
+		displayFolder: Benefits
+
+	measure 'Benefit Goal Title' = ```
+			
+			VAR MeasureType = SELECTEDVALUE('Benefits'[Unit of Measure])
+			RETURN
+			    "Goal " & MeasureType
+			
+			```
+		displayFolder: General
+
+	measure 'Max Impact per Goal' = ```
+			
+			MAXX(
+			    FILTER(
+			        'Strategic Goals Evaluation Initiative',
+			        NOT ISBLANK('Strategic Goals Evaluation Initiative'[Strategic Goal Id]) &&
+			        NOT ISBLANK('Strategic Goals Evaluation Initiative'[Points])
+			    ),
+			    VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			    VAR IsNegativeImpact = 
+			        CONTAINSSTRING(
+			            LOWER('Strategic Goals Evaluation Initiative'[Impact Name]),
+			            "negative"
+			        )
+			    VAR AdjustedImpact = IF(IsNegativeImpact, -1 * PointsValue, PointsValue)
+			    RETURN AdjustedImpact
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Goals
+
+	measure 'Min Impact per Goal' = ```
+			
+			MINX(
+			    FILTER(
+			        'Strategic Goals Evaluation Initiative',
+			        NOT ISBLANK('Strategic Goals Evaluation Initiative'[Strategic Goal Id]) &&
+			        NOT ISBLANK('Strategic Goals Evaluation Initiative'[Points])
+			    ),
+			    VAR PointsValue = 'Strategic Goals Evaluation Initiative'[Points]
+			    VAR IsNegativeImpact = 
+			        CONTAINSSTRING(
+			            LOWER('Strategic Goals Evaluation Initiative'[Impact Name]),
+			            "negative"
+			        )
+			    VAR AdjustedImpact = IF(IsNegativeImpact, -1 * PointsValue, PointsValue)
+			    RETURN AdjustedImpact
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Goals
+
+	measure 'Project KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Project KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Goals
+
+	measure '$ Forecast per Goal' = ```
+			
+			VAR HasSG   = ISCROSSFILTERED ( 'Strategic Goals'[Strategic Goal Id] )
+			VAR HasSGEI = ISCROSSFILTERED ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] )
+			RETURN
+			IF (
+			    HasSG || HasSGEI,
+			    -- When a goal is selected
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			
+			        -- Only Active projects
+			        Projects[Project Status] = "Active",
+			
+			        -- Map SGEI goal filters into Strategic Goals
+			        TREATAS (
+			            VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			            'Strategic Goals'[Strategic Goal Id]
+			        ),
+			
+			        -- Activate Projects ↔ Strategic Goals link
+			        USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			
+			        -- Apply Date filters only through FT→Date
+			        USERELATIONSHIP ( 'Financial Transaction'[Financial Transaction Date], 'Date'[Calendar Date] )
+			    ),
+			    -- When no goal is selected → all active projects
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			        Projects[Project Status] = "Active",
+			        USERELATIONSHIP ( 'Financial Transaction'[Financial Transaction Date], 'Date'[Calendar Date] )
+			    )
+			)
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Budget-Forecast Variance' = ```
+			
+			VAR TotalVariance = [$ Budget per Goal] - [$ Forecast per Goal] 
+			RETURN
+			IF(ISBLANK(TotalVariance), 0, TotalVariance)
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Budget Utilization % (per goal)' = ```
+			
+			VAR ThisGoalId = SELECTEDVALUE('Strategic Goals'[Strategic Goal Id])
+			
+			VAR Actual =
+			    SUMX(
+			        FILTER('Strategic Goals Evaluation Initiative','Strategic Goals Evaluation Initiative'[Strategic Goal Id] = ThisGoalId),
+			        CALCULATE(
+			            SUM('Financial Transaction'[Financial Transaction Value]),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			            TREATAS(VALUES('Strategic Goals Evaluation Initiative'[Project Id]), 'Financial Transaction'[Project Id])
+			        )
+			    )
+			
+			VAR Budget =
+			    SUMX(
+			        FILTER('Strategic Goals Evaluation Initiative','Strategic Goals Evaluation Initiative'[Strategic Goal Id] = ThisGoalId),
+			        CALCULATE(
+			            SUM('Financial Transaction'[Financial Transaction Value]),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			          TREATAS(VALUES('Strategic Goals Evaluation Initiative'[Project Id]), 'Financial Transaction'[Project Id])
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(Budget) && Budget <> 0,
+			        DIVIDE(Actual, Budget)
+			    )
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Actual' = ```
+			
+			VAR ActualValue = 
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]), 
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			           FILTER(
+			            'Financial Transaction',
+			            'Financial Transaction'[Project ID] IN VALUES('Projects'[Project ID])
+			        )
+			    )
+			RETURN
+			IF(ISBLANK(ActualValue), 0, ActualValue)
+			
+			```
+		displayFolder: Finance
+		lineageTag: 1d6228e8-cb73-41d7-bb7f-990b5132f870
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Budget' = ```
+			
+			VAR CurrentProjects =
+			    VALUES ( Projects[Project Id] )
+			
+			VAR ActiveProjects =
+			    CALCULATETABLE(                        
+			        VALUES ( Projects[Project Id] ),
+			        FILTER ( ALL ( Projects ), Projects[Project Status] = "Active" )
+			    )
+			
+			VAR ProjectIds =
+			    INTERSECT ( CurrentProjects, ActiveProjects )
+			
+			RETURN
+			CALCULATE (
+			    SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			    'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			    TREATAS ( ProjectIds, 'Financial Transaction'[Project Id] ),
+			    USERELATIONSHIP (
+			        'Financial Transaction'[Financial Transaction Date],
+			        'Date'[Calendar Date]
+			    )
+			)
+			
+			
+			```
+		displayFolder: Finance
+		lineageTag: 6cdd618d-d368-478c-8a4f-16827f402db7
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Resource Capacity Hrs per Goal' = ```
+			
+			VAR _GoalProjects =
+			    CALCULATETABLE (
+			        DISTINCT ( Projects[Project Id] ),
+			        NOT ISBLANK ( Projects[Primary Goal Id] )
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( 'Resource Capacity'[Capacity] ),
+			
+			    TREATAS (
+			        VALUES ( 'Strategic Goals'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    TREATAS (
+			        VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			
+			    TREATAS ( _GoalProjects, 'Resource Requests'[Project Id] )
+			)
+			
+			```
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Committed Hrs' = ```
+			
+			 SUM('Resource Requests'[Approved Units Hours])
+			```
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Availability = [Resource Capacity Hrs per Goal] - [Committed Hrs per Goal]
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Variance % to Budget' = ```
+			
+			DIVIDE([$ Budget per Goal] - [$ Forecast per Goal], [$ Budget per Goal]) * 100
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Average Progress per Goal' = ```
+			
+			VAR GoalProjects =
+			    CALCULATETABLE(
+			        DISTINCT('Strategic Goals Evaluation Initiative'[Project Id]),
+			        REMOVEFILTERS('Date')
+			   
+			    )
+			VAR ProjectList =
+			    SELECTCOLUMNS(GoalProjects, "Pid", 'Strategic Goals Evaluation Initiative'[Project Id])
+			RETURN
+			AVERAGEX(
+			    ProjectList,
+			    COALESCE(
+			        LOOKUPVALUE('Projects'[Progress], 'Projects'[Project Id], [Pid]),
+			        0
+			    )
+			)
+			
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Goals
+
+	measure 'Project Count per Goal' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Strategic Goals Evaluation Initiative'[Project Id]),
+			    TREATAS(
+			        VALUES('Strategic Goals'[Strategic Goal Id]),
+			        'Strategic Goals Evaluation Initiative'[Strategic Goal Id]
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Goals
+
+	measure 'Draft Hours' = sum('Resource Requests'[Draft Units])
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs' = SUM('Resource Requests'[Proposed Units])
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '$ Budget per Goal (Primary Only)' = ```
+			
+			CALCULATE(
+			    SUM('Financial Transaction'[Financial Transaction Value]),
+			    'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			    // Only projects that actually have a primary goal
+			    KEEPFILTERS( NOT ISBLANK( Projects[Primary Goal Id] ) ),
+			    // Filter projects by the current goal via Primary Goal Id
+			    USERELATIONSHIP( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			    // Use the Date table for time filtering
+			    USERELATIONSHIP(
+			        'Financial Transaction'[Financial Transaction Date],
+			        'Date'[Calendar Date]
+			    )
+			)
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Forecast per Goal (Primary Only)' = ```
+			
+			CALCULATE(
+			    SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			    'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			    // exclude projects without a Primary Goal
+			    KEEPFILTERS ( NOT ISBLANK ( Projects[Primary Goal Id] ) ),
+			    // tie the current goal to projects via Primary Goal
+			    USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			    // date filtering from Date table
+			    USERELATIONSHIP (
+			        'Financial Transaction'[Financial Transaction Date],
+			        'Date'[Calendar Date]
+			    )
+			)
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Actual per Goal (Primary Only)' = ```
+			
+			CALCULATE(
+			    SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			    'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			    // only projects that have a Primary Goal
+			    KEEPFILTERS ( NOT ISBLANK ( Projects[Primary Goal Id] ) ),
+			    // bind current goal to projects via Primary Goal
+			    USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			    // time via Date table
+			    USERELATIONSHIP (
+			        'Financial Transaction'[Financial Transaction Date],
+			        'Date'[Calendar Date]
+			    )
+			)
+			
+			```
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Committed Hrs per Goal' = ```
+			
+			VAR _GoalProjects =
+			    CALCULATETABLE (
+			        DISTINCT ( Projects[Project Id] ),
+			        NOT ISBLANK ( Projects[Primary Goal Id] )
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( 'Resource Requests'[Approved Units Hours] ),
+			
+			    -- Accept filters from Strategic Goals slicer
+			    TREATAS (
+			        VALUES ( 'Strategic Goals'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    -- Accept filters from Strategic Goals Evaluation Initiative slicer
+			    TREATAS (
+			        VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			    USERELATIONSHIP ( 'Resource Requests'[Date], 'Date'[Calendar Date] ),
+			
+			    TREATAS ( _GoalProjects, 'Resource Requests'[Project Id] )
+			)
+			
+			```
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Draft Hrs per Goal' = ```
+			
+			VAR _GoalProjects =
+			    CALCULATETABLE (
+			        DISTINCT ( Projects[Project Id] ),
+			        NOT ISBLANK ( Projects[Primary Goal Id] )
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( 'Resource Requests'[Draft Units] ),
+			
+			    TREATAS (
+			        VALUES ( 'Strategic Goals'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    TREATAS (
+			        VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			    USERELATIONSHIP ( 'Resource Requests'[Date], 'Date'[Calendar Date] ),
+			
+			    TREATAS ( _GoalProjects, 'Resource Requests'[Project Id] )
+			)
+			
+			```
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs per Goal' = ```
+			
+			VAR _GoalProjects =
+			    CALCULATETABLE (
+			        DISTINCT ( Projects[Project Id] ),
+			        NOT ISBLANK ( Projects[Primary Goal Id] )
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( 'Resource Requests'[Proposed Units] ),
+			
+			    // Accept filters from Strategic Goals slicer
+			    TREATAS (
+			        VALUES ( 'Strategic Goals'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    // Accept filters from Strategic Goals Evaluation Initiative slicer
+			    TREATAS (
+			        VALUES ( 'Strategic Goals Evaluation Initiative'[Strategic Goal Id] ),
+			        Projects[Primary Goal Id]
+			    ),
+			
+			    // Respect Primary Goal inactive relationship
+			    USERELATIONSHIP ( Projects[Primary Goal Id], 'Strategic Goals'[Strategic Goal Id] ),
+			
+			    // Respect Date slicer
+			    USERELATIONSHIP ( 'Resource Requests'[Date], 'Date'[Calendar Date] ),
+			
+			    // Tie projects to resource requests
+			    TREATAS ( _GoalProjects, 'Resource Requests'[Project Id] )
+			)
+			
+			```
+		displayFolder: Resources
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: e9fe3b96-e422-4899-89f7-1e1b15c18504
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = d49d927b062f4efc89b09c2bf5adb19e
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

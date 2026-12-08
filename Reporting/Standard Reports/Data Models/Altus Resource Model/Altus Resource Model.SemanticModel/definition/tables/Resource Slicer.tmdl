@@ -1,0 +1,50 @@
+table 'Resource Slicer'
+	lineageTag: 6aa8ca92-b99b-494d-bdaa-e9cc0b954c3f
+
+	column Parameter
+		lineageTag: 50e7bb23-bc9e-4107-9db1-d919d4794d3e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 01d672ed-14c5-4680-ae43-f4d14dd76026
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: c1b4fcc1-041d-4327-b486-445c000e6833
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Slicer' = calculated
+		mode: import
+		source =
+				{
+				    ("Committed", NAMEOF('Measure'[Committed Hrs Display]), 0),
+				    ("Draft", NAMEOF('Measure'[Draft Hrs Display]), 1),
+				    ("Proposed", NAMEOF('Measure'[Proposed Hrs Display]), 2)
+				
+				}
+
+	annotation PBI_Id = 9b6c3e2582654a978fdbab3118871641
+

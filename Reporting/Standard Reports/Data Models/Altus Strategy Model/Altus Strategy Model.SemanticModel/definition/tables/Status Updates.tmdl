@@ -1,0 +1,424 @@
+table 'Status Updates'
+
+	column 'Status Update Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status Update Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning Team Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Update Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status Update Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Work'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Actual Work
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Baseline Comment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Baseline Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Created Date'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Baseline Created Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Finish'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Baseline Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Baseline Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Total Work'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Baseline Total Work
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Budget
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Currency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Base'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Budget Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Portfolio Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project KPI Value'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Project KPI Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project KPI Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project KPI Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Remaining Work'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Remaining Work
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Date'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Status Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Finish'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Target Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Work'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Total Work
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Variance
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Variance Base'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Variance Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Portfolio Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Project KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			RETURN
+			IF ( 'Status Updates'[Status Date] = MaxStatusDate,
+			    'Status Updates'[Project KPI Value],
+			     BLANK()
+			     )
+			```
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Status Updates' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				
+				    SELECT
+				    statusupdate.sensei_statusupdateid AS [Status Update Id],
+				    statusupdate.createdon AS [Created On],
+				    statusupdate.createdby AS [Created By],
+				    statusupdate.modifiedon AS [Modified On],
+				    statusupdate.modifiedby AS [Modified By],
+				    statusupdate.createdbyname AS [Created By Name],
+				    statusupdate.modifiedbyname AS [Modified By Name],
+				    statusupdate.ownerid AS [Owner Id],
+				    statusupdate.owneridname AS [Owner Name],
+				    statusupdate.owningbusinessunit AS [Owning Business Unit Id],
+				    statusupdate.owninguser AS [Owning User],
+				    statusupdate.owningteam AS [Owning Team Id],
+				    statusupdate.owningbusinessunitname AS [Owning Business Unit Name],
+				    statusupdate.statuscode AS [Status Code],
+				    statusupdate.statuscodename AS [Status],
+				    statusupdate.sensei_name AS [Status Update Name],
+				    statusupdate.sensei_actualwork AS [Actual Work],
+				    statusupdate.sensei_baselinecomment AS [Baseline Comment],
+				    statusupdate.sensei_baselinecreateddate AS [Baseline Created Date],
+				    statusupdate.sensei_baselinefinish AS [Baseline Finish],
+				    statusupdate.sensei_baselinename AS [Baseline Name],
+				    statusupdate.sensei_baselinetotalwork AS [Baseline Total Work],
+				    statusupdate.sensei_budget AS [Budget],
+				    statusupdate.transactioncurrencyid AS [Currency Id],
+				    statusupdate.transactioncurrencyidname AS [Currency Name],
+				    statusupdate.exchangerate AS [Exchange Rate],
+				    statusupdate.sensei_budget_base AS [Budget Base],
+				    statusupdate.sensei_portfolio AS [Portfolio Id],
+				    statusupdate.sensei_program AS [Program Id],
+				    statusupdate.sensei_project AS [Project Id],
+				    statusupdate.sensei_projectkpi AS [Project KPI Value],
+				    statusupdate.sensei_projectkpiname AS [Project KPI Name],
+				    statusupdate.sensei_projectstatus AS [Project Status],
+				    statusupdate.sensei_remainingwork AS [Remaining Work],
+				    statusupdate.sensei_startdate AS [Start Date],
+				    statusupdate.sensei_statusdate AS [Status Date],
+				    statusupdate.sensei_targetfinish AS [Target Finish],
+				    statusupdate.sensei_totalwork AS [Total Work],
+				    statusupdate.sensei_variance AS [Variance],
+				    statusupdate.sensei_variance_base AS [Variance Base],
+				    statusupdate.sensei_portfolioname AS [Portfolio Name],
+				    statusupdate.sensei_programname AS [Program Name],
+				    statusupdate.sensei_projectname AS [Project Name]   
+				FROM
+				    dbo.sensei_statusupdate AS statusupdate
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

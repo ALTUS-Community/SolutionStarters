@@ -1,0 +1,246 @@
+table 'Benefit Process'
+
+	column 'Benefit Process Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Benefit Process Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdon
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column modifiedon
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column createdbyname
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedbyname
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column organizationid
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: organizationid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column organizationidname
+		dataType: string
+		summarizeBy: none
+		sourceColumn: organizationidname
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscode
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit process Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit process Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BPF Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BPF Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column activestageid
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: activestageid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Active Stage Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Active Stage Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column processid
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: processid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column processidname
+		dataType: string
+		summarizeBy: none
+		sourceColumn: processidname
+
+		annotation SummarizationSetBy = Automatic
+
+	column traversedpath
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: traversedpath
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed On'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Completed On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Active Stage Started On'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Active Stage Started On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Benefit Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Benefit Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column bpf_duration
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: bpf_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Process Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Benefit Process Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Benefit Process' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				
+				SELECT  [businessprocessflowinstanceid] as [Benefit Process Id]
+				      ,[createdon]
+				      ,[modifiedon]
+				      ,[createdbyname]
+				      ,[modifiedbyname]
+				      ,[organizationid]
+				      ,[organizationidname]
+				      ,[statuscode]
+				      ,[statuscodename] as [Benefit process Status]
+				      ,[bpf_name] as [BPF Name]
+				      ,[activestageid] 
+				      ,[activestageidname] as [Active Stage Name]
+				      ,[processid]
+				      ,[processidname]
+				      ,[traversedpath]
+				      ,[completedon]
+				      ,[activestagestartedon] as [Active Stage Started On]
+				      ,[bpf_sensei_benefitid] as [Benefit Id]
+				      ,[bpf_duration] 
+				      ,[bpf_sensei_benefitidname] as [Benefit Process Name]
+				  FROM [dbo].[sensei_benefitprocess]
+				
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"completedon", "Completed On"}})
+				in
+				   #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

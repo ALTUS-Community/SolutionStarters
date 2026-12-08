@@ -1,0 +1,170 @@
+table 'Business Unit'
+	lineageTag: 5b51efc6-7347-4845-a6cc-529b0e3aa291
+
+	column 'Business Unit Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 28b25c93-005d-4ca3-b421-07736464ed45
+		summarizeBy: none
+		sourceColumn: Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organisation Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 880eb344-d0d9-4822-93bc-e861a647940b
+		summarizeBy: none
+		sourceColumn: Organisation Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b0e018fc-15ca-4193-98d2-4e3cf31c1432
+		summarizeBy: none
+		sourceColumn: Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 7dd267c2-68e6-4fcf-bfd5-bda1c61e2959
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Division Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 19dea53b-add1-4d99-ab25-9f01d493f363
+		summarizeBy: none
+		sourceColumn: Division Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		sourceProviderType: datetime2
+		lineageTag: f52cd30d-a8a7-4c95-b853-c8601ed82ca9
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Cost Centre'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 80c31693-1fa7-4b6a-802a-5b780c3f08c1
+		summarizeBy: none
+		sourceColumn: Cost Centre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Email Address'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 66ad71ce-dc98-41a2-b0f1-6b87e234fe6e
+		summarizeBy: none
+		sourceColumn: Email Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		sourceProviderType: nchar
+		lineageTag: bfebb31e-971a-4edb-8fcd-790ca9586aef
+		summarizeBy: none
+		sourceColumn: Created By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent BusinessUnit Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 4abcab24-b909-4ce1-b1a5-b799506b4fdb
+		summarizeBy: none
+		sourceColumn: Parent BusinessUnit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Disabled'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 31152339-31ad-4fed-801d-67405572c4b7
+		summarizeBy: none
+		sourceColumn: Is Disabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Disabled Reason'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2dbcf821-e270-426b-b1c3-f64bac1fa939
+		summarizeBy: none
+		sourceColumn: Disabled Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Business Unit' = m
+		mode: directQuery
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+					SELECT
+						businessunitid AS [Business Unit Id],
+						organizationid AS [Organisation Id],
+						name AS [Business Unit Name],
+						description AS [Description],
+						divisionname AS [Division Name],
+						createdon AS [Created On],
+						costcenter AS [Cost Centre],
+						emailaddress AS [Email Address],
+						createdby AS [Created By],
+						parentbusinessunitid AS [Parent BusinessUnit Id],
+						isdisabled AS [Is Disabled],
+						disabledreason AS [Disabled Reason]
+				  FROM  businessunit
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,482 @@
+table 'Work Measures'
+
+	column LastRefresh
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Last Refresh' = ```
+
+			FORMAT ( MAX ( 'Work Measures'[LastRefresh] ), "DD/MM/YY hh:mm AM/PM" )
+			```
+		displayFolder: Miscellaneous
+
+	measure '# Count of Projects' = ```
+
+			DISTINCTCOUNT ( Tasks[Project Id] )
+			```
+		formatString: 0
+		displayFolder: Project
+
+	measure '# Task Count' = ```
+
+			VAR Calc = COUNTROWS ( Tasks )
+			RETURN
+			    IF ( ISBLANK ( Calc ), 0, Calc )
+			```
+		formatString: #,0
+		displayFolder: Tasks
+
+	measure '# Task Count (Non Blank)' = ```
+
+			COUNTROWS ( Tasks )
+			```
+		formatString: #,0
+		displayFolder: Tasks
+
+	measure 'Task Effort (Non Blank)' = ```
+
+			// Effort is split evenly across the resources assigned to a task, so a resource sees its own share
+			SUMX (
+			    CALCULATETABLE ( Tasks, Tasks[Summary Name] = "No", Tasks[Milestone Name] = "No" ),
+			    VAR _assigned = CALCULATE ( DISTINCTCOUNT ( 'Resource Assignment'[Resource] ), REMOVEFILTERS ( Resources ) )
+			    VAR _selected = CALCULATE ( DISTINCTCOUNT ( 'Resource Assignment'[Resource] ) )
+			    RETURN
+			        IF ( _assigned = 0, Tasks[Effort], Tasks[Effort] * DIVIDE ( _selected, _assigned ) )
+			)
+			```
+		displayFolder: Tasks
+
+	measure 'Task Effort' = ```
+
+			VAR Calc = [Task Effort (Non Blank)]
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		displayFolder: Tasks
+
+	measure 'Task Effort Completed (Non Blank)' = ```
+
+			SUMX (
+			    CALCULATETABLE ( Tasks, Tasks[Summary Name] = "No", Tasks[Milestone Name] = "No" ),
+			    VAR _assigned = CALCULATE ( DISTINCTCOUNT ( 'Resource Assignment'[Resource] ), REMOVEFILTERS ( Resources ) )
+			    VAR _selected = CALCULATE ( DISTINCTCOUNT ( 'Resource Assignment'[Resource] ) )
+			    RETURN
+			        IF ( _assigned = 0, Tasks[Effort Completed], Tasks[Effort Completed] * DIVIDE ( _selected, _assigned ) )
+			)
+			```
+		displayFolder: Tasks
+
+	measure 'Task Effort Completed' = ```
+
+			VAR Calc = [Task Effort Completed (Non Blank)]
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		displayFolder: Tasks
+
+	measure 'Task Effort Remaining (Non Blank)' = ```
+
+			SUMX (
+			    CALCULATETABLE ( Tasks, Tasks[Summary Name] = "No", Tasks[Milestone Name] = "No" ),
+			    VAR _assigned = CALCULATE ( DISTINCTCOUNT ( 'Resource Assignment'[Resource] ), REMOVEFILTERS ( Resources ) )
+			    VAR _selected = CALCULATE ( DISTINCTCOUNT ( 'Resource Assignment'[Resource] ) )
+			    VAR _remaining = Tasks[Effort] - Tasks[Effort Completed]
+			    RETURN
+			        IF ( _assigned = 0, _remaining, _remaining * DIVIDE ( _selected, _assigned ) )
+			)
+			```
+		displayFolder: Tasks
+
+	measure '% Task Progress' = ```
+
+			DIVIDE ( [Task Effort Completed (Non Blank)], [Task Effort (Non Blank)], 0 )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Tasks
+
+	measure 'Task Start' = ```
+
+			CALCULATE ( MAX ( Tasks[Task Start] ) )
+			```
+		formatString: dd-mmm-yy
+		displayFolder: Tasks
+
+	measure 'Task Finish' = ```
+
+			CALCULATE ( MAX ( Tasks[Task Finish] ) )
+			```
+		formatString: dd-mmm-yy
+		displayFolder: Tasks
+
+	measure 'Task KPI' = ```
+
+			VAR Dynamictable =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SELECTCOLUMNS (
+			                Tasks,
+			                "PercentComplete", DIVIDE ( Tasks[Percent Complete], 100 ),
+			                "Start", Tasks[Task Start],
+			                "Finish", Tasks[Task Finish],
+			                "Summary", Tasks[Summary Name] = "Yes",
+			                "Milestone", Tasks[Milestone Name] = "Yes"
+			            ),
+			            "Rule",
+			                SWITCH (
+			                    TRUE (),
+			                    [PercentComplete] = 1, 0,
+			                    [Start] > TODAY (), 1,
+			                    [Start] < TODAY ()
+			                        && [Finish] >= TODAY ()
+			                        && [PercentComplete] > 0, 2,
+			                    [Start] < TODAY ()
+			                        && [Finish] >= TODAY ()
+			                        && [PercentComplete] = 0, 3,
+			                    [Finish] < TODAY ()
+			                        && [PercentComplete] < 1, 4,
+			                    1
+			                )
+			        ),
+			        [Summary] = FALSE ()
+			            && [Milestone] = FALSE ()
+			    )
+			VAR Calc =
+			    SUMX ( Dynamictable, [Rule] )
+			RETURN
+			    IF ( ISFILTERED ( Tasks ), Calc, " " )
+			```
+		formatString: 0
+		displayFolder: Tasks
+
+	measure 'Task KPI Upcoming' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            FILTER (
+			                Tasks,
+			                Tasks[Percent Complete] = 0
+			                    && Tasks[Milestone Name] = "Yes"
+			                    && Tasks[Summary Name] = "No"
+			            ),
+			            "PercentComplete", DIVIDE ( Tasks[Percent Complete], 100 ),
+			            "Start", Tasks[Task Start],
+			            "Finish", Tasks[Task Finish]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [PercentComplete] = 1, 0,
+			                [Start] > TODAY (), 1,
+			                [Start] < TODAY ()
+			                    && [Finish] >= TODAY ()
+			                    && [PercentComplete] > 0, 2,
+			                [Start] < TODAY ()
+			                    && [Finish] >= TODAY ()
+			                    && [PercentComplete] = 0, 3,
+			                [Finish] < TODAY ()
+			                    && [PercentComplete] < 1, 4,
+			                1
+			            )
+			    )
+			RETURN
+			    CALCULATE ( SUMX ( Dynamictable, [Rule] ) )
+			```
+		formatString: 0
+		displayFolder: Tasks
+
+	measure '# Count of Risks (Non Blank)' = ```
+
+			COUNTROWS ( Risks )
+			```
+		formatString: 0
+		displayFolder: Risks
+
+	measure 'Risk Count (Non Blank)' = ```
+
+			COUNTROWS ( Risks )
+			```
+		formatString: 0
+		displayFolder: Risks
+
+	measure 'Active Risk Count Display' = ```
+
+			VAR Calc = COUNTROWS ( Risks )
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		formatString: 0
+		displayFolder: Risks
+
+	measure 'Risk KPI' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            Risks,
+			            "Status", Risks[Status Code],
+			            "Duedate", Risks[Due Date]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [Status] = 955000001, 0,
+			                [Duedate] = BLANK (), 1,
+			                [Duedate] <= TODAY ()
+			                    && [Status] <> 955000001, 3,
+			                1
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Risks
+
+	measure '# Issue Count' = ```
+
+			COUNTROWS ( Issues )
+			```
+		formatString: 0
+		displayFolder: Issues
+
+	measure 'Active Issue Count Display' = ```
+
+			VAR Calc = COUNTROWS ( Issues )
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		formatString: 0
+		displayFolder: Issues
+
+	measure 'Issue KPI' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            Issues,
+			            "DueDate", Issues[Due Date],
+			            "Status", Issues[Issues Status]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [Status] = "Closed", 0,
+			                [DueDate] = BLANK (), 1,
+			                [DueDate] < TODAY ()
+			                    && [Status] <> "Closed", 3,
+			                1
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Issues
+
+	measure '# Decsion Count' = ```
+
+			COUNTROWS ( Decisions )
+			```
+		formatString: 0
+		displayFolder: Decisions
+
+	measure 'Active Decision Count Display' = ```
+
+			VAR Calc = COUNTROWS ( Decisions )
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		formatString: 0
+		displayFolder: Decisions
+
+	measure 'Decision KPI' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            Decisions,
+			            "Duedate", Decisions[Due Date],
+			            "Status", Decisions[Decisions Status]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [Status] = BLANK (), 1,
+			                [Status] <> "Active", 0,
+			                [Duedate] = BLANK (), 1,
+			                [Duedate] < TODAY ()
+			                    && [Status] = "Active", 3,
+			                1
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Decisions
+
+	measure 'Change Request Count' = ```
+
+			COUNTROWS ( 'Change Requests' )
+			```
+		formatString: 0
+		displayFolder: Change Request
+
+	measure 'Active Changes Display' = ```
+
+			VAR Calc = COUNTROWS ( 'Change Requests' )
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		formatString: 0
+		displayFolder: Change Request
+
+	measure '$ Change Requests Estimates' = ```
+
+			SUM ( 'Change Requests'[Cost Estimate] )
+			```
+		displayFolder: Change Request
+
+	measure 'Duration Change Requests Estimates' = ```
+
+			SUM ( 'Change Requests'[Duration Estimate] )
+			```
+		formatString: 0
+		displayFolder: Change Request
+
+	measure 'Effort Change Requests Estimates' = ```
+
+			SUM ( 'Change Requests'[Work Effort Estimate] )
+			```
+		formatString: 0
+		displayFolder: Change Request
+
+	measure 'Change Request KPI' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            'Change Requests',
+			            "Status", 'Change Requests'[Change Requests Status],
+			            "DueDate", 'Change Requests'[Due Date]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [Status] = "Completed", 0,
+			                [Status] = "Approved", 0,
+			                [Status] = "Rejected", 0,
+			                [DueDate] = BLANK (), 1,
+			                [DueDate] < TODAY ()
+			                    && [Status] <> "Approved", 3,
+			                [DueDate] < TODAY ()
+			                    && [Status] <> "Rejected", 3,
+			                1
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Change Request
+
+	measure 'Work Deliverables Count' = ```
+
+			COUNTROWS ( Deliverables )
+			```
+		formatString: #,0
+		displayFolder: Deliverables
+
+	measure 'Deliverables Count Display' = ```
+
+			VAR Calc = COUNTROWS ( Deliverables )
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		formatString: #,0
+		displayFolder: Deliverables
+
+	measure 'Deliverable KPI' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            Deliverables,
+			            "Status", Deliverables[Deliverables Status],
+			            "Duedate", Deliverables[Due Date]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [Status] = "Completed", 0,
+			                [Duedate] = BLANK (), 1,
+			                [Duedate] < TODAY ()
+			                    && [Status] <> "Completed", 3,
+			                1
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Deliverables
+
+	measure 'Lesson Learned Count' = ```
+
+			COUNTROWS ( 'Lesson Learned' )
+			```
+		formatString: 0
+		displayFolder: Lesson Learned
+
+	measure 'Lesson Learned Count Display' = ```
+
+			VAR Calc = COUNTROWS ( 'Lesson Learned' )
+			RETURN
+			    IF ( ISBLANK ( Calc ), "-", Calc )
+			```
+		formatString: 0
+		displayFolder: Lesson Learned
+
+	measure 'Key Date KPI' = ```
+
+			VAR Dynamictable =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS (
+			            'Key Dates',
+			            "Status", 'Key Dates'[Status Code],
+			            "Duedate", 'Key Dates'[Key Date]
+			        ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                [Status] = 955000003, 1,
+			                [Duedate] = BLANK (), 2,
+			                [Duedate] < TODAY (), 3,
+			                4
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Key Date
+
+	partition 'Work Measures' = m
+		mode: import
+		source = ```
+				let
+				    Source = #table(type table [LastRefresh = datetime], {{DateTime.LocalNow()}})
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

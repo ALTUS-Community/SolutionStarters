@@ -1,0 +1,58 @@
+table 'Risks Consequence'
+	lineageTag: 8232b858-354f-4563-8168-e376990bf74c
+
+	column 'Consequence Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72bf99d5-7df0-40aa-a5e3-5875e79ad977
+		summarizeBy: none
+		sourceColumn: Consequence Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consequence
+		dataType: string
+		lineageTag: 78e4cd4b-38c9-4932-83f7-d32b2c470350
+		summarizeBy: none
+		sourceColumn: Consequence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Risks Consequence' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+				SELECT 
+				      [choicevalue] AS sensei_consequence
+				      ,[choicename] AS Consequence
+				  FROM [dbo].[choicelabels]
+				  WHERE
+					[tablename] = 'sensei_risk'
+					AND [columnname] = 'sensei_consequence'
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"sensei_consequence", "Consequence Id"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

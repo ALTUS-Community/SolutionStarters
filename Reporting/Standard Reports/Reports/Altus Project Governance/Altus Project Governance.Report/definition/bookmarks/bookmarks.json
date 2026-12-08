@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "e94996c030147b08beed",
+      "displayName": "Milestone View",
+      "children": [
+        "afbb3c6a84a4978c240a",
+        "9dd43ecd803b37b720cb"
+      ]
+    },
+    {
+      "name": "27340f90817c3f8f39f2"
+    }
+  ]
+}

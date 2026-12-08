@@ -1,0 +1,34 @@
+table Configsettings
+	isHidden
+	lineageTag: f7266580-62e2-4b46-b810-e2a35fcc6d19
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15d458e3-9068-49c0-a8e6-a11b930f0a28
+		summarizeBy: sum
+		sourceColumn: sensei_value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Configsettings = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(Server, []),
+				    dbo_sensei_senseiconfigsettings = Source{[Schema="dbo",Item="sensei_senseiconfigsettings"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_sensei_senseiconfigsettings, each [sensei_displayname] = "Fiscal Year Start Month Number"),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"sensei_value"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"sensei_value", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

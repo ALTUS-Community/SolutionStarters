@@ -1,0 +1,4730 @@
+table Measure
+	lineageTag: d2a87ef9-901b-4147-929f-55e89410f621
+
+	measure '$ Actual' = ```
+			
+			VAR ActualValue = CALCULATE(
+			                         SUM('Financial Transaction'[Financial Transaction Value]), 
+			                         'Financial Transaction'[Financial Transaction TypeName] = "Actual"
+			                      )
+			RETURN
+			IF( ISBLANK(ActualValue), 0 , ActualValue )
+			```
+		displayFolder: Finance
+		lineageTag: 16909ab0-b338-405d-82d6-67b307176ff4
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Budget' = ```
+			
+			  VAR BudgetValue = 
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]), 
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget"
+			    )
+			RETURN 
+			    IF(ISBLANK(BudgetValue), 0 , BudgetValue)
+			```
+		displayFolder: Finance
+		lineageTag: c90f90d2-89d0-44a0-bba0-1f5389aec571
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Forecast' = ```
+			
+			VAR ForecastValue = CALCULATE(
+			                         SUM('Financial Transaction'[Financial Transaction Value]), 
+			                         'Financial Transaction'[Financial Transaction TypeName] = "Forecast"
+			                      )
+			RETURN
+			IF( ISBLANK(ForecastValue), 0 , ForecastValue )
+			```
+		displayFolder: Finance
+		lineageTag: 1fb12a02-8576-4c4a-a648-ccc315a13bff
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ EAC Archive' = ```
+			
+			VAR TodayDate        = TODAY()
+			VAR ThisMonthStart   = DATE(YEAR(TodayDate), MONTH(TodayDate), 1)
+			VAR ThisMonthEnd     = EOMONTH(TodayDate, 0)
+			VAR NextMonthStart   = EOMONTH(ThisMonthStart, 0) + 1
+			
+			// 1. Actuals to date (before current month)
+			VAR PriorActuals =
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			        'Financial Transaction'[Financial Transaction Date] < ThisMonthStart,
+			        REMOVEFILTERS('Date')
+			    )
+			
+			// 2. Actuals in current month
+			VAR CurrentMonthActuals =
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			        'Financial Transaction'[Financial Transaction Date] >= ThisMonthStart &&
+			        'Financial Transaction'[Financial Transaction Date] <= ThisMonthEnd,
+			        REMOVEFILTERS('Date')
+			    )
+			
+			VAR HasActualsThisMonth = NOT ISBLANK(CurrentMonthActuals)
+			
+			// 3. Forecasts (either from this month or from next month)
+			VAR ForecastStartDate =
+			    IF(HasActualsThisMonth, NextMonthStart, ThisMonthStart)
+			
+			VAR Forecasts =
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			        'Financial Transaction'[Financial Transaction Date] >= ForecastStartDate,
+			        REMOVEFILTERS('Date')
+			    )
+			
+			RETURN
+			    COALESCE(PriorActuals,0) + COALESCE(CurrentMonthActuals,0) + COALESCE(Forecasts,0)
+			
+			```
+		formatString: $#,0;($#,0);$0
+		isHidden
+		displayFolder: Finance
+		lineageTag: 15ffa4ab-0214-437b-9dd5-2958bd956cbb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Budget-Forecast Variance' = ```
+			[$ Budget] - [$ Forecast] 
+			```
+		isHidden
+		displayFolder: Finance
+		lineageTag: 8c1ef404-43c4-47f8-b874-56dfc1faed95
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Budget - EAC Variance' = [$ Total Budget FYTD] - [$ EAC Matrix]
+		isHidden
+		displayFolder: Finance
+		lineageTag: 7dd1d37d-d3d9-420b-a66a-c5ad60c0e97b
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Finance Format Colour' = ```
+			
+			  If(
+			      [$ Actual] < 0 || [$ Budget] < 0 || [$ Forecast] < 0,
+			      "#FF0000",  -- Red for negative values
+			      "#000000"   -- Black for non-negative values
+			) 
+			```
+		isHidden
+		displayFolder: General
+		lineageTag: ab7898fd-1a42-486c-8036-1f0de67d2abc
+
+	measure 'Project KPI Trend Arrow' = ```
+			
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Project KPI]), BLANK(),
+			    [Project KPI Measure] > [Previous Project KPI], 1,
+			     [Project KPI Measure] = [Previous Project KPI], 0,
+			    [Project KPI Measure] < [Previous Project KPI], -1
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Projects
+		lineageTag: e869ab10-cb55-4cae-8417-7a68a4980e39
+
+	measure 'Latest Status Date' = ```
+			
+			CALCULATE (
+			    MAX ( 'Status Updates'[Status Date] )
+			   -- REMOVEFILTERS ( 'Date' )    -- optional, if you don’t want slicer on Date to restrict it
+			)
+			
+			
+			```
+		formatString: dd/mm/yy
+		displayFolder: Projects
+		lineageTag: b52e8bea-058d-468e-b2b2-e1bf2df816f7
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Is Latest Row' = ```
+			
+			VAR LatestDateForProject =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        TREATAS ( VALUES ( ProjectBridge[Project Id] ), 'Status Updates'[Project Id] )
+			    )
+			RETURN
+			IF ( MAX ( 'Status Updates'[Status Date] ) = LatestDateForProject, 1, 0 )
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Projects
+		lineageTag: e069b35c-434a-4568-a857-f92437e8d2de
+
+	measure 'Finance Variance' = ```
+			
+			VAR MaxDueDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			RETURN
+			IF(
+			    MAX('Status Updates'[Status Date]) = MaxDueDate,
+			    IF(
+			        ISBLANK(SUM('Status Updates'[Variance])),
+			        0,
+			        "$" & FORMAT(SUM('Status Updates'[Variance]), "#,##0")
+			    ),
+			    0
+			)
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: dbdb1b22-b421-42d8-8a17-4df8326cfa52
+
+	measure 'Active Projects' = ```
+			
+			VAR Projects = 
+			    CALCULATE(
+			        COUNT('ProjectBridge'[Project Id]),
+			        'Project Financials'[Project Status] = "Active"
+			    )
+			RETURN
+			 IF (ISBLANK(Projects),0,Projects)
+			```
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: 11a2c962-76ad-44fe-91cd-667346c64373
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Missing StatusUpdates Display' = ```
+			
+			VAR ActiveProjects = 
+			    FILTER ( 'Project Financials', 'Project Financials'[Project Status] = "Active" )
+			
+			VAR MissingProjects = 
+			    COUNTROWS ( 
+			        EXCEPT ( 
+			            SELECTCOLUMNS ( ActiveProjects, "Project Id", 'Project Financials'[Project Id] ),
+			            SELECTCOLUMNS ( 'Status Updates', "Project Id", 'Status Updates'[Project Id] )
+			        ) 
+			    )
+			
+			RETURN
+			IF( ISBLANK(MissingProjects), "-" , MissingProjects )
+			```
+		isHidden
+		displayFolder: Projects
+		lineageTag: 955ea764-33c5-4340-8b81-27daa2b8f0f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LatestStatusComment = ```
+			
+			CALCULATE(
+			    FIRSTNONBLANK('Status Updates'[Project Status], 1),
+			    FILTER(
+			        'Status Updates',
+			        'Status Updates'[Status Date] = 
+			            CALCULATE(
+			                MAX('Status Updates'[Status Date]),
+			                ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			            ) 
+			    )
+			)
+			```
+		displayFolder: Status Updates
+		lineageTag: c6ad1627-64a2-4c5e-b501-fe19c6137e40
+
+	measure 'Risk Count' =
+			
+			VAR Risks =
+			    CALCULATE (
+			        COUNT ( Risks[Risk Id] ),
+			        'Project Financials'[Project Status] = "Active",
+			        KEEPFILTERS ( Risks[Risk Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Risks ), "-", Risks )
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: 35317f05-1cd4-455e-b150-6b9837676c7e
+
+	measure MilestoneTask = ```
+			
+			CALCULATE(
+			    FIRSTNONBLANK('Tasks'[Name], 1),
+			    FILTER(
+			        'Tasks',
+			        'Tasks'[Milestone Name] = 
+			            CALCULATE(
+			                MAX('Tasks'[Task Start]),
+			                FILTER('Tasks','Tasks'[Milestone Name] = "Yes"),
+			                ALLEXCEPT('Tasks', 'Tasks'[Project Id])
+			            ) 
+			    )
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Projects
+		lineageTag: 2a654479-d605-4e20-b6f6-3c6e67df8056
+
+	measure 'Issue Count' =
+			
+			VAR Issues =
+			    CALCULATE(
+			        COUNT('Issues'[Issue Id]),
+			        'Project Financials'[Project Status] = "Active",
+			        KEEPFILTERS ( 'Issues'[Issues Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Issues ), "-", Issues )
+		formatString: 0
+		displayFolder: Issues
+		lineageTag: 8c9cb9d9-bd81-4771-9e25-70c30c0829c3
+
+	measure 'Change Requests Count' =
+			
+			VAR CountCR =
+			    CALCULATE (
+			        COUNT ( 'Change Requests'[Change Request Id] ),
+			        'Project Financials'[Project Status] = "Active",
+			        KEEPFILTERS (
+			            'Change Requests'[Change Requests Status]
+			                IN { "New", "Submitted", "On Hold" }
+			        )
+			    )
+			RETURN
+			    IF ( ISBLANK ( CountCR ), "-", CountCR )
+		formatString: 0
+		displayFolder: Change Requests
+		lineageTag: 2cd2fa82-ed0d-4857-a923-e1618d1f84ee
+
+	measure 'Clickable Project Name' = ```
+			"<a href='" & SELECTEDVALUE('Project Financials'[Project_URL]) & "' target='_blank'>" & SELECTEDVALUE('Project Financials'[Project Name]) & "</a>"
+			
+			```
+		isHidden
+		displayFolder: Projects
+		lineageTag: c1f3864b-ecbc-43f3-9323-0693a93a205a
+
+	measure Score10 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 10
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: bff28630-c249-4df1-a255-ba3913bae854
+
+	measure Score00 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 00
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 7b8fbcc2-47ae-4618-88a9-377fbd0717f6
+
+	measure Score01 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 01
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 858af41c-0222-4249-9f67-1e279690ad0e
+
+	measure Score02 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 02
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 8c81679a-6ca8-426d-8100-c793bd97be3d
+
+	measure Score03 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 03
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: e3c46622-dbad-4246-99c7-414895cd84c2
+
+	measure Score04 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 04
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 5fccd455-f481-4266-bd1e-dfc41af4ff73
+
+	measure Score11 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 11
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 1f947673-9f21-4239-a66b-9e333fe0e55f
+
+	measure Score12 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 12
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: dd77ed77-5a6e-4cf5-9209-9e9814a38481
+
+	measure Score13 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 13
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: c4056ae4-1b46-41c9-90a7-2053d96cbab9
+
+	measure Score14 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 14
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 8b6dc029-1c2b-4c33-b8c9-ffee42577b7b
+
+	measure Score20 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 20
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 86ec1cf7-9dcb-44d3-b160-6b19a1a5157b
+
+	measure Score21 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 21
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 2a9f749d-c8b0-4ca2-b74d-79a9f734e0c5
+
+	measure Score22 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 22
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 1a27b0c7-de32-4907-974a-31625e3570ec
+
+	measure Score23 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 23
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 74fb1044-d3e2-4013-bdca-f579fc25651e
+
+	measure Score24 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 24
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 683d9fb1-04ee-461a-8103-327733eb178d
+
+	measure Score30 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 30
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 244968c4-1742-4611-abaf-95632196236c
+
+	measure Score31 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 31
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 60d27dad-4c72-4d76-9c8f-f1b7244dbdd5
+
+	measure Score32 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 32
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: f2760073-6acf-451f-865f-4d62833affac
+
+	measure Score33 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 33
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: e9b2c7b1-b198-447e-908f-7b0a03d8e419
+
+	measure Score34 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 34
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: d772a144-6bf7-4eab-9c2e-9cac98d95f76
+
+	measure Score40 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 40
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 4152bb7d-60c7-451b-8805-630707aa7097
+
+	measure Score41 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 41
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 3192cadf-c913-48bf-aac1-9d21c0451aec
+
+	measure Score42 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 42
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 5ef96034-3810-438c-9901-921bd57e92e9
+
+	measure Score43 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 43
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: 9e720679-769a-4f76-a783-03e8b123a50b
+
+	measure Score44 =
+			COUNTROWS(
+			    FILTER(
+			        'Risks',
+			        'Risks'[RiskMatrixScore] <> "" &&
+			        VALUE( 'Risks'[RiskMatrixScore] ) = 44
+			    )
+			)
+		formatString: 0
+		displayFolder: Project Risk Matrix
+		lineageTag: f6aac206-1bc0-492d-aa1c-155ee542d0a8
+
+	measure '0L Label' =
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Likelihood',
+			            'Risks Likelihood'[Likelihood Id] = 955000000
+			        ),
+			        'Risks Likelihood'[Likelihood]
+			    ))
+		displayFolder: Project Risk Matrix
+		lineageTag: e2557b1a-a64a-4d10-9131-705e1ad464f3
+
+	measure '1L Label' =
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Likelihood',
+			            'Risks Likelihood'[Likelihood Id] = 955000001
+			        ),
+			        'Risks Likelihood'[Likelihood]
+			    )
+			)
+		displayFolder: Project Risk Matrix
+		lineageTag: e551d553-1ba5-436a-9a43-e401d9e191ac
+
+	measure '2L Label' =
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Likelihood',
+			            'Risks Likelihood'[Likelihood Id] = 955000002
+			        ),
+			        'Risks Likelihood'[Likelihood]
+			    )
+			)
+		displayFolder: Project Risk Matrix
+		lineageTag: 8cae2ff1-e0d0-4697-b177-81b955c4999f
+
+	measure '3L Label' =
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Likelihood',
+			            'Risks Likelihood'[Likelihood Id] = 955000003
+			        ),
+			        'Risks Likelihood'[Likelihood]
+			    )
+			)
+		displayFolder: Project Risk Matrix
+		lineageTag: bfd6badf-ee9a-40c8-8704-68c320808baf
+
+	measure '4L Label' =
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Likelihood',
+			            'Risks Likelihood'[Likelihood Id] = 955000004
+			        ),
+			        'Risks Likelihood'[Likelihood]
+			    )
+			)
+		displayFolder: Project Risk Matrix
+		lineageTag: 47b5ac16-96d2-4509-8180-fd72084299b5
+
+	measure '0C Label' =
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Consequence',
+			            'Risks Consequence'[Consequence Id] = 955000000
+			        ),
+			        'Risks Consequence'[Consequence]
+			            )
+			)
+		displayFolder: Project Risk Matrix
+		lineageTag: 50c36e7e-5c91-45d0-9593-d7370efdae04
+
+	measure '1C Label' = ```
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Consequence',
+			            'Risks Consequence'[Consequence Id] = 955000001
+			        ),
+			        'Risks Consequence'[Consequence]
+			    )
+			)
+			
+			```
+		displayFolder: Project Risk Matrix
+		lineageTag: e45decda-bb31-4cb0-a9ef-d8e9eb77594d
+
+	measure '2C Label' = ```
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Consequence',
+			            'Risks Consequence'[Consequence Id] = 955000002
+			        ),
+			        'Risks Consequence'[Consequence]
+			    )
+			)
+			
+			```
+		displayFolder: Project Risk Matrix
+		lineageTag: 3a909ea1-7593-44be-b092-36da66d38035
+
+	measure '3C Label' = ```
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Consequence',
+			            'Risks Consequence'[Consequence Id] = 955000003
+			        ),
+			        'Risks Consequence'[Consequence]
+			    )
+			)
+			
+			```
+		displayFolder: Project Risk Matrix
+		lineageTag: d91301ab-ebf4-4614-b731-88201534a647
+
+	measure '4C Label' = ```
+			CALCULATE(
+			    MINX(
+			        FILTER(
+			            'Risks Consequence',
+			            'Risks Consequence'[Consequence Id] = 955000004
+			        ),
+			        'Risks Consequence'[Consequence]
+			    )
+			)
+			
+			```
+		displayFolder: Project Risk Matrix
+		lineageTag: bbcba622-5d73-4354-85c1-8469bf65995c
+
+	measure SPACE = " "
+		displayFolder: Project Risk Matrix
+		lineageTag: 2f724c8a-2679-4e7f-ae04-2e5731c145fc
+
+	measure 'Risks Due Date Color' = ```
+			
+			VAR DueDate = SELECTEDVALUE( 'Risks'[Due Date] )
+			RETURN 
+			    IF( 
+			        ISBLANK(DueDate), 
+			        "#866913",  // Orange for "No Due Date"
+			        IF( DueDate < TODAY(), 
+			            "#C4314B",  // Red for overdue dates
+			            "#000000"   // Black for other dates
+			        ) 
+			    )
+			
+			```
+		isHidden
+		displayFolder: Risks
+		lineageTag: 56f747bc-0a55-44fe-be77-aea0cdda4de6
+
+	measure 'Issues Due Date Color' = ```
+			
+			VAR DueDate = SELECTEDVALUE( 'Issues'[Due Date] )
+			RETURN 
+			    IF( 
+			        ISBLANK(DueDate), 
+			        "#866913",  // Orange for "No Due Date"
+			        IF( DueDate < TODAY(), 
+			            "#C4314B",  // Red for overdue dates
+			            "#000000"   // Black for other dates
+			        ) 
+			    )
+			
+			```
+		isHidden
+		displayFolder: Issues
+		lineageTag: a2041db3-c982-44d9-a85f-1e23af7e66ad
+
+	measure 'CR Due Date Color' = ```
+			
+			VAR DueDate = SELECTEDVALUE('Change Requests'[Due Date])
+			VAR Cost = SELECTEDVALUE('Change Requests'[Cost Estimate])
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(DueDate) && ISBLANK(Cost), "#866913",  // Orange if both blank
+			    ISBLANK(DueDate), "#866913",                   // Orange  if only Due Date is blank
+			    DueDate < TODAY(), "#C4314B",                  // Red if overdue
+			    "#000000"                                       // Black for upcoming
+			)
+			
+			
+			```
+		isHidden
+		displayFolder: Change Requests
+		lineageTag: 27ed28e7-0e2c-451e-9316-d409c908bca4
+
+	measure 'PM MissingStatus Color' = ```
+			
+			VAR ProjManager =  count('Project Financials'[Project Manager Id]) 
+			RETURN 
+			    IF( 
+			        ProjManager > 5, 
+			        "#7DA4FB", 
+			        IF( ProjManager > 10 && ProjManager < 5, 
+			            "#ff7b4d", 
+			            "ffb856"   
+			        ) 
+			    )
+			```
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: ae485716-bf76-4c5b-808b-5a98a7e01123
+
+	measure '$ Actual Matrix Display' = ```
+			
+			VAR ActualValue = CALCULATE(
+			                         SUM('Financial Transaction'[Financial Transaction Value]), 
+			                         'Financial Transaction'[Financial Transaction TypeName] = "Actual"
+			                      )
+			RETURN
+			IF( ISBLANK(ActualValue), 0 , ActualValue )
+			```
+		displayFolder: Finance
+		lineageTag: c1bfc320-403a-4816-a58d-215e8292dac8
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Budget Matrix Display' = ```
+			
+			  VAR BudgetValue = 
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]), 
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget"
+			    )
+			RETURN 
+			IF(ISBLANK(BudgetValue), 0 , BudgetValue)
+			```
+		displayFolder: Finance
+		lineageTag: 2dc14ec3-358c-4097-b1a5-a8184a71de53
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Budget-EAC Variance Display' = ```
+			[$ Total Budget FYTD] - [$ EAC Matrix]
+			
+			```
+		displayFolder: Finance
+		lineageTag: 812cc851-3154-4b48-a8ce-74ead3964044
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Project KPI Measure' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Project KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: bd9355a3-020a-4730-b817-6ddc57901921
+
+	measure 'Previous Project KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Project KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 9610022c-a4b2-4ff0-869b-966a772c23d5
+
+	measure 'Project KPI Trend' = MAX('Status Updates'[Project KPI])
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: 393b75a4-491c-443a-8acf-4f46dd2b5887
+
+	measure 'Project KPI Trend Name' = ```
+			
+			VAR AvgKPI = Round(AVERAGE('Status Updates'[Project KPI]) , 0)
+			
+			RETURN 
+			CALCULATE(
+			    FIRSTNONBLANK('Status Updates'[Project KPI Name], 1), 
+			    'Status Updates'[Project KPI] = AvgKPI
+			)
+			```
+		isHidden
+		displayFolder: Projects
+		lineageTag: aa1c30b1-8d99-48fb-aafd-1c1703131de0
+
+	measure 'Change KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Change Requests KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: e39b2fb6-2c1e-4ca2-9881-9cbf4f46a03d
+
+	measure 'Previous Change KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Change Requests KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: de04da78-9901-4316-8dbf-06510c89c009
+
+	measure 'Change KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Change KPI]), BLANK(),
+			    [Change KPI Measure] > [Previous Change KPI], 1,
+			    [Change KPI Measure] = [Previous Change KPI], 0,
+			    [Change KPI Measure] < [Previous Change KPI], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Change Requests
+		lineageTag: 3c4616ea-6573-4b62-834b-ebc16854f826
+
+	measure 'Financials KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Financials KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 08ff8ec8-092f-48d7-823b-f10ad0f9774c
+
+	measure 'Previous Financials KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Financials KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: f2ade917-5f66-41e3-875d-bc58f147a147
+
+	measure 'Financials KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Financials KPI]), BLANK(),
+			    [Financials KPI Measure] > [Previous Financials KPI], 1,
+			    [Financials KPI Measure] = [Previous Financials KPI], 0,
+			    [Financials KPI Measure] < [Previous Financials KPI], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Finance
+		lineageTag: 18a346d3-fdd2-44ec-9c22-f0056f7fd475
+
+	measure 'Deliverables KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Deliverables KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 585493bc-a689-41fa-be91-55e4c8b6a042
+
+	measure 'Previous Deliverables KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Deliverables KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: e94e32c4-eb16-4e7f-9b32-d2b875d51ec7
+
+	measure 'Deliverables KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Deliverables KPI]), BLANK(),
+			    [Deliverables KPI Measure] > [Previous Deliverables KPI], 1,
+			    [Deliverables KPI Measure] = [Previous Deliverables KPI], 0,
+			    [Deliverables KPI Measure] < [Previous Deliverables KPI], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Deliverables
+		lineageTag: cc7a03f2-ebc5-4ad8-b0dd-1202c7405a96
+
+	measure 'Issue KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Issues KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 592adc26-01b2-4e7f-acfd-b12e05969db2
+
+	measure 'Previous Issue KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Issues KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 9c5af82e-160d-4203-baec-435beca2590f
+
+	measure 'Issue KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Issue KPI]), BLANK(),
+			    [Issue KPI Measure] > [Previous Issue KPI], 1,
+			    [Issue KPI Measure] = [Previous Issue KPI], 0,
+			    [Issue KPI Measure] < [Previous Issue KPI], -1
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Issues
+		lineageTag: 5861154a-17fd-408f-b569-f3a63e29a202
+
+	measure 'Risk KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Risks KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 06c24068-a81d-492a-955c-0c75ce889e37
+
+	measure 'Previous Risk KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Risks KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: a53d2016-3c71-4549-b548-05df93f69be9
+
+	measure 'Risk KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Risk KPI]), BLANK(),
+			    [Risk KPI Measure] > [Previous Risk KPI], 1,
+			    [Risk KPI Measure] = [Previous Risk KPI], 0,
+			    [Risk KPI Measure] < [Previous Risk KPI], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: ca69d386-a734-4a09-a514-07c0fb94d44d
+
+	measure 'Schedule KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Schedule KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: c61b5631-526b-47d8-abf0-0eb4f5c5d5f0
+
+	measure 'Previous Schedule KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Schedule KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: da500e04-3b2a-4d41-8447-295264b4ce14
+
+	measure 'Schedule KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Schedule KPI]), BLANK(),
+			    [Schedule KPI Measure] > [Previous Schedule KPI], 1,
+			    [Schedule KPI Measure] = [Previous Schedule KPI], 0,
+			    [Schedule KPI Measure] < [Previous Schedule KPI], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Schedule
+		lineageTag: 860b408d-c324-4b1b-a442-5b0e69cfd0c9
+
+	measure 'Work KPI Measure' =
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE('Status Updates'[Work KPI Value]),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()  -- optional: default case if none match
+			)
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 999c74a6-de93-49a5-aa84-b6cf78959bc7
+
+	measure 'Previous Work KPI' = ```
+			
+			VAR MaxStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevStatusDate = 
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        'Status Updates'[Status Date] < MaxStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			VAR PrevKPIValue = 
+			    CALCULATE(
+			        MAX('Status Updates'[Work KPI Value]),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project ID])
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK(PrevStatusDate),
+			    SWITCH(
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()  -- fallback if value doesn't match any known code
+			    ),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: bad6936c-bf4a-4736-bb59-de4378171c4f
+
+	measure 'Work KPI Trend Arrow' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Work KPI]), BLANK(),
+			    [Work KPI Measure] > [Previous Work KPI], 1,
+			    [Work KPI Measure] = [Previous Work KPI], 0,
+			    [Work KPI Measure] < [Previous Work KPI], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Work
+		lineageTag: eb8ff704-e981-4328-9bbf-921e4baa91bd
+
+	measure ShowRowFlag = ```
+			
+			IF (
+			    [$ Actual Matrix Display] <> BLANK() ||
+			    [$ Budget Matrix Display] <> BLANK() ||
+			    [$ EAC Matrix] <> BLANK() ||
+			    [$ Forecast] <> BLANK() ||
+			    [Budget-EAC Variance Display] <> BLANK() ||
+			    [Budget - EAC Variance] <> BLANK(),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Finance
+		lineageTag: 00d23cb4-276d-4758-8a04-285ebc6bf5a5
+
+	measure PreviousStatusComment = ```
+			
+			VAR CurrentProjectId = SELECTEDVALUE('Status Updates'[Project Id])
+			
+			-- Latest status date for this project
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			    )
+			
+			-- Previous status date (just before the latest)
+			VAR PrevDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        FILTER(
+			            ALLEXCEPT('Status Updates', 'Status Updates'[Project Id]),
+			            'Status Updates'[Status Date] < LatestDate
+			        )
+			    )
+			
+			-- Return the status comment on that previous date
+			RETURN
+			    CALCULATE(
+			        FIRSTNONBLANK('Status Updates'[Project Status], 1),
+			        FILTER(
+			            'Status Updates',
+			            'Status Updates'[Project Id] = CurrentProjectId &&
+			            'Status Updates'[Status Date] = PrevDate
+			        )
+			    )
+			
+			```
+		displayFolder: Status Updates
+		lineageTag: bdb9ba7f-ca0e-471f-8bfc-fe0803e31587
+
+	measure ShowMeasureValueAll = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureNames[MeasureLabel]),
+			    "Projects", [Project KPI Measure],
+			    "Deliverables", [Deliverables KPI Measure],
+			    "Schedule", [Schedule KPI Measure],
+			    "Financials",[Financials KPI Measure],
+			    "Work",[Work KPI Measure],
+			    "Issues", [Issue KPI Measure],
+			    "Risks",[Risk KPI Measure],
+			    "Change Requests",[Change KPI Measure]
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: bdd15d31-b59c-4c12-94c3-d1d8f283ee28
+
+	measure 'Deliverables Count' =
+			
+			VAR Deli =
+			    CALCULATE (
+			        COUNT ( Deliverables[Deliverable Id] ),
+			        'Project Financials'[Project Status] = "Active",
+			        KEEPFILTERS (
+			            Deliverables[Deliverables Status]  IN { "Not Started", "In Progress" }
+			        )
+			    )
+			RETURN
+			      COALESCE ( Deli, 0 )
+		formatString: 0
+		displayFolder: Deliverables
+		lineageTag: fa01318b-33c4-4399-90f4-ab5cf830b10c
+
+	measure ShowMeasureStatusAll = ```
+			
+			VAR SelectedLabel = SELECTEDVALUE(MeasureNames[MeasureLabel])
+			VAR LatestStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			    )
+			RETURN
+			SWITCH(
+			    SelectedLabel,
+			     "Projects", 
+			        CALCULATE(
+			            MAX('Status Updates'[Project Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        ),
+			    "Deliverables", 
+			        CALCULATE(
+			            MAX('Status Updates'[Deliverables Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        ),
+			    "Schedule", 
+			        CALCULATE(
+			            MAX('Status Updates'[Schedule Status]),
+			            'Status Updates' [Status Date] = LatestStatusDate
+			        ),
+			    "Financials", 
+			        CALCULATE(
+			            MAX('Status Updates'[Financials Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        ),
+			    "Work", 
+			        CALCULATE(
+			            MAX('Status Updates'[Work Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        ),
+			    "Issues", 
+			        CALCULATE(
+			            MAX('Status Updates'[Issues Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        ),
+			    "Risks", 
+			        CALCULATE(
+			            MAX('Status Updates'[Risks Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        ),
+			    "Change Requests", 
+			        CALCULATE(
+			            MAX('Status Updates'[Change Requests Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        )
+			)
+			
+			```
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: e014fa7e-443c-401c-9abb-88e1fd04ce8e
+
+	measure 'Deliverables Due Date Color' = ```
+			
+			VAR DueDate = SELECTEDVALUE( 'Deliverables'[Due Date] )
+			RETURN 
+			    IF( 
+			        ISBLANK(DueDate), 
+			        "#866913",  // Orange for "No Due Date"
+			        IF( DueDate < TODAY(), 
+			            "#C4314B",  // Red for overdue dates
+			            "#000000"   // Black for other dates
+			        ) 
+			    )
+			```
+		isHidden
+		displayFolder: Deliverables
+		lineageTag: 7f554332-82a8-42a8-92d3-dabe46ce7863
+
+	measure 'LL Count' = ```
+			
+			CALCULATE(
+			    COUNT('Lesson Learned'[Lesson Learned Id]), 
+			    'Project Financials'[Project Status] = "Active"
+			)
+			```
+		formatString: 0
+		displayFolder: Lessons Learned
+		lineageTag: 3ad5b698-75c4-4a7b-b337-6aa5635e997e
+
+	measure 'Milestone Count Display' = ```
+			
+			VAR Milestones = 
+			CALCULATE(
+			    COUNTROWS('Task Financials'),
+			    'Task Financials'[Milestone Name] = "Yes"
+			)
+			RETURN
+			     IF ( ISBLANK ( Milestones ), "-", Milestones )
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Milestones
+		lineageTag: f7c56ab4-5776-402a-bd86-627f30068583
+
+	measure '$ Total Budget' = ```
+			
+			VAR BudgetValue = 
+			
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]), 
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			         ALL('Date')  -- This removes the month filter context
+			    )
+			RETURN 
+			    IF(ISBLANK(BudgetValue), 0 , BudgetValue)
+			```
+		displayFolder: Finance
+		lineageTag: e0aa311e-29bc-4cd5-a986-c00faee8a622
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure ShowMeasureStatusDeliverable = ```
+			
+			VAR SelectedLabel = SELECTEDVALUE(MeasureNames[MeasureLabel])
+			VAR LatestStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			    )
+			RETURN
+			SWITCH(
+			    SelectedLabel,
+			    
+			    "Deliverables", 
+			        CALCULATE(
+			            MAX('Status Updates'[Deliverables Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        )
+			)
+			
+			```
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: adc61a91-64ab-4be0-81f9-24e0302e5278
+
+	measure ShowMeasureValueDeliverable = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureNames[MeasureLabel]),
+			    "Deliverables", [Deliverables KPI Measure]
+			   
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 992e9fd2-de94-42b1-9d7c-a6027a751ade
+
+	measure ShowMeasureValueRisks = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureNames[MeasureLabel]),
+			    "Risks", [Risk KPI Measure]
+			   
+			)
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 5846cc57-178d-494e-bd3f-686e3f5c09b7
+
+	measure ShowMeasureStatusRisks = ```
+			
+			VAR SelectedLabel = SELECTEDVALUE(MeasureNames[MeasureLabel])
+			VAR LatestStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			    )
+			RETURN
+			SWITCH(
+			    SelectedLabel,
+			    
+			    "Risks", 
+			        CALCULATE(
+			            MAX('Status Updates'[Risks Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        )
+			)
+			
+			```
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 7aeaf7fe-cd5a-419e-b18e-ee161e64b6a7
+
+	measure ShowMeasureValueIssues = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureNames[MeasureLabel]),
+			    "Issues", [Issue KPI Measure]
+			   
+			)
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 5f66f2d7-f744-47f3-a189-cf732094f001
+
+	measure ShowMeasureValueCR = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureNames[MeasureLabel]),
+			    "Change Requests",[Change KPI Measure]
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: c53609eb-23bc-44aa-93f5-dc4df98a017a
+
+	measure ShowMeasureStatusCR = ```
+			
+			VAR SelectedLabel = SELECTEDVALUE(MeasureNames[MeasureLabel])
+			VAR LatestStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			    )
+			RETURN
+			SWITCH(
+			    SelectedLabel,
+			    
+			    "Change Requests", 
+			        CALCULATE(
+			            MAX('Status Updates'[Change Requests Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        )
+			)
+			
+			```
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: a6d8e770-628a-4ab6-9316-5a6614be7bdf
+
+	measure ShowMeasureValueIssue =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureNames[MeasureLabel]),
+			    "Issues", [Issue KPI Measure]
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: a12a288e-71c6-41fa-ac49-245057a9775b
+
+	measure ShowMeasureStatusIssue = ```
+			
+			VAR SelectedLabel = SELECTEDVALUE(MeasureNames[MeasureLabel])
+			VAR LatestStatusDate =
+			    CALCULATE(
+			        MAX('Status Updates'[Status Date]),
+			        ALLEXCEPT('Status Updates', 'Status Updates'[Project Id])
+			    )
+			RETURN
+			SWITCH(
+			    SelectedLabel,
+			   
+			    "Issues", 
+			        CALCULATE(
+			            MAX('Status Updates'[Issues Status]),
+			            'Status Updates'[Status Date] = LatestStatusDate
+			        )
+			)
+			
+			```
+		isHidden
+		displayFolder: Status Updates
+		lineageTag: 3d13a80f-bc87-4e75-b852-d333bd70c642
+
+	measure 'Selected Project Name' = ```
+			SELECTEDVALUE('ProjectBridge'[Project Name], "No Project Selected")
+			
+			
+			```
+		isHidden
+		lineageTag: 514ec11d-26a7-4582-baec-5750a0ca8ea2
+
+	measure 'Milestone Count' = ```
+			
+			VAR Milestones = 
+			CALCULATE(
+			    COUNTROWS('Task Financials'),
+			    'Task Financials'[Milestone Name] = "Yes"
+			)
+			RETURN
+			Milestones
+			```
+		formatString: 0
+		displayFolder: Milestones
+		lineageTag: 829265d8-c048-4038-98b1-623e5b050040
+
+	measure 'LL Count Dynamic' = ```
+			
+			VAR BaseCount =
+			    CALCULATE(
+			        COUNT('Lesson Learned'[Lesson Learned Id]),
+			        'Project Financials'[Project Status] = "Active"
+			    )
+			RETURN
+			    BaseCount + 1
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Lessons Learned
+		lineageTag: 90a976f8-a578-4640-9d1f-d6b03093f78b
+
+	measure 'Milestones Due Date Color' = ```
+			
+			VAR DueDate = SELECTEDVALUE( 'Task Financials'[Task Finish] )
+			RETURN 
+			    IF( 
+			        ISBLANK(DueDate), 
+			        "#866913",  // Orange for "No Due Date"
+			        IF( DueDate < TODAY(), 
+			            "#C4314B",  // Red for overdue dates
+			            "#000000"   // Black for other dates
+			        ) 
+			    )
+			```
+		isHidden
+		displayFolder: Milestones
+		lineageTag: 580d9183-2a75-4121-8ff2-c06f7683bf3a
+
+	measure IsProjectInDateRange = ```
+			
+			VAR MinDate = MIN('Date'[Calendar Date])
+			VAR MaxDate = MAX('Date'[Calendar Date])
+			RETURN
+			IF (
+			    MAX('Project Financials'[Project Start Date]) >= MinDate &&
+			    MAX('Project Financials'[Project Start Date]) <= MaxDate ||
+			    MAX('Project Financials'[Project Scheduled Finish Date]) >= MinDate &&
+			    MAX('Project Financials'[Project Scheduled Finish Date]) <= MaxDate,
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: General
+		lineageTag: 9e05c108-0de2-4512-bc38-e505269cf62d
+
+	measure 'Missing StatusUpdates' = ```
+			
+			VAR ActiveProjects =
+			    CALCULATETABLE(
+			        VALUES('ProjectBridge'[Project Id]),
+			        'Project'[Project Status] = "Active"
+			    )
+			
+			VAR StatusUpdateProjects =
+			    VALUES('Status Updates'[Project Id])
+			
+			VAR MissingCount =
+			    COUNTROWS(
+			        EXCEPT(ActiveProjects, StatusUpdateProjects)
+			    )
+			
+			RETURN
+			IF(ISBLANK(MissingCount), 0, MAX(0, MissingCount))
+			
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: c415e1f9-95fb-4951-8ad9-62b07a8efe69
+
+	measure 'Issue Count Program' = ```
+			
+			VAR Issues =
+			    CALCULATE (
+			        COUNTROWS ( Issues ),
+			        KEEPFILTERS ( NOT ISBLANK ( Issues[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Issues[Project Id] ) ),
+			        KEEPFILTERS ( Issues[Issues Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Issues ), BLANK(), Issues )
+			
+			```
+		displayFolder: Issues
+		lineageTag: 4116665d-2c20-4f1e-9c74-3d3dd1591c7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Risk Count Program' =
+			
+			VAR Risks =
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        KEEPFILTERS ( NOT ISBLANK ( Risks[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Project Id] ) ),
+			        KEEPFILTERS ( Risks[Risk Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Risks ), BLANK(), Risks )
+		displayFolder: Risks
+		lineageTag: 34338d3f-dde0-4581-a286-909643ee803e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Milestone Count Program' = ```
+			
+			VAR Milestones = 
+			CALCULATE(
+			    COUNTROWS('Tasks'),
+			    'Tasks'[Milestone Name] = "Yes"
+			)
+			RETURN
+			     IF ( ISBLANK ( Milestones ), "-", Milestones )
+			```
+		displayFolder: Milestones
+		lineageTag: 1c1ad35f-d309-4f56-a99e-6ce8f10e8eb5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Programs' = ```
+			
+			VAR Program = 
+			    CALCULATE(
+			        COUNT('Programs'[Program Id]),
+			        'Programs'[Program Status] = "Active"
+			    )
+			RETURN
+			 IF (ISBLANK(Program),0,Program)
+			```
+		formatString: 0
+		displayFolder: Programs
+		lineageTag: 50a4d56c-2c65-4fa0-9547-086a13bbd08b
+
+	measure 'Change Requests Program' = ```
+			
+			VAR CR =
+			    CALCULATE (
+			        COUNTROWS ( 'Change Requests' ),
+			        KEEPFILTERS ( NOT ISBLANK ( 'Change Requests'[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Project Id] ) ),
+			        KEEPFILTERS (
+			            'Change Requests'[Change Requests Status] 
+			                IN { "New", "Submitted", "On Hold" }
+			        )
+			    )
+			RETURN
+			    IF ( ISBLANK ( CR ), BLANK(), CR )
+			```
+		displayFolder: Change Requests
+		lineageTag: b381b0a8-8582-486f-aec4-60c4e8f4b460
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Program KPI Measure' = ```
+			
+			VAR ProgramIDsInPortfolio =
+			    CALCULATETABLE (
+			        VALUES ( Programs[Program Id] ),
+			        -- if a Portfolio is filtered, pick programs connected to that portfolio
+			        USERELATIONSHIP ( Portfolio[Portfolio Id], Programs[Portfolio Id] )
+			    )
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program ID], 'Status Updates'[Program ID] ),
+			        KEEPFILTERS ( ProgramIDsInPortfolio )   // apply portfolio-to-program mapping
+			    )
+			
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Project KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program ID], 'Status Updates'[Program ID] ),
+			        'Status Updates'[Status Date] = MaxStatusDate,
+			        KEEPFILTERS ( ProgramIDsInPortfolio )
+			    )
+			
+			RETURN
+			SWITCH (
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: a216a472-314b-47b0-9e60-da8ea629e79e
+
+	measure 'Missing StatusUpdates Program' = ```
+			
+			VAR ActivePrograms =
+			    CALCULATETABLE(
+			        VALUES('Programs'[Program Id]),
+			        'Programs'[Program Status] = "Active"
+			    )
+			
+			VAR StatusUpdateProgram =
+			    VALUES('Status Updates'[Program Id])
+			
+			VAR MissingCount =
+			    COUNTROWS(
+			        EXCEPT(ActivePrograms, StatusUpdateProgram)
+			    )
+			
+			RETURN
+			IF(ISBLANK(MissingCount), 0, MAX(0, MissingCount))
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 83d433b8-64a3-4f96-9a66-13e4b0494f4d
+
+	measure 'Committed Hrs Display' =
+			
+			VAR CH = SUM('Resource Requests'[Approved Units Hours])
+			RETURN
+			IF ( ISBLANK (CH), "-", CH )
+		displayFolder: Resources
+		lineageTag: 2c0f3d18-fec5-4609-9da5-ff5325a78324
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Committed Hrs' =
+			
+			SUM('Resource Requests'[Approved Units Hours])
+		displayFolder: Resources
+		lineageTag: a393e6ea-1afe-4e23-91dd-a62295679ca4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Draft Hrs Display' =
+			
+			VAR DH = SUM('Resource Requests'[Draft Units])
+			RETURN
+			IF ( ISBLANK (DH), "-", DH)
+		displayFolder: Resources
+		lineageTag: 1322129d-c9f9-441b-85cc-ebe83fb2a542
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Draft Hrs' = ```
+			
+			 SUM('Resource Requests'[Draft Units])
+			
+			```
+		displayFolder: Resources
+		lineageTag: b55eb129-2d34-42ab-be16-eca5702fcf29
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs Display' =
+			
+			VAR PH = SUM('Resource Requests'[Proposed Units])
+			RETURN
+			IF ( ISBLANK (PH), "-", PH )
+		displayFolder: Resources
+		lineageTag: 1866a88c-eca9-4fa0-b831-a18c8681a3a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs' = ```
+			
+			SUM('Resource Requests'[Proposed Units])
+			
+			```
+		displayFolder: Resources
+		lineageTag: 227cf376-e9ac-40c9-984c-7b74766427f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resource Capacity Hrs' = ```
+			
+			    SUM ( 'Resource Capacity'[Capacity] )
+			```
+		displayFolder: Resources
+		lineageTag: 8ac0f5dc-3c0c-44ad-ad06-b2007918d217
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resource Availability' = ```
+			
+			[Resource Capacity Hrs] - [Committed Hrs]
+			
+			```
+		displayFolder: Resources
+		lineageTag: 2cac5336-4e00-40cc-b3e0-f48505f04fa6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resource Availability Display' = ```
+			
+			 VAR RA = [Resource Capacity Hrs] - [Committed Hrs]
+			 RETURN
+			 IF ( ISBLANK (RA ), "-", RA )
+			```
+		displayFolder: Resources
+		lineageTag: 6b96bc2e-3b07-4229-b331-cbf6a3598a5d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Project KPI by Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Project ID] ),
+			        NOT ISBLANK ( 'Status Updates'[Project ID] ),
+			        REMOVEFILTERS ( Programs )        
+			    )
+			
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Project KPI Value] ),
+			        'Status Updates'[Status Date] = MaxStatusDate,
+			        NOT ISBLANK ( 'Status Updates'[Project ID] ),
+			        REMOVEFILTERS ( Programs )        
+			    )
+			
+			RETURN
+			SWITCH (
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			    BLANK()
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: e83be69b-9dd4-41a9-b285-4317f94d101f
+
+	measure 'Debug Latest Status Date' = ```
+			
+			VAR _ProjectId = SELECTEDVALUE ( ProjectBridge[Project ID] )
+			RETURN
+			CALCULATE (
+			    MAX ( 'Status Updates'[Status Date] ),
+			    TREATAS ( { _ProjectId }, 'Status Updates'[Project ID] )
+			)
+			
+			
+			```
+		formatString: General Date
+		displayFolder: Status Updates
+		lineageTag: dfa8a5e3-59ce-4644-b619-3538ab2a4eff
+
+	measure 'Latest Status Date Program' = ```
+			
+			CALCULATE (
+			    MAX ( 'Status Updates'[Status Date] ),
+			    USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			    NOT ISBLANK ( 'Status Updates'[Program Id] )
+			)
+			
+			```
+		formatString: dd/mm/yy
+		displayFolder: Status Updates
+		lineageTag: ecc89c43-8630-41e4-8135-0cb1b6b5b6e2
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Show Row Issues Via Projects' = ```
+			
+			VAR ProjSet =
+			    CALCULATETABLE (
+			        DISTINCT ( ProjectBridge[Project Id] ),
+			        REMOVEFILTERS ( 'Date' )        
+			    )
+			VAR RowProjIds =
+			    SELECTCOLUMNS ( VALUES ( Issues[Project Id] ), "PID", Issues[Project Id] )
+			VAR OverlapCount =
+			    COUNTROWS (
+			        FILTER ( RowProjIds, CONTAINSROW ( ProjSet, [PID] ) )
+			    )
+			RETURN IF ( OverlapCount > 0, 1, 0 )
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Issues
+		lineageTag: c23080f2-71b3-4cde-bc7a-9720c16cc8eb
+
+	measure 'Issue Project Name' = ```
+			
+			VAR HasOne = HASONEVALUE ( Issues[Project Id] )
+			RETURN
+			IF (
+			    NOT HasOne,
+			    BLANK(),   -- at totals, avoid ambiguity
+			    CALCULATE (
+			        SELECTEDVALUE ( Project[Project Name] ),
+			        TREATAS ( VALUES ( Issues[Project Id] ), ProjectBridge[Project Id] )
+			    )
+			)
+			
+			```
+		displayFolder: Issues
+		lineageTag: ce654200-9978-4eb8-b1dc-fe5400d4dde4
+
+	measure 'PF Program Name' = ```
+			
+			VAR HasOne = HASONEVALUE ( 'Project Financials'[Program Id] )
+			RETURN
+			IF (
+			    NOT HasOne,
+			    BLANK(),
+			    CALCULATE (
+			        SELECTEDVALUE ( Programs[Program Name] ),
+			        TREATAS ( VALUES ( 'Project Financials'[Program Id] ), Programs[Program Id] )
+			    )
+			)
+			
+			```
+		displayFolder: Issues
+		lineageTag: 81c2c55f-90bf-43dc-b16d-dc52d62597c8
+
+	measure 'Issue Count Projects' =
+			
+			VAR Issues =
+			CALCULATE (
+			    COUNTROWS ( Issues ),
+			    KEEPFILTERS ( NOT ISBLANK ( Issues[Project Id] ) ),
+			    KEEPFILTERS ( ISBLANK ( Issues[Program Id] ) )
+			)
+			RETURN
+			     IF ( ISBLANK ( Issues ), "-", Issues )
+		isHidden
+		displayFolder: Issues
+		lineageTag: 4b720add-181a-4868-84be-a39ba56358b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Show Row Risks Via Projects' =
+			
+			VAR ProjSet =
+			    CALCULATETABLE (
+			        DISTINCT ( ProjectBridge[Project Id] ),
+			        REMOVEFILTERS ( 'Date' )        -- keep if Date shouldn't shrink the set
+			    )
+			VAR RowProjIds =
+			    SELECTCOLUMNS ( VALUES ( Risks[Project Id] ), "PID", Risks[Project Id] )
+			VAR OverlapCount =
+			    COUNTROWS (
+			        FILTER ( RowProjIds, CONTAINSROW ( ProjSet, [PID] ) )
+			    )
+			RETURN IF ( OverlapCount > 0, 1, 0 )
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: 6f668579-80c4-4b08-bed7-cff81b3df513
+
+	measure 'Risks Count – Projects' = ```
+			
+			VAR RiskCount =
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        KEEPFILTERS ( NOT ISBLANK ( Risks[Project Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Program Id] ) )
+			    )
+			RETURN
+			IF ( RiskCount = 0, BLANK(), RiskCount )
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Risks
+		lineageTag: 1531c4c6-1efa-4351-a2dc-336ee94cdc71
+
+	measure 'CR Count – Projects' =
+			
+			VAR CRCount =
+			    CALCULATE (
+			        COUNTROWS ( 'Change Requests' ),
+			        KEEPFILTERS ( NOT ISBLANK ( 'Change Requests'[Project Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Program Id] ) )
+			    )
+			RETURN
+			IF ( CRCount = 0, BLANK(), CRCount )
+		formatString: 0
+		displayFolder: Change Requests
+		lineageTag: 91a6f035-9ad1-44df-a61a-8e1874ab7400
+
+	measure 'Show Row CR Via Projects' =
+			
+			VAR ProjSet =
+			    CALCULATETABLE (
+			        DISTINCT ( ProjectBridge[Project Id] ),
+			        REMOVEFILTERS ( 'Date' )        -- keep if Date shouldn't shrink the set
+			    )
+			VAR RowProjIds =
+			    SELECTCOLUMNS ( VALUES ( 'Change Requests'[Project Id] ), "PID", 'Change Requests'[Project Id] )
+			VAR OverlapCount =
+			    COUNTROWS (
+			        FILTER ( RowProjIds, CONTAINSROW ( ProjSet, [PID] ) )
+			    )
+			RETURN IF ( OverlapCount > 0, 1, 0 )
+		formatString: 0
+		displayFolder: Change Requests
+		lineageTag: 24f155d4-23fd-4b87-94f1-7e946e2d803a
+
+	measure 'Show Row Decisions Via Projects' =
+			
+			VAR ProjSet =
+			    CALCULATETABLE (
+			        DISTINCT ( ProjectBridge[Project Id] ),
+			        REMOVEFILTERS ( 'Date' )        -- keep if Date shouldn't shrink the set
+			    )
+			VAR RowProjIds =
+			    SELECTCOLUMNS ( VALUES ( Decisions[Project Id] ), "PID", Decisions[Project Id] )
+			VAR OverlapCount =
+			    COUNTROWS (
+			        FILTER ( RowProjIds, CONTAINSROW ( ProjSet, [PID] ) )
+			    )
+			RETURN IF ( OverlapCount > 0, 1, 0 )
+		formatString: 0
+		displayFolder: Decisions
+		lineageTag: 93e8fe2a-88ca-46aa-af46-52667073ec6f
+
+	measure 'Decision Count Program' =
+			
+			VAR Decisions =
+			CALCULATE (
+			    COUNTROWS ( Decisions ),
+			    KEEPFILTERS ( NOT ISBLANK ( Decisions[Program Id] ) ),
+			   KEEPFILTERS ( ISBLANK ( Decisions[Project Id] ) )
+			)
+			RETURN
+			      IF ( ISBLANK ( Decisions ), BLANK(), Decisions )
+		displayFolder: Decisions
+		lineageTag: c7232724-c579-403e-bba5-f1cc48b753ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Decision Count Projects' =
+			
+			VAR Decision =
+			CALCULATE (
+			    COUNTROWS ( Decisions ),
+			    KEEPFILTERS ( NOT ISBLANK ( Decisions[Project Id] ) ),
+			    KEEPFILTERS ( ISBLANK ( Decisions[Program Id] ) )
+			)
+			RETURN
+			        IF ( ISBLANK ( Decision ), BLANK(), Decision )
+		displayFolder: Decisions
+		lineageTag: ede5964c-d18a-4fa4-9a3b-e77d4a97c6cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Decision Due Date Color' = ```
+			
+			VAR DueDate = SELECTEDVALUE( 'Decisions'[Due Date] )
+			RETURN 
+			    IF( 
+			        ISBLANK(DueDate), 
+			        "#866913",  // Orange for "No Due Date"
+			        IF( DueDate < TODAY(), 
+			            "#C4314B",  // Red for overdue dates
+			            "#000000"   // Black for other dates
+			        ) 
+			    )
+			
+			```
+		displayFolder: Decisions
+		lineageTag: 97a7e599-71a2-4c88-b4b9-7180f1be7f59
+
+	measure 'Program Page Heading' = ```
+			
+			VAR SelProgram = SELECTEDVALUE ( Programs[Program Name] )
+			RETURN
+			IF ( ISBLANK ( SelProgram ), "All Programs", SelProgram )
+			
+			```
+		displayFolder: General
+		lineageTag: 04990d29-5f5a-40c3-b139-5898a6604abd
+
+	measure '$ EAC Monthly' = ```
+			
+			VAR TodayDate      = TODAY()
+			VAR ThisMonthStart = DATE ( YEAR ( TodayDate ), MONTH ( TodayDate ), 1 )
+			VAR ThisMonthEnd   = EOMONTH ( TodayDate, 0 )
+			
+			-- Month from axis
+			VAR SelMonthStart  = STARTOFMONTH ( 'Date'[Calendar Date] )
+			VAR SelMonthEnd    = ENDOFMONTH ( 'Date'[Calendar Date] )
+			
+			RETURN
+			SWITCH (
+			    TRUE (),
+			
+			    -- 1. Past months → Actuals
+			    SelMonthStart < ThisMonthStart,
+			        CALCULATE (
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			            'Financial Transaction'[Financial Transaction Date] >= SelMonthStart,
+			            'Financial Transaction'[Financial Transaction Date] <= SelMonthEnd,
+			            REMOVEFILTERS ( 'Date' )
+			        ),
+			
+			    -- 2. Current month → Forecast (ignore actuals)
+			    SelMonthStart = ThisMonthStart,
+			        CALCULATE (
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			            'Financial Transaction'[Financial Transaction Date] >= SelMonthStart,
+			            'Financial Transaction'[Financial Transaction Date] <= SelMonthEnd,
+			            REMOVEFILTERS ( 'Date' )
+			        ),
+			
+			    -- 3. Future months → Forecast
+			    SelMonthStart > ThisMonthStart,
+			        CALCULATE (
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			            'Financial Transaction'[Financial Transaction Date] >= SelMonthStart,
+			            'Financial Transaction'[Financial Transaction Date] <= SelMonthEnd,
+			            REMOVEFILTERS ( 'Date' )
+			        )
+			)
+			
+			
+			```
+		displayFolder: Finance
+		lineageTag: dbee10a4-8bf2-4a30-b9b4-c5b19d454a5a
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ EAC Matrix' = ```
+			
+			VAR SelMonthEnd    = EOMONTH ( MAX ( 'Date'[Calendar Date] ), 0 )
+			VAR FYStart        = DATE ( YEAR ( SelMonthEnd ) - IF ( MONTH ( SelMonthEnd ) < 7, 1, 0 ), 7, 1 )
+			VAR ThisMonthStart = DATE ( YEAR ( TODAY () ), MONTH ( TODAY () ), 1 )
+			
+			-- Finished months this FY → Actuals (1 July to end of selected month, up to last month)
+			VAR ActualsFYTD =
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			        'Financial Transaction'[Financial Transaction Date] >= FYStart,
+			        'Financial Transaction'[Financial Transaction Date] <= MIN ( SelMonthEnd, ThisMonthStart - 1 ),
+			        REMOVEFILTERS ( 'Date' )
+			    )
+			
+			-- Current and future months this FY → Forecast (current month to end of selected month)
+			VAR ForecastFYTD =
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			        'Financial Transaction'[Financial Transaction Date] >= MAX ( FYStart, ThisMonthStart ),
+			        'Financial Transaction'[Financial Transaction Date] <= SelMonthEnd,
+			        REMOVEFILTERS ( 'Date' )
+			    )
+			
+			RETURN
+			    COALESCE ( ActualsFYTD, 0 ) + COALESCE ( ForecastFYTD, 0 )
+			
+			```
+		displayFolder: Finance
+		lineageTag: 55600704-b2ec-4a22-8be8-8af7fc8a2170
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ EAC Total' = ```
+			
+			VAR SelectedDate      = TODAY()
+			VAR ThisMonthStart    = DATE ( YEAR ( SelectedDate ), MONTH ( SelectedDate ), 1 )
+			VAR ThisMonthEnd      = EOMONTH ( SelectedDate, 0 )
+			VAR NextMonthStart    = ThisMonthEnd + 1
+			
+			-- Date filters (e.g. Fiscal Period slicer on 'Date') are respected:
+			-- 'Date' filters 'Financial Transaction' through the active relationship,
+			-- and the date conditions below are wrapped in KEEPFILTERS so they
+			-- intersect with the slicer instead of replacing it.
+			
+			-- 1. Projects that have a Program
+			VAR ProjectsWithProgram =
+			    CALCULATETABLE (
+			        VALUES ( 'ProjectBridge'[Project Id] ),
+			        NOT ISBLANK ( Programs[Program Id] )
+			    )
+			
+			-- 2. Prior actuals (before current month) within the selected period
+			VAR PriorActuals =
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			        KEEPFILTERS ( 'Financial Transaction'[Financial Transaction Date] < ThisMonthStart ),
+			        KEEPFILTERS ( ProjectsWithProgram )
+			    )
+			
+			-- 3. Current month forecasts (ignore actuals) within the selected period
+			VAR CurrentMonthForecast =
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			        KEEPFILTERS (
+			            'Financial Transaction'[Financial Transaction Date] >= ThisMonthStart
+			                && 'Financial Transaction'[Financial Transaction Date] <= ThisMonthEnd
+			        ),
+			        KEEPFILTERS ( ProjectsWithProgram )
+			    )
+			
+			-- 4. Forecasts for future months within the selected period
+			VAR ForecastFuture =
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			        KEEPFILTERS ( 'Financial Transaction'[Financial Transaction Date] >= NextMonthStart ),
+			        KEEPFILTERS ( ProjectsWithProgram )
+			    )
+			
+			RETURN
+			    COALESCE ( PriorActuals, 0 )
+			    + COALESCE ( CurrentMonthForecast, 0 )
+			    + COALESCE ( ForecastFuture, 0 )
+			
+			```
+		displayFolder: Finance
+		lineageTag: 242dca05-83f7-4e94-b660-cfa3f9d3a8c1
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Budget - EAC Variance Total' = [$ Budget] - [$ EAC Total]
+		displayFolder: Finance
+		lineageTag: 6fddd04c-02ae-42ec-8efe-c3c5bcac7774
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure GoToTargetURL = ```
+			
+			VAR _ProjectId =
+			    SELECTEDVALUE ( 'Project'[Project Id] )  
+			VAR _TargetPage = "1e520cad150830d7d288"   // paste from Service URL
+			RETURN
+			IF (
+			    NOT ISBLANK ( _ProjectId ),
+			    "https://app.powerbi.com/groups/"
+			        & [WorkspaceIdVal]
+			        & "/reports/"
+			        & [ProjectReportVal]
+			        & "/ReportSection?pageName=" & _TargetPage
+			        // NOTE: match the *target* model’s table/column
+			        & "&filter=Project/ProjectId eq '" & _ProjectId & "'"
+			        & "&navContentPaneEnabled=false&filterPaneEnabled=false"
+			)
+			
+			```
+		displayFolder: Projects
+		lineageTag: 364d7346-1110-4ce8-8ff0-11076d8eb912
+		dataCategory: WebUrl
+
+	measure WorkspaceIdVal = SELECTEDVALUE ( Workspace[Id] )
+		isHidden
+		displayFolder: Projects
+		lineageTag: 623cd14e-c2ea-4307-8df2-829efe13477f
+
+	measure ProjectReportVal = SELECTEDVALUE ( ProjectReport[Id] )
+		isHidden
+		displayFolder: Projects
+		lineageTag: 64029d92-dcf2-46a0-8789-1a5b79a1fbc6
+		dataCategory: Uncategorized
+
+	measure ProgramReportVal = SELECTEDVALUE ( ProgramReport[Id])
+		isHidden
+		displayFolder: Projects
+		lineageTag: 38956c1c-b347-4be1-a2e4-1e8f159594ec
+
+	measure BackToSourceURL = ```
+			
+			VAR BaseURL =
+			    "https://app.powerbi.com/groups/"
+			        & [WorkspaceIdVal]
+			        & "/reports/"
+			        & [ProgramReportVal]
+			VAR Page = "fbf52f3267753600c27c"   
+			RETURN
+			    BaseURL
+			    & "/ReportSection?pageName=" & Page
+			
+			```
+		displayFolder: Projects
+		lineageTag: 85fb77fb-fa21-46d2-a700-693712351be5
+
+	measure 'LatestStatusComment Program' = ```
+			
+			CALCULATE (
+			    FIRSTNONBLANK ( 'Status Updates'[Project Status], 1 ),
+			    USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			    FILTER (
+			        'Status Updates',
+			        'Status Updates'[Status Date] =
+			            CALCULATE (
+			                MAX ( 'Status Updates'[Status Date] ),
+			                USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			                ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			            )
+			    )
+			)
+			
+			```
+		displayFolder: Status Updates
+		lineageTag: 46eba1ef-e408-4b3e-8e5c-9eb4566e2ecd
+
+	measure 'PreviousStatusComment Program' = ```
+			
+			VAR CurrentProgramId = SELECTEDVALUE ( Programs[Program Id] )
+			
+			-- Latest status date for this program
+			VAR LatestDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			-- Previous status date (just before the latest)
+			VAR PrevDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        FILTER (
+			            ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			            'Status Updates'[Status Date] < LatestDate
+			        )
+			    )
+			
+			-- Return the status comment on that previous date
+			RETURN
+			    CALCULATE (
+			        FIRSTNONBLANK ( 'Status Updates'[Project Status], 1 ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        FILTER (
+			            'Status Updates',
+			            'Status Updates'[Program Id] = CurrentProgramId &&
+			            'Status Updates'[Status Date] = PrevDate
+			        )
+			    )
+			
+			```
+		displayFolder: Status Updates
+		lineageTag: 51acde3c-d82e-4b41-85f6-eb64c71c93d7
+
+	measure 'Status Updates Count by Program' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( 'Status Updates' ),
+			    USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 0231994c-fe43-4561-8362-a156c659ab8f
+
+	measure 'Financials KPI Measure Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			        NOT ISBLANK ( 'Status Updates'[Program Id] )   // ignore blanks
+			    )
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Financials KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			RETURN
+			    SWITCH (
+			        Selected,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        4   // default if no match
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 53254c87-760d-4ef7-a131-f23daef87bac
+
+	measure 'Previous Financials KPI Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			VAR PrevStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        FILTER (
+			            ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			            'Status Updates'[Status Date] < MaxStatusDate
+			        )
+			    )
+			
+			VAR PrevKPIValue =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Financials KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( PrevStatusDate ),
+			    SWITCH (
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()   // fallback if none match
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 98333cac-b848-4d92-b91a-a75057250e33
+
+	measure 'Financials KPI Trend Program' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Financials KPI Program]), BLANK(),
+			    [Financials KPI Measure Program] > [Previous Financials KPI Program], 1,
+			    [Financials KPI Measure Program] = [Previous Financials KPI Program], 0,
+			    [Financials KPI Measure Program] < [Previous Financials KPI Program], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Finance
+		lineageTag: 645b7aa1-bc08-4711-a8cf-df3e6a475966
+
+	measure 'Deliverables KPI Measure Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),   
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			        NOT ISBLANK ( 'Status Updates'[Program Id] )   //  ignore blank Program rows
+			    )
+			
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Deliverables KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),   //  use Program link again
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			    SWITCH (
+			        Selected,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        4   // fallback if no match
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: d3c36d6f-f9e2-4bc8-bfb9-258ca25b8b97
+
+	measure 'Previous Deliverables KPI Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			VAR PrevStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        FILTER (
+			            ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			            'Status Updates'[Status Date] < MaxStatusDate
+			        )
+			    )
+			
+			VAR PrevKPIValue =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Deliverables KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( PrevStatusDate ),
+			    SWITCH (
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()   // fallback if none match
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 3b2fc049-d8f7-4bbb-9248-da1e0405169a
+
+	measure 'Deliverables KPI Trend Program' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Deliverables KPI Program]), BLANK(),
+			    [Deliverables KPI Measure Program] > [Previous Deliverables KPI Program], 1,
+			    [Deliverables KPI Measure Program] = [Previous Deliverables KPI Program], 0,
+			    [Deliverables KPI Measure Program] < [Previous Deliverables KPI Program], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Deliverables
+		lineageTag: 977abdf3-0436-424a-804d-6c61998f6956
+
+	measure 'Change KPI Measure Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),   // activate Program ↔ Status Updates
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			        NOT ISBLANK ( 'Status Updates'[Program Id] )   //  ignore blanks
+			    )
+			
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Change Requests KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			    SWITCH (
+			        Selected,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()   // fallback if no match
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: c3be4f0a-57ab-4695-b2e7-1e5e513abbc4
+
+	measure 'Previous Change KPI Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			VAR PrevStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        FILTER (
+			            ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			            'Status Updates'[Status Date] < MaxStatusDate
+			        )
+			    )
+			
+			VAR PrevKPIValue =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Change Requests KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( PrevStatusDate ),
+			    SWITCH (
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()   // fallback if no match
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: ccc93b68-0cfb-4c2f-93b3-1015be887d1d
+
+	measure 'Change KPI Trend Program' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Change KPI Program]), BLANK(),
+			    [Change KPI Measure Program] > [Previous Change KPI Program], 1,
+			    [Change KPI Measure Program] = [Previous Change KPI Program], 0,
+			    [Change KPI Measure Program] < [Previous Change KPI Program], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Change Requests
+		lineageTag: e4058bc4-0bcf-4935-a8dd-c52a68af931e
+
+	measure 'Schedule KPI Measure Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),   // activate Program ↔ Status Updates
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			        NOT ISBLANK ( 'Status Updates'[Program Id] )   //  ignore blanks
+			    )
+			
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Schedule KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			
+			RETURN
+			    SWITCH (
+			        Selected,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        4   // fallback if no match
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 66aac44a-2997-4a18-876b-0ec79241ae5a
+
+	measure 'Previous Schedule KPI Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),   // activate Program link
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			VAR PrevStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        FILTER (
+			            ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			            'Status Updates'[Status Date] < MaxStatusDate
+			        )
+			    )
+			
+			VAR PrevKPIValue =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Schedule KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = PrevStatusDate,
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] )
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( PrevStatusDate ),
+			    SWITCH (
+			        PrevKPIValue,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK()   // fallback if none match
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 165abf82-65b7-444a-81d2-f7183bf20176
+
+	measure 'Schedule KPI Trend Program' = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK([Previous Schedule KPI Program]), BLANK(),
+			    [Schedule KPI Measure Program] > [Previous Schedule KPI Program], 1,
+			    [Schedule KPI Measure Program] = [Previous Schedule KPI Program], 0,
+			    [Schedule KPI Measure Program] < [Previous Schedule KPI Program], -1
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Schedule
+		lineageTag: bd121bcc-5e78-4840-9aea-6c776fd250c3
+
+	measure 'Active Programs (Portfolio)' = ```
+			
+			VAR ProgramCount =
+			    CALCULATE(
+			        COUNT('Programs'[Program Id]),
+			        'Programs'[Program Status] = "Active",
+			        NOT ISBLANK ( 'Programs'[Portfolio Id] ),
+			        USERELATIONSHIP( 'Portfolio'[Portfolio Id], 'Programs'[Portfolio Id] )
+			    )
+			RETURN
+			IF( ISBLANK(ProgramCount), 0, ProgramCount )
+			
+			```
+		formatString: 0
+		displayFolder: Portfolio
+		lineageTag: f0b7e624-fe3e-47b1-997c-6b2a4432743b
+
+	measure 'Risk Count Portfolio' = ```
+			
+			VAR Risks = 
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        KEEPFILTERS ( NOT ISBLANK ( Risks[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Project Id] ) ),
+			        KEEPFILTERS ( Risks[Risk Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Risks ), "-", Risks )
+			```
+		displayFolder: Risks
+		lineageTag: 1f8511ec-affc-4162-89ee-e8378b81b359
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Change Request Portfolio' = ```
+			
+			VAR SelectedPortfolios =
+			    VALUES ( Project[Reporting Portfolio Id] )
+			VAR ChangeRequestCount =
+			    CALCULATE (
+			        COUNTROWS ( 'Change Requests' ),
+			        TREATAS ( SelectedPortfolios, Portfolio[Portfolio Id] ),
+			        KEEPFILTERS ( NOT ISBLANK ( 'Change Requests'[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Project Id] ) ),
+			        KEEPFILTERS (
+			            'Change Requests'[Change Requests Status] IN { "New", "Submitted", "On Hold" }
+			        )
+			    )
+			RETURN
+			    IF ( ISBLANK ( ChangeRequestCount ), "-", ChangeRequestCount )
+			
+			```
+		displayFolder: Change Requests
+		lineageTag: 31a46fdb-4da9-4857-9926-f4b3e207b094
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Decision Count Portfolio' = ```
+			
+			VAR SelectedPortfolios =
+			    VALUES ( Project[Reporting Portfolio Id] )
+			
+			VAR DecisionCount =
+			    CALCULATE (
+			        COUNTROWS ( Decisions ),
+			
+			        -- Map selected reporting portfolios → Portfolio table
+			        TREATAS ( SelectedPortfolios, Portfolio[Portfolio Id] ),
+			
+			        -- Keep only Portfolio-level decisions
+			        KEEPFILTERS ( NOT ISBLANK ( Decisions[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Decisions[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Decisions[Project Id] ) )
+			    )
+			RETURN
+			    IF ( ISBLANK ( DecisionCount ), BLANK(), DecisionCount )
+			
+			
+			```
+		displayFolder: Decisions
+		lineageTag: af0d60a0-bf6a-4403-a9f2-f8b447d78cc8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Constraint Count Portfolio' = ```
+			
+			VAR SelectedPortfolios =
+			    VALUES ( Project[Reporting Portfolio Id] )
+			VAR ConstraintCount =
+			    CALCULATE (
+			        COUNTROWS ( Constraints ),
+			        TREATAS ( SelectedPortfolios, Portfolio[Portfolio Id] ),
+			        KEEPFILTERS ( NOT ISBLANK ( Constraints[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Constraints[Program Id] ) )
+			
+			    )
+			RETURN
+			    IF ( ISBLANK ( ConstraintCount ), "-", ConstraintCount )
+			
+			
+			```
+		displayFolder: Constraints
+		lineageTag: e88e8762-1a7f-4328-8d71-02a57ae57ff2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '$ Budget Matrix (Portfolio)' = ```
+			
+			
+			VAR BudgetValue =
+			    CALCULATE(
+			        SUM('Financial Transaction'[Financial Transaction Value]),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget"
+			    )
+			RETURN
+			IF(
+			    NOT ISEMPTY(
+			        INTERSECT(
+			            VALUES(Project[Reporting Portfolio Id]),
+			            VALUES(Portfolio[Portfolio Id])
+			        )
+			    ),
+			    BudgetValue,
+			    BLANK()
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: cc71cff2-e0ff-41ef-b9de-a27969e5a64c
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ EAC Portfolio Total' = ```
+			
+			VAR ProjectFilter =
+			    VALUES ( Project[Project Id] )   // projects belonging to this portfolio
+			
+			VAR HasProjects =
+			    NOT ISEMPTY ( ProjectFilter )
+			
+			VAR TodayDate = TODAY()
+			VAR ThisMonthStart =
+			    DATE ( YEAR ( TodayDate ), MONTH ( TodayDate ), 1 )
+			VAR ThisMonthEnd =
+			    EOMONTH ( ThisMonthStart, 0 )
+			
+			RETURN
+			IF (
+			    HasProjects,
+			
+			    VAR ActualsBeforeCurrent =
+			        CALCULATE(
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			            'Financial Transaction'[Financial Transaction Date] < ThisMonthStart,
+			            TREATAS ( ProjectFilter, 'Financial Transaction'[Project Id] )
+			        )
+			
+			    VAR ForecastCurrentMonth =
+			        CALCULATE(
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			            'Financial Transaction'[Financial Transaction Date] >= ThisMonthStart
+			                && 'Financial Transaction'[Financial Transaction Date] <= ThisMonthEnd,
+			            TREATAS ( ProjectFilter, 'Financial Transaction'[Project Id] )
+			        )
+			
+			    VAR ForecastFutureMonths =
+			        CALCULATE(
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			            'Financial Transaction'[Financial Transaction Date] > ThisMonthEnd,
+			            TREATAS ( ProjectFilter, 'Financial Transaction'[Project Id] )
+			        )
+			
+			    RETURN
+			        COALESCE(ActualsBeforeCurrent, 0) +
+			        COALESCE(ForecastCurrentMonth, 0) +
+			        COALESCE(ForecastFutureMonths, 0)
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: b4a2bd76-2a4a-4d71-81f6-a2833569b98f
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure '$ Actual Matrix (Portfolio)' = ```
+			
+			VAR ActualValue =
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Actual"
+			    )
+			VAR ShowValue =
+			    NOT ISEMPTY (
+			        INTERSECT (
+			            VALUES ( Project[Reporting Portfolio Id] ),
+			            VALUES ( Portfolio[Portfolio Id] )
+			        )
+			    )
+			RETURN
+			    IF ( ShowValue, ActualValue, BLANK () )
+			
+			```
+		displayFolder: Finance
+		lineageTag: 7f75e0b4-8b7f-41c3-bf0a-8a9c96b47bba
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Program KPI Trend' = ```
+			
+			MAX('Status Updates'[Program KPI])
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 9bf5e0aa-7fad-4137-a9da-19a088410cee
+
+	measure 'ProgramToProject Filter' = ```
+			
+			VAR HasProgramSelection =
+			    ISFILTERED ( Programs[Program Id] ) || ISFILTERED ( Programs[Program Name] )
+			
+			VAR SelectedProgramIDs =
+			    CALCULATETABLE ( VALUES ( Programs[Program Id] ), ALLSELECTED ( Programs ) )
+			
+			VAR ThisProjectProgramID =
+			    SELECTEDVALUE ( Project[Program Id] )
+			
+			RETURN
+			IF (
+			    -- if no Program is selected → show all projects (including blanks)
+			    NOT HasProgramSelection,
+			    1,
+			    -- if a Program is selected, only show its projects
+			    IF (
+			        NOT ISBLANK ( ThisProjectProgramID ) &&
+			        CONTAINSROW ( SelectedProgramIDs, ThisProjectProgramID ),
+			        1,
+			        0
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 61054124-e253-42cd-bac6-51017a34c6c2
+
+	measure 'Portfolio Program KPI Measure' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        -- activate Program → Status Updates
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			
+			        -- only program-level status rows
+			        'Status Updates'[Program Id] <> BLANK()
+			            && 'Status Updates'[Project Id] = BLANK(),
+			
+			        --  portfolio slicer must NOT filter status updates
+			        REMOVEFILTERS ( Portfolio )
+			    )
+			
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Project KPI Value] ),
+			
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = MaxStatusDate,
+			
+			        -- only program-level rows
+			        'Status Updates'[Program Id] <> BLANK()
+			            && 'Status Updates'[Project Id] = BLANK(),
+			
+			        --  portfolio slicer must NOT filter the status updates table
+			        REMOVEFILTERS ( Portfolio )
+			    )
+			
+			RETURN
+			SWITCH (
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			      4   // fallback if no match
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 52a927a0-600e-451f-8988-1b40e143648d
+
+	measure 'Programs in Portfolio' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( Programs ),
+			    USERELATIONSHIP ( Portfolio[Portfolio Id], Programs[Portfolio Id] )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 40606942-504b-4971-826e-eb399a9eab94
+
+	measure 'Show Row Risks Via Portfolio' = ```
+			
+			VAR PortSet =
+			    CALCULATETABLE (
+			        DISTINCT ( Portfolio[Portfolio Id] ),
+			        REMOVEFILTERS ( 'Date' )
+			    )
+			VAR RowPortIds =
+			    SELECTCOLUMNS ( VALUES ( Risks[PortfolioId_Resolved] ), "PID", Risks[PortfolioId_Resolved] )
+			VAR OverlapCount =
+			    COUNTROWS (
+			        FILTER ( RowPortIds, CONTAINSROW ( PortSet, [PID] ) )
+			    )
+			RETURN
+			    IF ( OverlapCount > 0, 1, 0 )
+			
+			```
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: 26933301-272a-4149-9a1a-cc55f5e2e8ab
+
+	measure 'Show Row Risks Via Programs' = ```
+			
+			VAR ProgSet =
+			    CALCULATETABLE (
+			        DISTINCT ( Programs[Program Id] ),
+			        REMOVEFILTERS ( 'Date' )        -- optional, to ignore date context
+			    )
+			VAR RowProgIds =
+			    SELECTCOLUMNS ( VALUES ( Risks[ProgramId_Resolved] ), "PID", Risks[ProgramId_Resolved] )
+			VAR OverlapCount =
+			    COUNTROWS (
+			        FILTER ( RowProgIds, CONTAINSROW ( ProgSet, [PID] ) )
+			    )
+			RETURN
+			    IF ( OverlapCount > 0, 1, 0 )
+			
+			
+			```
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: b88ea29d-b34b-4174-9d2e-990387767afb
+
+	measure 'Show Row Risks Projects For Portfolio' = ```
+			
+			VAR CurrPortfolioId =
+			    SELECTEDVALUE ( Portfolio[Portfolio Id] )
+			
+			-- 🔹 All Program IDs that belong to the selected Portfolio
+			VAR ProgramsInPortfolio =
+			    CALCULATETABLE (
+			        VALUES ( Programs[Program Id] ),
+			        FILTER ( ALL ( Programs ),
+			            LOWER ( Programs[Portfolio Id] ) = LOWER ( CurrPortfolioId )
+			        )
+			    )
+			
+			-- 🔹 All Projects directly under the Portfolio
+			VAR DirectProjects =
+			    CALCULATETABLE (
+			        VALUES ( Project[Project Id] ),
+			        FILTER ( ALL ( Project ),
+			            LOWER ( Project[Reporting Portfolio Id] ) = LOWER ( CurrPortfolioId )
+			        )
+			    )
+			
+			-- 🔹 All Projects under those Programs
+			VAR ProgramProjects =
+			    CALCULATETABLE (
+			        VALUES ( Project[Project Id] ),
+			        FILTER ( ALL ( Project ),
+			            LOWER ( Project[Program Id] ) IN
+			                SELECTCOLUMNS ( ProgramsInPortfolio, "Program Id", LOWER ( Programs[Program Id] ) )
+			        )
+			    )
+			
+			-- 🔹 Combine both project lists
+			VAR AllProjectsInPortfolio =
+			    UNION ( DirectProjects, ProgramProjects )
+			
+			-- 🔹 Count risks linked to those projects
+			VAR RiskCount =
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        FILTER (
+			            ALL ( Risks ),
+			            LOWER ( Risks[Project Id] ) IN
+			                SELECTCOLUMNS ( AllProjectsInPortfolio, "Project Id", LOWER ( Project[Project Id] ) )
+			        ),
+			        REMOVEFILTERS ( Risks[PortfolioId_Resolved] )
+			    )
+			
+			RETURN
+			    IF ( RiskCount > 0, 1, 0 )
+			
+			
+			
+			
+			
+			```
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: a9546250-0d3d-4fbd-ad47-4a2de123b92b
+
+	measure 'Portfolio Entity Count' = ```
+			
+			VAR CurrPortfolio =
+			    SELECTEDVALUE ( Portfolio[Portfolio Id] )
+			
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE ( 'Portfolio EntityType'[Entity Type] ),
+			    "Project",
+			        CALCULATE (
+			            COUNTROWS ( Project ),
+			            Project[Reporting Portfolio Id] = CurrPortfolio
+			        ),
+			    "Program",
+			        CALCULATE (
+			            COUNTROWS ( Programs ),
+			            Programs[Portfolio Id] = CurrPortfolio
+			        )
+			)
+			
+			```
+		formatString: 0
+		isHidden
+		displayFolder: Portfolio
+		lineageTag: c5f2de4a-a814-46b2-87da-6ca4c5bc3af3
+
+	measure 'Active Portfolios' = ```
+			
+			VAR ActiveCount =
+			    CALCULATE (
+			        COUNTROWS ( 'Portfolio' ),
+			        'Portfolio'[Portfolio Status] = "Active",
+			        NOT ISBLANK ( 'Portfolio'[Portfolio Id] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( ActiveCount ), 0, ActiveCount )
+			
+			```
+		formatString: 0
+		displayFolder: Portfolio
+		lineageTag: 46d6b397-7319-41e3-86a4-d32f56cb290f
+
+	measure 'Active Projects Prev Month' = ```
+			
+			VAR MonthEndPrev =
+			    EOMONTH ( TODAY(), -1 )
+			RETURN
+			CALCULATE (
+			    COUNTROWS ( Project ),
+			    Project[Project Status] = "Active",
+			    NOT ISBLANK ( Project[Project Id] ),
+			    Project[Project Start Date] <= MonthEndPrev,
+			    NOT (
+			        ISBLANK ( Project[Portfolio Id] )
+			            && ISBLANK ( Project[Program Id] )
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: 379342cf-b659-44de-9619-5e3cf5c26870
+
+	measure 'Active Projects Html Trend Type' = ```
+			
+			VAR Curr = [Active Projects This Month]
+			RETURN
+			IF ( ISBLANK ( Curr ), "-", FORMAT ( Curr, "#,0" ) )
+			
+			```
+		displayFolder: Projects
+
+	measure 'Active Programs Previous Month' = ```
+			
+			VAR PrevMonthEnd =
+			    EOMONTH ( TODAY(), -1 )
+			RETURN
+			CALCULATE (
+			    DISTINCTCOUNT ( Programs[Program Id] ),
+			    Programs[Program Status] = "Active",
+			    NOT ISBLANK ( Programs[Program Id] ),
+			    Programs[Start Date] <= PrevMonthEnd,
+			    NOT ISBLANK ( Programs[Portfolio Id] ),
+			    USERELATIONSHIP ( Portfolio[Portfolio Id], Programs[Portfolio Id] )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Programs
+		lineageTag: dbbfadbf-16ac-43dd-9667-9ce8986313b6
+
+	measure 'Active Programs Html Type' = ```
+			
+			VAR Curr = [Active Programs This Month]
+			RETURN
+			IF ( ISBLANK ( Curr ), "-", FORMAT ( Curr, "#,0" ) )
+			
+			```
+		displayFolder: Programs
+
+	measure 'Total Budget Previous Month' = ```
+			
+			VAR PrevMonthEnd =
+			    EOMONTH ( TODAY (), -1 )
+			RETURN
+			CALCULATE(
+			    [$ Total Budget],
+			    'Financial Transaction'[Financial Transaction Date] <= PrevMonthEnd
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: 68fe8fd1-81fe-4676-97e8-ac32ef7bb847
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Budget Html Type' = ```
+			
+			-- Follows the fiscal period slicer: budget from 1 July to the end of the selected month.
+			-- With no date filter, falls back to the lifetime total budget.
+			IF (
+			    ISFILTERED ( 'Date' ),
+			    COALESCE ( [$ Total Budget FYTD], 0 ),
+			    [$ Total Budget]
+			)
+			
+			```
+		displayFolder: Finance
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '$ EAC Portfolio Previous Month' = ```
+			
+			VAR ProjectFilter =
+			    VALUES ( Project[Project Id] )
+			
+			VAR HasProjects =
+			    NOT ISEMPTY ( ProjectFilter )
+			
+			VAR TodayDate = TODAY()
+			VAR ThisMonthStart =
+			    DATE ( YEAR ( TodayDate ), MONTH ( TodayDate ), 1 )
+			
+			VAR PrevMonthEnd =
+			    EOMONTH ( ThisMonthStart, -1 )
+			VAR PrevMonthStart =
+			    DATE ( YEAR ( PrevMonthEnd ), MONTH ( PrevMonthEnd ), 1 )
+			VAR PrevMonthEndFinal =
+			    EOMONTH ( PrevMonthStart, 0 )
+			
+			RETURN
+			IF (
+			    HasProjects,
+			
+			    VAR ActualsBeforePrev =
+			        CALCULATE (
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Actual",
+			            'Financial Transaction'[Financial Transaction Date] < PrevMonthStart,
+			            TREATAS ( ProjectFilter, 'Financial Transaction'[Project Id] )
+			        )
+			
+			    VAR ForecastPrevMonth =
+			        CALCULATE (
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			            'Financial Transaction'[Financial Transaction Date] >= PrevMonthStart
+			                && 'Financial Transaction'[Financial Transaction Date] <= PrevMonthEndFinal,
+			            TREATAS ( ProjectFilter, 'Financial Transaction'[Project Id] )
+			        )
+			
+			    VAR ForecastFutureFromPrev =
+			        CALCULATE (
+			            SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			            'Financial Transaction'[Financial Transaction TypeName] = "Forecast",
+			            'Financial Transaction'[Financial Transaction Date] > PrevMonthEndFinal,
+			            TREATAS ( ProjectFilter, 'Financial Transaction'[Project Id] )
+			        )
+			
+			    RETURN
+			        COALESCE ( ActualsBeforePrev, 0 )
+			            + COALESCE ( ForecastPrevMonth, 0 )
+			            + COALESCE ( ForecastFutureFromPrev, 0 )
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: 5c242aec-e783-4e22-a708-76038fef7547
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '$ EAC Portfolio Html Type' =
+			
+			[$ EAC Portfolio Total]
+		displayFolder: Finance
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Risk KPI Measure Program' = ```
+			
+			VAR MaxStatusDate =
+			    CALCULATE (
+			        MAX ( 'Status Updates'[Status Date] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        ALLEXCEPT ( 'Status Updates', 'Status Updates'[Program Id] ),
+			        NOT ISBLANK ( 'Status Updates'[Program Id] )   // ignore blanks
+			    )
+			VAR Selected =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Status Updates'[Risks KPI Value] ),
+			        USERELATIONSHIP ( Programs[Program Id], 'Status Updates'[Program Id] ),
+			        'Status Updates'[Status Date] = MaxStatusDate
+			    )
+			RETURN
+			    SWITCH (
+			        Selected,
+			        955000000, 3,
+			        955000001, 2,
+			        955000002, 1,
+			        BLANK ()   // default if no match
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 21788272-a612-4310-aa92-9e6b1f566c2f
+
+	measure 'Portfolio Page Heading' = ```
+			
+			VAR SelProgram = SELECTEDVALUE ( Portfolio[Portfolio Name] )
+			RETURN
+			IF ( ISBLANK ( SelProgram ), "All Portfolio", SelProgram )
+			
+			```
+		displayFolder: General
+		lineageTag: b79fb9ba-d5ef-44fe-9163-e006ab849521
+
+	measure 'Resolved Project Name' = ```
+			
+			VAR projId = SELECTEDVALUE( Risks[ProjectId_Resolved] )
+			RETURN
+			LOOKUPVALUE (
+			    Project[Project Name],
+			    Project[Project Id], projId
+			)
+			
+			```
+		displayFolder: Risks
+		lineageTag: a8fef868-bd4d-400d-9e0d-029997e71790
+
+	measure 'Resolved Project Name CR' =
+			
+			VAR projId = SELECTEDVALUE( 'Change Requests'[ProjectId_Resolved] )
+			RETURN
+			LOOKUPVALUE (
+			    Project[Project Name],
+			    Project[Project Id], projId
+			)
+		displayFolder: Change Requests
+		lineageTag: 2e042dfb-93bc-411b-8a2c-a7dd81b8aef0
+
+	measure 'Resolved Project Name Decisions' = ```
+			
+			VAR projId = SELECTEDVALUE( Decisions[ProjectId_Resolved] )
+			RETURN
+			LOOKUPVALUE (
+			    Project[Project Name],
+			    Project[Project Id], projId
+			)
+			
+			```
+		displayFolder: Decisions
+		lineageTag: 8aed0ec2-8fab-4316-81ff-b94deff8386d
+
+	measure 'Baseline Variance Projects' =
+			
+			VAR BaselineFinish = SELECTEDVALUE(Project[Baseline Finish Date])
+			VAR Finishdate = SELECTEDVALUE(Project[Project Scheduled Finish Date])
+			RETURN
+			IF(ISBLANK(BaselineFinish),"", DATEDIFF(BaselineFinish ,Finishdate,DAY) & " days")
+		displayFolder: Projects
+		lineageTag: edb06b12-2225-4d7d-843a-d4df09522fe8
+
+	measure 'Baseline Proj KPI' = ```
+			VAR Dynamictable =
+			   ADDCOLUMNS( 
+			        SELECTCOLUMNS (
+			            Project,
+			            "BaselineFinish", Project[Baseline Finish Date],
+			             "FinishDate", Project[Project Scheduled Finish Date]
+			              ),
+			        "Rule",
+			            SWITCH (
+			                TRUE (),
+			                 [FinishDate] > IF(ISBLANK([BaselineFinish]),"",[BaselineFinish]) , 1, 
+							2
+			            )
+			    )
+			RETURN
+			    SUMX ( Dynamictable, [Rule] )
+			```
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: 7df1003e-adc7-45a0-96cc-444dfabcbc5b
+
+	measure 'Budget - EAC Variance Portfolio' = [$ Total Budget FYTD] - [$ EAC Matrix]
+		displayFolder: Finance
+		lineageTag: 17114ebc-b291-47a0-84e5-ba28830fca0d
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Portfolio Project KPI Measure' = ```
+			
+			VAR ProjectIDs =
+			    VALUES( Project[Project Id] )
+			
+			VAR MaxStatusDate =
+			    CALCULATE(
+			        MAX( 'Status Updates'[Status Date] ),
+			        TREATAS( ProjectIDs, 'Status Updates'[Project Id] ),
+			        -- project-level rows only
+			        'Status Updates'[Project Id] <> BLANK()
+			            && 'Status Updates'[Program Id] = BLANK(),
+			        REMOVEFILTERS( Programs )     -- ⭐ important so Program filter doesn't kill Status Updates
+			    )
+			
+			VAR Selected =
+			    CALCULATE(
+			        SELECTEDVALUE( 'Status Updates'[Project KPI Value] ),
+			        TREATAS( ProjectIDs, 'Status Updates'[Project Id] ),
+			        'Status Updates'[Status Date] = MaxStatusDate,
+			        -- project-level rows
+			        'Status Updates'[Project Id] <> BLANK()
+			            && 'Status Updates'[Program Id] = BLANK(),
+			        REMOVEFILTERS( Programs )
+			    )
+			
+			RETURN
+			SWITCH(
+			    Selected,
+			    955000000, 3,
+			    955000001, 2,
+			    955000002, 1,
+			      4   // fallback if no match
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: 0ecdce5d-1648-4b21-a073-648d73f1c7a5
+
+	measure 'Projects in Portfolio' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( Project ),
+			    USERELATIONSHIP ( Portfolio[Portfolio Id], Project[Reporting Portfolio Id] )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: e8bb47a9-7c83-404b-86ea-cc48d92a5fb4
+
+	measure 'Projects in Programs' = ```
+			
+			CALCULATE (
+			    COUNTROWS ( Project ),
+			    USERELATIONSHIP ( Programs[Program Id], Project[Program Id] )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Status Updates
+		lineageTag: e8dec740-bb79-4a49-b31c-8bb1c6f800dd
+
+	measure BackToSourceURLPortfolio = ```
+			
+			VAR BaseURL =
+			    "https://app.powerbi.com/groups/"
+			        & [WorkspaceIdVal]
+			        & "/reports/"
+			        & [PortfolioReportVal]
+			VAR Page = "fbf52f3267753600c27c"   
+			RETURN
+			    BaseURL
+			    & "/ReportSection?pageName=" & Page
+			
+			```
+		displayFolder: Portfolio
+		lineageTag: 4959b120-70e6-489d-ac25-07b9d65063df
+
+	measure PortfolioReportVal = SELECTEDVALUE ( PortfolioReport[Id])
+		displayFolder: Portfolio
+		lineageTag: a0f4eab9-8125-4fb9-bdd6-e11c175408f8
+
+	measure 'Decision Overdue Count Portfolio' = ```
+			
+			VAR SelectedPortfolios =
+			    VALUES ( Project[Reporting Portfolio Id] )
+			
+			VAR DecisionCount =
+			    CALCULATE (
+			        COUNTROWS ( Decisions ),
+			
+			        -- Map selected reporting portfolios → Portfolio table
+			        TREATAS ( SelectedPortfolios, Portfolio[Portfolio Id] ),
+			
+			        -- Only Active decisions
+			        Decisions[Decisions Status] = "Active",
+			        NOT ISBLANK ( Decisions[Due Date] ),
+			
+			        -- Overdue: due date before today
+			        Decisions[Due Date] < TODAY (),
+			
+			        -- Keep only Portfolio-level decisions
+			        KEEPFILTERS ( NOT ISBLANK ( Decisions[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Decisions[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Decisions[Project Id] ) )
+			    )
+			
+			RETURN
+			    IF ( ISBLANK ( DecisionCount ), "-", DecisionCount )
+			
+			
+			```
+		displayFolder: Decisions
+		lineageTag: 039bac12-ff42-43cc-8a4e-2d608cf98ff0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Portfolios Previous Month' = ```
+			
+			VAR PrevMonthEnd =
+			    EOMONTH ( TODAY(), -1 )
+			RETURN
+			CALCULATE (
+			    COUNTROWS ( Portfolio ),
+			    Portfolio[Portfolio Status] = "Active",
+			    NOT ISBLANK ( Portfolio[Portfolio Id] ),
+			    Portfolio[Created On] <= PrevMonthEnd
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Portfolio
+		lineageTag: f8fe3cb2-532c-4650-99cd-ffe815bf03d8
+
+	measure 'Active Portfolios This Month' = ```
+			
+			VAR MonthEnd =
+			    EOMONTH ( TODAY(), 0 )
+			RETURN
+			CALCULATE (
+			    COUNTROWS ( Portfolio ),
+			    Portfolio[Portfolio Status] = "Active",
+			    NOT ISBLANK ( Portfolio[Portfolio Id] ),
+			    Portfolio[Created On] <= MonthEnd
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Portfolio
+		lineageTag: d790b7d4-1da6-4802-80b4-8a8c6b65d0e2
+
+	measure 'Active Portfolios HTML Type' = ```
+			
+			VAR Curr = [Active Portfolios This Month]
+			RETURN
+			IF ( ISBLANK ( Curr ), "-", FORMAT ( Curr, "#,0" ) )
+			
+			```
+		displayFolder: Portfolio
+
+	measure 'Active Programs This Month' = ```
+			
+			VAR MonthEnd =
+			    EOMONTH ( TODAY(), 0 )
+			RETURN
+			CALCULATE (
+			    DISTINCTCOUNT ( Programs[Program Id] ),
+			    Programs[Program Status] = "Active",
+			    NOT ISBLANK ( Programs[Program Id] ),
+			    Programs[Start Date] <= MonthEnd,
+			    NOT ISBLANK ( Programs[Portfolio Id] ),
+			    USERELATIONSHIP ( Portfolio[Portfolio Id], Programs[Portfolio Id] )
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Programs
+		lineageTag: c36ba5b3-e653-426e-80b4-c1feeffd8da4
+
+	measure 'Active Projects This Month' = ```
+			
+			VAR MonthEnd =
+			    EOMONTH ( TODAY(), 0 )
+			RETURN
+			CALCULATE (
+			    COUNTROWS ( Project ),
+			    Project[Project Status] = "Active",
+			    NOT ISBLANK ( Project[Project Id] ),
+			    Project[Project Start Date] <= MonthEnd,
+			
+			    -- must belong to a portfolio directly or via program
+			    NOT (
+			        ISBLANK ( Project[Portfolio Id] )
+			            && ISBLANK ( Project[Program Id] )
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: ab78acaa-58c0-4ab2-b324-3f27727c882f
+
+	measure 'Total Budget This Month' = ```
+			
+			VAR MonthEnd =
+			    EOMONTH ( TODAY (), 0 )
+			RETURN
+			CALCULATE(
+			    [$ Total Budget],
+			    'Financial Transaction'[Financial Transaction Date] <= MonthEnd
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: 6e1f4158-bb1a-4b01-b1f0-2d07e67a184b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '$ EAC Portfolio This Month' = ```
+			
+			[$ EAC Portfolio Total]
+			
+			```
+		displayFolder: Finance
+		lineageTag: 309fdf29-4ce9-44bd-8d5f-4ab84d5c2fee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Risk Count Portfolio chart' = ```
+			
+			VAR RiskCount =
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        KEEPFILTERS ( NOT ISBLANK ( Risks[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Project Id] ) )
+			    )
+			RETURN
+			    IF ( ISBLANK ( RiskCount ), BLANK(), RiskCount )
+			
+			```
+		formatString: 0
+		displayFolder: Risks
+		lineageTag: 65d64e70-7fd1-41ff-8684-0e8061a607c2
+
+	measure 'Active Programs For Portfolio' = ```
+			
+			VAR SelPortfolio =
+			    SELECTEDVALUE ( Portfolio[Portfolio Id] )
+			RETURN
+			CALCULATE (
+			    COUNT ( Programs[Program Id] ),
+			    Programs[Program Status] = "Active",
+			    Programs[Portfolio Id] = SelPortfolio
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Programs
+		lineageTag: 9d8a984d-ed97-4032-9368-528f87dbc3b8
+
+	measure 'Resource Capacity Hrs Portfolio' = ```
+			
+			VAR SelectedPortfolios =
+			    VALUES ( Portfolio[Portfolio Id] )
+			
+			VAR ProjectsInPortfolio =
+			    CALCULATETABLE (
+			        VALUES ( Project[Project Id] ),
+			        TREATAS ( SelectedPortfolios, Project[Portfolio Id] )
+			    )
+			
+			VAR BookableResourcesOnProjects =
+			    CALCULATETABLE (
+			        VALUES ( 'Resource Requests'[Bookable ResourceId] ),
+			        TREATAS ( ProjectsInPortfolio, 'ProjectBridge'[Project Id] )
+			    )
+			
+			RETURN
+			CALCULATE (
+			    SUM ( 'Resource Capacity'[Capacity] ),
+			    TREATAS (
+			        BookableResourcesOnProjects,
+			        'Resource Capacity'[Bookable Resource Id]
+			    )
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: 5831a77c-59e7-441b-b26b-9dd13982181d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Committed Hrs Portfolio' = ```
+			
+			VAR SelProjects =
+			    VALUES ( ProjectBridge[Project Id] )
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Resource Requests'[Approved Units Hours] ),
+			        TREATAS ( SelProjects, 'Resource Requests'[Project Id] )
+			    )
+			
+			
+			```
+		displayFolder: Resources
+		lineageTag: 6c50a5b3-b1c9-4f0e-8237-c2aceb708988
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Draft Hrs Portfolio' = ```
+			
+			VAR SelBridge =
+			    VALUES ( ProjectBridge[Project Id] )
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Resource Requests'[Draft Units] ),
+			        TREATAS ( SelBridge, 'Resource Requests'[Project Id] )
+			    )
+			
+			
+			```
+		displayFolder: Resources
+		lineageTag: 2d8870c7-17f7-4e5e-84c1-d8552b2f2c11
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs Portfolio' = ```
+			
+			VAR SelProjects =
+			    VALUES ( ProjectBridge[Project Id] )
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Resource Requests'[Proposed Units] ),
+			        TREATAS ( SelProjects, 'Resource Requests'[Project Id] )
+			    )
+			
+			```
+		displayFolder: Resources
+		lineageTag: b9bb4202-2274-4e06-bf9f-963f1f1946ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Projects Portfolio' = ```
+			
+			VAR SelPortfolios =
+			    VALUES ( Portfolio[Portfolio Id] )
+			
+			VAR ProgramsInPortfolio =
+			    CALCULATETABLE (
+			        VALUES ( Programs[Program Id] ),
+			        TREATAS ( SelPortfolios, Programs[Portfolio Id] )
+			    )
+			
+			RETURN
+			CALCULATE (
+			    DISTINCTCOUNT ( Project[Project Id] ),
+			    Project[Project Status] = "Active",
+			    FILTER (
+			        ALL ( Project ),
+			        Project[Portfolio Id] IN SelPortfolios
+			            || Project[Program Id] IN ProgramsInPortfolio
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: c0ed3ba5-84ab-4564-bb83-12f0b9570e8d
+
+	measure 'Active Projects Html Color' = ```
+			
+			VAR Curr = [Active Projects This Month]
+			VAR Prev = [Active Projects Prev Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR Change = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    BothBlank, "#000000",
+			    Change > 0, "#0B6A0B",
+			    Change < 0, "#750B1C",
+			    "#000000"
+			)
+			
+			```
+		displayFolder: Projects
+
+	measure 'Active Programs Html Color' = ```
+			
+			VAR Curr = [Active Programs This Month]
+			VAR Prev = [Active Programs Previous Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR Change = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    BothBlank, "#000000",
+			    Change > 0, "#0B6A0B",
+			    Change < 0, "#750B1C",
+			    "#000000"
+			)
+			
+			```
+		displayFolder: Programs
+
+	measure 'Total Budget Html Color' = ```
+			
+			VAR Curr = [Total Budget This Month]
+			VAR Prev = [Total Budget Previous Month]
+			VAR RawChange =
+			    IF (
+			        ISBLANK ( Prev ) || Prev = 0,
+			        IF ( Curr = 0, BLANK (), 1 ),
+			        DIVIDE ( Curr - Prev, Prev )
+			    )
+			VAR ChangePercent =
+			    IF (
+			        ISBLANK ( RawChange ),
+			        BLANK (),
+			        SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			    )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ChangePercent > 0, "#0B6A0B",
+			    ChangePercent < 0, "#750B1C",
+			    "#000000"
+			)
+			
+			```
+		displayFolder: Finance
+
+	measure '$ EAC Portfolio Html Color' = ```
+			
+			VAR Curr = [$ EAC Portfolio This Month]
+			VAR Prev = [$ EAC Portfolio Previous Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR ChangePercent = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    BothBlank, "#000000",
+			    ChangePercent > 0, "#0B6A0B",
+			    ChangePercent < 0, "#750B1C",
+			    "#000000"
+			)
+			
+			```
+		displayFolder: Finance
+
+	measure 'Active Portfolios HTML Color' = ```
+			
+			VAR Curr = [Active Portfolios This Month]
+			VAR Prev = [Active Portfolios Previous Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR Change = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    BothBlank, "#000000",
+			    Change > 0, "#0B6A0B",
+			    Change < 0, "#750B1C",
+			    "#000000"
+			)
+			
+			```
+		displayFolder: Portfolio
+
+	measure 'Active Projects Html Trend' = ```
+			
+			VAR Curr = [Active Projects This Month]
+			VAR Prev = [Active Projects Prev Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR Change = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			VAR ChangeText =
+			    SWITCH (
+			        TRUE (),
+			        BothBlank, "→ no change from last month",
+			        Change > 0, "↑ " & FORMAT ( ABS ( Change ), "0%" ) & " up from last month",
+			        Change < 0, "↓ " & FORMAT ( ABS ( Change ), "0%" ) & " down from last month",
+			        "→ no change from last month"
+			    )
+			RETURN
+			SUBSTITUTE ( ChangeText, "__", "" )
+			
+			```
+		displayFolder: Projects
+
+	measure 'Active Programs Html Type Trend' = ```
+			
+			VAR Curr = [Active Programs This Month]
+			VAR Prev = [Active Programs Previous Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR Change = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			VAR ChangeText =
+			    SWITCH (
+			        TRUE (),
+			        BothBlank, "→ no change from last month",
+			        Change > 0, "↑ " & FORMAT ( ABS ( Change ), "0%" ) & " up from last month",
+			        Change < 0, "↓ " & FORMAT ( ABS ( Change ), "0%" ) & " down from last month",
+			        "→ no change from last month"
+			    )
+			RETURN
+			SUBSTITUTE ( ChangeText, "__", "" )
+			
+			```
+		displayFolder: Programs
+
+	measure 'Total Budget Html Type Trend' = ```
+			
+			VAR Curr = [Total Budget This Month]
+			VAR Prev = [Total Budget Previous Month]
+			VAR RawChange =
+			    IF (
+			        ISBLANK ( Prev ) || Prev = 0,
+			        IF ( Curr = 0, BLANK (), 1 ),
+			        DIVIDE ( Curr - Prev, Prev )
+			    )
+			VAR ChangePercent =
+			    IF (
+			        ISBLANK ( RawChange ),
+			        BLANK (),
+			        SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			    )
+			VAR ArrowText =
+			    SWITCH ( TRUE (), ChangePercent > 0, "↑ ", ChangePercent < 0, "↓ ", "→ " )
+			VAR DirectionText =
+			    SWITCH ( TRUE (), ChangePercent > 0, "up", ChangePercent < 0, "down", "same" )
+			VAR ChangeText =
+			    IF (
+			        ISBLANK ( ChangePercent ),
+			        "→ no change from last month",
+			        ArrowText & FORMAT ( ABS ( ChangePercent ), "0%" ) & " " & DirectionText & " from last month"
+			    )
+			RETURN
+			SUBSTITUTE ( ChangeText, "__", "" )
+			
+			```
+		displayFolder: Finance
+
+	measure '$ EAC Portfolio Html Type Trend' = ```
+			
+			VAR Curr = [$ EAC Portfolio This Month]
+			VAR Prev = [$ EAC Portfolio Previous Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR ChangePercent = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			VAR ChangeText =
+			    SWITCH (
+			        TRUE (),
+			        BothBlank, "→ no change from last month",
+			        ChangePercent > 0, "↑ " & FORMAT ( ABS ( ChangePercent ), "0%" ) & " up from last month",
+			        ChangePercent < 0, "↓ " & FORMAT ( ABS ( ChangePercent ), "0%" ) & " down from last month",
+			        "→ no change from last month"
+			    )
+			RETURN
+			SUBSTITUTE ( ChangeText, "__", "" )
+			
+			```
+		displayFolder: Finance
+
+	measure 'Active Portfolios HTML  Type Trend' = ```
+			
+			VAR Curr = [Active Portfolios This Month]
+			VAR Prev = [Active Portfolios Previous Month]
+			VAR HasCurr = NOT ISBLANK ( Curr )
+			VAR HasPrev = NOT ISBLANK ( Prev )
+			VAR BothBlank = NOT HasCurr && NOT HasPrev
+			VAR RawChange =
+			    IF (
+			        HasPrev && Prev <> 0,
+			        DIVIDE ( Curr - Prev, Prev ),
+			        IF ( HasCurr, 1, 0 )
+			    )
+			VAR Change = SIGN ( RawChange ) * MIN ( ABS ( RawChange ), 1 )
+			VAR ChangeText =
+			    SWITCH (
+			        TRUE (),
+			        BothBlank, "→ no change from last month",
+			        Change > 0, "↑ " & FORMAT ( ABS ( Change ), "0%" ) & " up from last month",
+			        Change < 0, "↓ " & FORMAT ( ABS ( Change ), "0%" ) & " down from last month",
+			        "→ no change from last month"
+			    )
+			RETURN
+			SUBSTITUTE ( ChangeText, "__", "" )
+			
+			```
+		displayFolder: Portfolio
+
+	measure 'Issue Page Count Program' = ```
+			
+			VAR Issues =
+			    CALCULATE (
+			        COUNTROWS ( Issues ),
+			        KEEPFILTERS ( NOT ISBLANK ( Issues[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Issues[Project Id] ) )
+			        --KEEPFILTERS ( Issues[Issues Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Issues ), BLANK(), Issues )
+			
+			```
+		formatString: 0
+		displayFolder: Issues
+
+	measure 'Issue Page Count' =
+			
+			VAR Issues =
+			    CALCULATE(
+			        COUNT('Issues'[Issue Id]),
+			        'Project Financials'[Project Status] = "Active"
+			        --KEEPFILTERS ( 'Issues'[Issues Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			     COALESCE ( Issues, 0 )
+		displayFolder: Issues
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deliverables Page Count' = ```
+			
+			VAR Deli =
+			    CALCULATE (
+			        COUNT ( Deliverables[Deliverable Id] ),
+			        'Project Financials'[Project Status] = "Active"
+			       -- KEEPFILTERS ( Deliverables[Deliverables Status]  IN { "Not Started", "In Progress" } 
+			        )
+			    
+			RETURN
+			   COALESCE ( Deli, 0 )
+			```
+		displayFolder: Deliverables
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Change Request Page Portfolio' =
+			
+			VAR SelectedPortfolios =
+			    VALUES ( Project[Reporting Portfolio Id] )
+			VAR ChangeRequestCount =
+			    CALCULATE (
+			        COUNTROWS ( 'Change Requests' ),
+			        TREATAS ( SelectedPortfolios, Portfolio[Portfolio Id] ),
+			        KEEPFILTERS ( NOT ISBLANK ( 'Change Requests'[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Project Id] ) )
+			        -- KEEPFILTERS ('Change Requests'[Change Requests Status] IN { "New", "Submitted", "On Hold" } )
+			    )
+			RETURN
+			     COALESCE ( ChangeRequestCount, 0 )
+		displayFolder: Change Requests
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Change Requests Page Count' = ```
+			
+			VAR CountCR =
+			    CALCULATE (
+			        COUNT ( 'Change Requests'[Change Request Id] ),
+			        'Project Financials'[Project Status] = "Active"
+			       -- KEEPFILTERS ( 'Change Requests'[Change Requests Status] IN { "New", "Submitted", "On Hold" }
+			        )
+			    
+			RETURN
+			  COALESCE ( CountCR, 0 )
+			```
+		displayFolder: Change Requests
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Change Requests Page Program' = ```
+			
+			VAR CR =
+			    CALCULATE (
+			        COUNTROWS ( 'Change Requests' ),
+			        KEEPFILTERS ( NOT ISBLANK ( 'Change Requests'[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( 'Change Requests'[Project Id] ) )
+			       -- KEEPFILTERS ('Change Requests'[Change Requests Status] IN { "New", "Submitted", "On Hold" })
+			        )
+			    
+			RETURN
+			    IF ( ISBLANK ( CR ), BLANK(), CR )
+			```
+		formatString: 0
+		displayFolder: Change Requests
+
+	measure 'Risk Page Count' =
+			
+			VAR Risks =
+			    CALCULATE (
+			        COUNT ( Risks[Risk Id] ),
+			        'Project Financials'[Project Status] = "Active"
+			       -- KEEPFILTERS ( Risks[Risk Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Risks ), "-", Risks )
+		displayFolder: Risks
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Risk Count Page Portfolio' = ```
+			
+			VAR Risks = 
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        KEEPFILTERS ( NOT ISBLANK ( Risks[Portfolio Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Project Id] ) )
+			        -- KEEPFILTERS ( Risks[Risk Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			        COALESCE ( Risks, 0 )
+			```
+		displayFolder: Risks
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Risk Count Page Program' =
+			
+			VAR Risks =
+			    CALCULATE (
+			        COUNTROWS ( Risks ),
+			        KEEPFILTERS ( NOT ISBLANK ( Risks[Program Id] ) ),
+			        KEEPFILTERS ( ISBLANK ( Risks[Project Id] ) )
+			       -- KEEPFILTERS ( Risks[Risk Status] IN { "Active", "Postponed" } )
+			    )
+			RETURN
+			    IF ( ISBLANK ( Risks ), BLANK(), Risks )
+		formatString: 0
+		displayFolder: Risks
+
+	measure '$ Total Budget FYTD' =
+			
+			VAR SelMonthEnd = EOMONTH ( MAX ( 'Date'[Calendar Date] ), 0 )
+			VAR FYStart     = DATE ( YEAR ( SelMonthEnd ) - IF ( MONTH ( SelMonthEnd ) < 7, 1, 0 ), 7, 1 )
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Financial Transaction'[Financial Transaction Value] ),
+			        'Financial Transaction'[Financial Transaction TypeName] = "Budget",
+			        'Financial Transaction'[Financial Transaction Date] >= FYStart,
+			        'Financial Transaction'[Financial Transaction Date] <= SelMonthEnd,
+			        REMOVEFILTERS ( 'Date' )
+			    )
+		displayFolder: Finance
+
+		formatStringDefinition = SELECTEDVALUE('Altus Transaction Currency'[currencysymbol]) & "#,0.#"
+
+	measure 'Program Decisions Message' =
+			
+			VAR _Rows =
+			    CALCULATE (
+			        COUNTROWS ( Decisions ),
+			        KEEPFILTERS ( LEN ( TRIM ( Decisions[Decision Name] ) ) > 0 ),
+			        KEEPFILTERS ( NOT ISBLANK ( Decisions[Program Id] ) )
+			    )
+			RETURN
+			    IF ( ISBLANK ( _Rows ), "No information to view", "" )
+		displayFolder: Decisions
+
+	measure 'Risk Axis Max' =
+			
+			VAR MaxVal =
+			    MAXX ( ALLSELECTED ( Risks[Risk Status] ), [Risk Count] )
+			RETURN
+			    MAX ( 5, CEILING ( MaxVal * 1.1, 1 ) )
+		displayFolder: Risks
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 9cc3d8bc-ee24-47cb-aa2c-d9ce20bfc9bb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = b437a068adf44965b02ecca9e525cb70
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

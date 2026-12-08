@@ -1,0 +1,106 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+extendedProperty SQLBI_BRAVO_ManageDatesConfiguration =
+		{
+		  "templateUri": "file:///C:/Users/USER/AppData/Local/Bravo/.temp/ManageDates/Templates/Config-07.template.json",
+		  "isCurrent": false,
+		  "isCustom": false,
+		  "name": "Config-07",
+		  "description": "Weekly calendar",
+		  "isoFormat": "en-AU",
+		  "isoTranslation": "en-AU",
+		  "autoScan": 0,
+		  "onlyTablesColumns": [],
+		  "exceptTablesColumns": [],
+		  "isoCountry": "US",
+		  "firstYear": 2000,
+		  "lastYear": 2075,
+		  "autoNaming": 1,
+		  "targetMeasures": [],
+		  "defaults": {
+		    "firstFiscalMonth": 7,
+		    "firstDayOfWeek": 1,
+		    "workingDayType": "Working day",
+		    "nonWorkingDayType": "Non-working day",
+		    "typeStartFiscalYear": 1,
+		    "quarterWeekType": 445,
+		    "weeklyType": 0
+		  },
+		  "dateAvailable": true,
+		  "dateEnabled": true,
+		  "dateTableName": "Dim_Date",
+		  "dateTableValidation": 1,
+		  "dateReferenceTableName": "DateAutoTemplate",
+		  "dateReferenceTableValidation": 1,
+		  "holidaysAvailable": true,
+		  "holidaysEnabled": false,
+		  "holidaysTableName": "Holidays",
+		  "holidaysTableValidation": 0,
+		  "holidaysDefinitionTableName": "HolidaysDefinition",
+		  "holidaysDefinitionTableValidation": 0,
+		  "timeIntelligenceAvailable": true,
+		  "timeIntelligenceEnabled": false
+		}
+
+annotation PBI_QueryOrder = ["Projects","Programs","Portfolio","Proposals","Ideas","Prioritisation Plan","Prioritisation Model","Prioritisation Evaluation Criteria","Evaluation Criteria","Evaluation Criteria Category","Evaluation Point","Initiative Evaluation Point","Strategic Goals","Strategic Goal Projects","Strategic Goal Portfolio","Strategic Goal Programs","Benefits","Benefit Tracking","Benefit Outcome","Benefit Output","Benefit Process","Initiatives","Initiative Evaluation Prioritisation","Evaluation Criteria Strategic Goal","Strategic Goals Evaluation Initiative","Financial Transaction","Financial Item","Financial Category","Fiscalperiod","Configsettings","Timesheet Period","GenerateDates","Date","Strategic Themes","Server","Environment","Database","Calendar Exception","Optimisation Plan","Scenario","Status Updates","Resources","Resource Requests","Resource Capacity","Timesheet Info","Altus Transaction Currency"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Strategic Goals'
+ref table Ideas
+ref table Benefits
+ref table Fiscalperiod
+ref table Configsettings
+ref table 'Timesheet Period'
+ref table 'Strategic Themes'
+ref table Date
+ref table 'Calendar Exception'
+ref table Projects
+ref table Programs
+ref table Portfolio
+ref table Initiatives
+ref table Proposals
+ref table 'Prioritisation Plan'
+ref table 'Prioritisation Model'
+ref table 'Prioritisation Evaluation Criteria'
+ref table 'Evaluation Criteria'
+ref table 'Evaluation Criteria Category'
+ref table 'Evaluation Point'
+ref table 'Initiative Evaluation Point'
+ref table 'Evaluation Criteria Strategic Goal'
+ref table Measure
+ref table 'Strategic Goals Evaluation Initiative'
+ref table 'Initiative Evaluation Prioritisation'
+ref table 'Strategic Goal Projects'
+ref table 'Strategic Goal Portfolio'
+ref table 'Strategic Goal Programs'
+ref table 'Financial Transaction'
+ref table 'Financial Item'
+ref table 'Financial Category'
+ref table MeasureNames
+ref table InitiativeCriteriaWideView
+ref table GoalsCriteria
+ref table 'Benefit Tracking'
+ref table 'Benefit Outcome'
+ref table 'Benefit Output'
+ref table 'Benefit Process'
+ref table 'Optimisation Plan'
+ref table Scenario
+ref table 'Status Updates'
+ref table Resources
+ref table 'Resource Requests'
+ref table 'Resource Capacity'
+ref table 'Timesheet Info'
+ref table 'Resources Slicer'
+ref table 'Altus Transaction Currency'
+
+ref cultureInfo en-US
+

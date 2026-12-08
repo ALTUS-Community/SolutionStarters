@@ -1,0 +1,37 @@
+table 'Resource Request Type'
+	lineageTag: 0d158b74-938f-43c6-ba5f-64d65dd685c8
+
+	column Type
+		lineageTag: 798872ca-994c-4e49-a33a-0e3abfef5c1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Type]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 59acdd7d-ad43-4ac8-81b8-a49d7c17d6f1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Request Type' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Type", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Committed", 1},
+				        {"Proposed", 2},
+				        {"Draft", 3}
+				    }
+				)
+
+	annotation PBI_Id = 80147fc714b047cfb3da28e481b388a0
+
