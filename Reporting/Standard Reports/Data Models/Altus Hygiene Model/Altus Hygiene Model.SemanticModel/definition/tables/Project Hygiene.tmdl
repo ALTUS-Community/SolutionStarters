@@ -1,0 +1,194 @@
+table 'Project Hygiene'
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scheduled Finish'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Scheduled Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Finish'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Target Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Percent Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Total'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: Effort Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Remaining'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: Effort Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column EAC
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: EAC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Finish In Past'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: Schedule Finish In Past
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Finish In Past'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: Target Finish In Past
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EAC Over Budget'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: EAC Over Budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ten Percent Or Less Remaining'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: Ten Percent Or Less Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eighty Hours Or Less Remaining'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: Eighty Hours Or Less Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Failed Checks'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Failed Checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Project URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Project Hygiene' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					// Last day of the previous month: actuals up to it plus forecasts after it make up the EAC.
+					CutOff = Date.ToText(Date.EndOfMonth(Date.AddMonths(Date.From(DateTime.LocalNow()), -1)), [Format = "yyyy-MM-dd", Culture = "en-US"]),
+					SQL = "
+						SELECT
+							p.sensei_projectid AS [Project Id],
+							p.sensei_name AS [Project Name],
+							p.sensei_projectmanagername AS [Project Manager Name],
+							p.sensei_currentstage AS [Stage],
+							p.sensei_projectfinish AS [Scheduled Finish],
+							p.sensei_targetfinish AS [Target Finish],
+							p.sensei_percentcomplete AS [Percent Complete],
+							p.sensei_efforttotal AS [Effort Total],
+							p.sensei_effortremaining AS [Effort Remaining],
+							f.Budget AS [Budget],
+							f.EAC AS [EAC],
+							CASE WHEN p.sensei_projectfinish IS NOT NULL AND p.sensei_projectfinish < GETDATE() THEN 1 ELSE 0 END AS [Schedule Finish In Past],
+							CASE WHEN p.sensei_targetfinish IS NOT NULL AND p.sensei_targetfinish < GETDATE() THEN 1 ELSE 0 END AS [Target Finish In Past],
+							CASE WHEN f.Budget > 0 AND f.EAC > f.Budget THEN 1 ELSE 0 END AS [EAC Over Budget],
+							CASE WHEN p.sensei_percentcomplete > 89 THEN 1 ELSE 0 END AS [Ten Percent Or Less Remaining],
+							CASE WHEN p.sensei_efforttotal > 0 AND p.sensei_effortremaining < 81 THEN 1 ELSE 0 END AS [Eighty Hours Or Less Remaining],
+							(CASE WHEN p.sensei_projectfinish IS NOT NULL AND p.sensei_projectfinish < GETDATE() THEN 1 ELSE 0 END
+							 + CASE WHEN p.sensei_targetfinish IS NOT NULL AND p.sensei_targetfinish < GETDATE() THEN 1 ELSE 0 END
+							 + CASE WHEN f.Budget > 0 AND f.EAC > f.Budget THEN 1 ELSE 0 END
+							 + CASE WHEN p.sensei_percentcomplete > 89 THEN 1 ELSE 0 END
+							 + CASE WHEN p.sensei_efforttotal > 0 AND p.sensei_effortremaining < 81 THEN 1 ELSE 0 END) AS [Failed Checks]
+						FROM dbo.sensei_project AS p
+						LEFT JOIN (
+							SELECT
+								ft.sensei_project AS ProjectId,
+								SUM(CASE WHEN ft.sensei_type = 955000000 THEN ft.sensei_value_base ELSE 0 END) AS Budget,
+								SUM(CASE WHEN ft.sensei_type = 955000002 AND ft.sensei_date <= '"& CutOff &"' THEN ft.sensei_value_base
+										 WHEN ft.sensei_type = 955000001 AND ft.sensei_date >  '"& CutOff &"' THEN ft.sensei_value_base
+										 ELSE 0 END) AS EAC
+							FROM dbo.sensei_financialtransaction AS ft
+							GROUP BY ft.sensei_project
+						) AS f ON f.ProjectId = p.sensei_projectid
+						WHERE p.statuscode = 1            -- Active
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Project Id", type text}, {"Project Name", type text}, {"Project Manager Name", type text}, {"Stage", type text}, {"Scheduled Finish", type datetime}, {"Target Finish", type datetime}, {"Percent Complete", type number}, {"Effort Total", type number}, {"Effort Remaining", type number}, {"Budget", type number}, {"EAC", type number}, {"Schedule Finish In Past", Int64.Type}, {"Target Finish In Past", Int64.Type}, {"EAC Over Budget", Int64.Type}, {"Ten Percent Or Less Remaining", Int64.Type}, {"Eighty Hours Or Less Remaining", Int64.Type}, {"Failed Checks", Int64.Type}}),
+					WithUrl = Table.AddColumn(Typed, "Project URL", each #"Record URL"("sensei_project", [Project Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table

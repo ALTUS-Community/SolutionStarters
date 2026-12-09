@@ -15,7 +15,7 @@ notes are in `CHANGELOG.md`.
 
 | Path | What it is | Touch it? |
 |---|---|---|
-| `Standard Reports/Data Models/<Name>/<Name>.SemanticModel/definition/` | TMDL semantic models: Altus Portfolio Model, Altus Resource Model, Altus Strategy Model. Each folder also holds `<Name>.pbip` and an empty `<Name>.Report` shell that exists only so the `.pbip` opens; it is not deployed | Yes, this is the main working area |
+| `Standard Reports/Data Models/<Name>/<Name>.SemanticModel/definition/` | TMDL semantic models: Altus Portfolio Model, Altus Resource Model, Altus Strategy Model, Altus Hygiene Model, Altus Audit Model. Each folder also holds `<Name>.pbip` and an empty `<Name>.Report` shell that exists only so the `.pbip` opens; it is not deployed | Yes, this is the main working area |
 | `Standard Reports/Reports/<Name>/<Name>.Report/` | Thin reports bound to a model, one folder per report with its `<Name>.pbip`. 4.0 reports are PBIR (`definition/` folder). Altus Work, Altus Portfolio Intake and Altus Portfolio Innovation are legacy format (`report.json`) | Yes |
 | `Standard Reports/**/*.pbip` | Project files that open in Power BI Desktop | Rarely |
 | `Paginated Reports/` | The Project, Program and Portfolio Status Reports (`.rdl`) plus generated `.sql` copies of their queries | When asked. Follow the "Paginated reports" section |
@@ -92,6 +92,52 @@ The look and feel of the 4.0 reports (follow it for anything new):
 - Slicers are dropdowns with 10pt text.
 - Tables: horizontal grid lines only, header 10pt Semibold grey `#666666`, values 9pt.
 - For legacy-format reports, `scripts/Set-LegacyReportStyle.ps1` applies these rules without touching data bindings.
+
+### Authoring a report with an AI agent
+
+Reports are plain text (PBIR), so an agent can write them directly. The rules that keep the output valid and on-style:
+
+1. **Start from an existing 4.0 report, never from scratch.** Copy `Altus Hygiene Report` (tables, KPI cards, slicers,
+   page filters) or `Altus Portfolio Governance` (charts) to `Standard Reports/Reports/Altus <New Name>/`, rename the
+   `.pbip`, the `.Report` folder and `displayName` in `.platform`, and give `.platform` a new `logicalId` GUID. Keep
+   `StaticResources/` (theme) and `definition/report.json` as they are. Drop `CustomVisuals/` and
+   `publicCustomVisuals` unless the report uses one.
+2. **Bind to the model by path.** `definition.pbir` is `version 4.0` with `datasetReference.byPath.path` of
+   `../../../Data Models/<Model>/<Model>.SemanticModel`. Never `byConnection`.
+3. **Page** (`pages/<id>/page.json`): `displayOption FitToPage`, 1280 wide, 1000 high, background `#F9F9F9`. Ids are 20
+   hex characters and must match the folder name; list every page in `pages/pages.json`. A page-level filter that should
+   not be editable uses `isHiddenInViewMode` and `isLockedInViewMode`.
+4. **Layout grid** (24 px margin, 1232 px content width): title textbox y 14, subtitle y 50 (10pt grey), slicers y 84
+   (216 x 56, 12 px gap), KPI cards y 152 (76 high, equal widths), main table y 244 to 984. A textbox clips its text
+   when it is too short: allow at least 30 px for 11pt and 40 px for 16pt.
+5. **Every field reference must exist in the model**: `Entity` is the table, `Property` the column or measure name,
+   `queryRef` is `Entity.Property`. A wrong name does not fail the deploy; the visual shows an error at open time. Check
+   each reference against the TMDL before deploying.
+6. **Column widths and formatting** in a table are keyed by the `queryRef` (`Entity.Property`), not the display name.
+7. Use measures that end in `+ 0` for counts, so a slicer selection with no rows shows 0 rather than blank.
+8. Deploy with `Deploy-PowerBIProject.ps1`, refresh the model, then open **every page** and check for error visuals.
+   An agent without a signed-in browser can still run each visual's measures and columns through `executeQueries`, but
+   cannot see the layout. Say so in the PR.
+
+### Hygiene and Audit
+
+- **Altus Hygiene Model / Report.** Data-quality checks over Dataverse, read through the TDS endpoint like the other
+  models. Each check is a 0/1 column on the row it describes (`Resource Hygiene`, `Project Hygiene`), summed into
+  `Failed Checks`; register items are flagged by `Assigned To Inactive Resource` and `In Inactive Parent` in
+  `Register Hygiene`. The report pages filter to rows with findings. Rule choices that differ from a naive reading:
+  EAC over budget only counts when Budget is above zero; the 80 hour rule only counts when total effort is above zero;
+  "inactive parent" includes Cancelled and Inactive projects and programs; a cost or sell rate of null or zero fails.
+  Compare option-set **numeric values**, never label text.
+- **Altus Audit Model / Report.** Field-level change history for Project, Risk and Issue. The `audits` table is **not
+  available through TDS**, so the `Audit` table reads the Dataverse Web API (OData, `/api/data/v9.2/audits`) and parses
+  the `changedata` JSON into one row per changed field. It needs its own credential: after the first deploy, open the
+  model's settings in the Power BI service, **Data source credentials**, and sign in to the OData source with
+  **Organizational account** (this cannot be done by script). Auditing must be enabled for the table and the field in
+  Altus or Dataverse, and a long history makes the refresh slow and large. Fields listed in the `Audit Noise Fields`
+  expression (system bookkeeping columns) are dropped. Old and new values are shown as Dataverse stores them in the
+  audit record, so lookup changes may show ids rather than names. The refresh has not yet been run against real audit
+  data (see CHANGELOG known issues). To audit another table, add its logical name to the `Audit` filter and
+  `RecordType` mapping in `Audit.tmdl`, and add a page to the report.
 
 ## Paginated reports
 

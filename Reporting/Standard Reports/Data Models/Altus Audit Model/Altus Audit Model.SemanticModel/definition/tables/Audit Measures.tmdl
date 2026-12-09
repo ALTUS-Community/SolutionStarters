@@ -1,0 +1,33 @@
+table 'Audit Measures'
+
+	measure 'Audit Changes' = COUNTROWS ( 'Audit' ) + 0
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Records Changed' = DISTINCTCOUNT ( 'Audit'[Record Id] ) + 0
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Records Deleted' = CALCULATE ( DISTINCTCOUNT ( 'Audit'[Record Id] ), 'Audit'[Action Id] = 3 ) + 0
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Users Making Changes' = DISTINCTCOUNT ( 'Audit'[User Id] ) + 0
+		formatString: #,0
+		displayFolder: Audit
+
+	measure 'Last Refresh' = FORMAT ( MAX ( 'Last Refresh'[LastRefresh] ), "yyyy-mm-dd hh:mm" )
+		displayFolder: Refresh
+
+	column Column
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Audit Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())

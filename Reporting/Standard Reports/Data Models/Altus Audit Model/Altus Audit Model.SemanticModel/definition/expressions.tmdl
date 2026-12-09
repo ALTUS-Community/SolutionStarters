@@ -1,0 +1,14 @@
+expression Environment = "YOUR-ORG.crm.dynamics.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// Fields that change on every sync or save and only add noise to the audit trail.
+expression 'Audit Noise Fields' =
+		let
+			Source = {"importsequencenumber", "sensei_formupdatedtoken", "sensei_includeinprogramreport", "sensei_lastsyncdate", "sensei_stage1_question1"}
+		in
+			Source
+
+	annotation PBI_ResultType = List

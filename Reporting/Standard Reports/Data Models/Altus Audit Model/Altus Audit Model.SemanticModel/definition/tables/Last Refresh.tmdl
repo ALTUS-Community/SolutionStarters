@@ -1,0 +1,20 @@
+table 'Last Refresh'
+
+	column LastRefresh
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refresh' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [LastRefresh = datetime], {{DateTime.LocalNow()}})
+				in
+					Source
+
+	annotation PBI_ResultType = Table

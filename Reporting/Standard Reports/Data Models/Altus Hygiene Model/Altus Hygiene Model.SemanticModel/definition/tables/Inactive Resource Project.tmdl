@@ -1,0 +1,116 @@
+table 'Inactive Resource Project'
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Percent Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scheduled Finish'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Scheduled Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Project URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inactive Resource Project' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT
+							p.sensei_projectid AS [Project Id],
+							r.sensei_bookableresourceid AS [Resource Id],
+							p.sensei_name AS [Project Name],
+							r.sensei_name AS [Project Manager Name],
+							p.statuscodename AS [Project Status],
+							p.sensei_currentstage AS [Stage],
+							p.sensei_percentcomplete AS [Percent Complete],
+							p.sensei_projectfinish AS [Scheduled Finish],
+							p.sensei_programname AS [Program Name],
+							p.sensei_portfolioname AS [Portfolio Name]
+						FROM dbo.sensei_project AS p
+						INNER JOIN dbo.sensei_bookableresource AS r
+								ON r.sensei_user = p.sensei_projectmanager
+							   AND r.statuscode = 2                   -- Inactive
+							   AND r.sensei_resourcetype = 955000001  -- Named
+						WHERE p.statuscode IN (1, 955000002)          -- Active, On Hold
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Project Id", type text}, {"Resource Id", type text}, {"Project Name", type text}, {"Project Manager Name", type text}, {"Project Status", type text}, {"Stage", type text}, {"Percent Complete", type number}, {"Scheduled Finish", type datetime}, {"Program Name", type text}, {"Portfolio Name", type text}}),
+					WithUrl = Table.AddColumn(Typed, "Project URL", each #"Record URL"("sensei_project", [Project Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table

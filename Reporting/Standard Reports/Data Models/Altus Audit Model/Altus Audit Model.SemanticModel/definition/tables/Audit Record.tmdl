@@ -1,0 +1,67 @@
+table 'Audit Record'
+
+	column 'Record Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Record Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Record Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Record Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parent Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parent Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Audit Record' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT p.sensei_projectid AS [Record Id], 'Project' AS [Record Type], p.sensei_name AS [Record Name],
+							   CASE WHEN p.sensei_programname IS NOT NULL THEN 'Program' WHEN p.sensei_portfolioname IS NOT NULL THEN 'Portfolio' END AS [Parent Type],
+							   COALESCE(p.sensei_programname, p.sensei_portfolioname) AS [Parent Name]
+						FROM dbo.sensei_project AS p
+						UNION ALL
+						SELECT r.sensei_riskid, 'Risk', r.sensei_name,
+							   CASE WHEN r.sensei_projectname IS NOT NULL THEN 'Project' WHEN r.sensei_programname IS NOT NULL THEN 'Program' WHEN r.sensei_portfolioname IS NOT NULL THEN 'Portfolio' END,
+							   COALESCE(r.sensei_projectname, r.sensei_programname, r.sensei_portfolioname)
+						FROM dbo.sensei_risk AS r
+						UNION ALL
+						SELECT i.sensei_issueid, 'Issue', i.sensei_name,
+							   CASE WHEN i.sensei_projectname IS NOT NULL THEN 'Project' WHEN i.sensei_programname IS NOT NULL THEN 'Program' WHEN i.sensei_portfolioname IS NOT NULL THEN 'Portfolio' END,
+							   COALESCE(i.sensei_projectname, i.sensei_programname, i.sensei_portfolioname)
+						FROM dbo.sensei_issue AS i
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Record Id", type text}, {"Record Type", type text}, {"Record Name", type text}, {"Parent Type", type text}, {"Parent Name", type text}}),
+					Lowered = Table.TransformColumns(Typed, {{"Record Id", Text.Lower, type text}})
+				in
+					Lowered
+				```
+
+	annotation PBI_ResultType = Table

@@ -2,20 +2,22 @@
 
 ## 4.0 (2026-12-08)
 
-First release of this repository. It contains the Altus 4.0 standard Power BI content: three semantic models,
-eight reports and three paginated reports, plus the scripts that deploy them. Later releases are added above this one.
+First release of this repository. It contains the Altus 4.0 standard Power BI content: five semantic models,
+ten reports and three paginated reports, plus the scripts that deploy them. Later releases are added above this one.
 
 ### What is in 4.0
 
 #### Semantic models
 
-All three are TMDL projects and read from an Altus Dataverse environment.
+All five are TMDL projects and read from an Altus Dataverse environment.
 
 | Model | Tables | Measures | Relationships | Notes |
 |---|---|---|---|---|
 | Altus Portfolio Model | 64 | 297 | 81 | Role `RLS_Work` (`User[Internal Email Address] = USERPRINCIPALNAME()`). It restricts only users assigned to it |
 | Altus Resource Model | 26 | 54 | 21 | Includes the `Proposals` table and the intake measures used by the Portfolio Intake report |
 | Altus Strategy Model | 47 | 53 | 56 | |
+| Altus Hygiene Model | 9 | 26 | 3 | Data-quality checks for resources, projects, inactive resources and register items. Reads Dataverse over TDS |
+| Altus Audit Model | 6 | 5 | 3 | Field-level change history for Project, Risk and Issue. Reads the Dataverse Web API (`audits` is not available over TDS) and needs an OData credential set in the Power BI service |
 
 Calculated tables (for example `Date`, `Last Refresh` and the `Work ... KPI` helper tables) are empty until the model
 has had a **full refresh** after deployment.
@@ -29,11 +31,16 @@ has had a **full refresh** after deployment.
 | Altus Project Governance | Portfolio | 19 | PBIR |
 | Altus Resources Report | Resource | 5 | PBIR |
 | Altus Strategy Report | Strategy | 3 | PBIR |
+| Altus Hygiene Report | Hygiene | 5 | PBIR |
+| Altus Audit Report | Audit | 3 | PBIR |
 | Altus Work | Portfolio | 10 | legacy `report.json` |
 | Altus Portfolio Intake | Resource | 5 | legacy `report.json` |
 | Altus Portfolio Innovation | Portfolio | 3 | legacy `report.json` |
 
-- The five PBIR reports use the 1280 x 1000 canvas and the shared theme.
+- Altus Hygiene Report and Altus Audit Report are the recovered Hygiene and Audit reports, rebuilt on new models in the
+  4.0 style. Hygiene pages: Resource Hygiene, Project Hygiene, Inactive Resources, and Active Registers for inactive
+  resources and for inactive projects. Audit pages: Project, Risk and Issue.
+- The seven PBIR reports use the 1280 x 1000 canvas and the shared theme.
 - The three legacy-format reports use a 1280 x 720 canvas and have been restyled to match the rest (page `#F9F9F9`,
   white rounded cards, hidden headers, dropdown slicers, 20pt bold card values) with
   `scripts/Set-LegacyReportStyle.ps1`. Open one in Power BI Desktop and save it to convert it to PBIR.
@@ -86,6 +93,13 @@ They are based on the files Altus publishes for the latest FR October release an
 
 ### Known issues and limitations
 
+- **Altus Audit Model has not been run against real audit data.** It deploys and refreshes, and its logic was checked
+  against sample rows, but the test environment has auditing switched off, so the refresh loaded no rows. The refresh
+  needs an OData credential on the `/api/data/v9.2/audits` source (set it once in the Power BI service, under the
+  model's data source credentials). Auditing must be enabled for the organisation and for Project, Risk and Issue.
+- **Hygiene and Audit report layouts have been checked by field and measure, not by eye.** Every field reference was
+  validated against the model and the measures were run with `executeQueries`, but the rendered pages were not viewed.
+  The Hygiene register pages (inactive resource, inactive project) returned no rows in the test environment.
 - **Paginated reports have not been rendered or run against Dataverse in this repository.** They were checked by loading
   each RDL through Report Builder's object model, compiling the new expressions and cross-checking fields against their
   queries. Nothing was verified in a government cloud.

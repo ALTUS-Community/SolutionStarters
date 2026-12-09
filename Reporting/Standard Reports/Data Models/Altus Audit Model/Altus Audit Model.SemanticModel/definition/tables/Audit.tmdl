@@ -1,0 +1,165 @@
+table Audit
+
+	column 'Audit Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Audit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Transaction Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Changed On'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm
+		summarizeBy: none
+		sourceColumn: Changed On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Changed Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Changed Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Changed Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Changed Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Record Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Record Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action Id'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Action Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Field
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Field
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Old Value'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Old Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Value'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: New Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: User Id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The record's current name, or 'Deleted <type>' when the record no longer exists (Dataverse keeps the audit row but not the record).
+	column 'Record Name' = ```
+			VAR RecordName = RELATED ( 'Audit Record'[Record Name] )
+			RETURN
+				IF ( ISBLANK ( RecordName ), "Deleted " & 'Audit'[Record Type], RecordName )
+			```
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Audit = m
+		mode: import
+		source = ```
+				let
+					// Audit data is only available through the Web API (not the Dataverse SQL endpoint).
+					// The 'changedata' column is not part of Microsoft's documented audit contract, so this is the one place to adjust if it changes.
+					Source = OData.Feed("https://" & Environment & "/api/data/v9.2/audits", null, [Implementation = "2.0"]),
+					Selected = Table.SelectColumns(Source, {"auditid", "transactionid", "createdon", "action", "objecttypecode", "_objectid_value", "_userid_value", "changedata"}),
+					// To audit another table: add it to this filter and to the label below, add a branch to the Audit Record query, and turn on auditing for it in Altus.
+					Audited = Table.SelectRows(Selected, each [objecttypecode] = "sensei_project" or [objecttypecode] = "sensei_risk" or [objecttypecode] = "sensei_issue"),
+				
+					// changedata looks like {"changedAttributes":[{"logicalName":"x","oldValue":"a","newValue":"b"}]}. One output row per changed field.
+					ParseChanges = (changedata as nullable text) as list =>
+						let
+							Parsed = try Json.Document(changedata) otherwise null,
+							Attrs = try (if Parsed is record and Record.HasFields(Parsed, "changedAttributes") then Parsed[changedAttributes] else {}) otherwise {},
+							AsText = (value as any) as nullable text => try Text.From(value) otherwise null,
+							Rows = if List.IsEmpty(Attrs)
+								then {[Field = null, OldValue = null, NewValue = null]}
+								else List.Transform(Attrs, each [
+									Field = try Text.From(Record.Field(_, "logicalName")) otherwise null,
+									OldValue = AsText(Record.FieldOrDefault(_, "oldValue", null)),
+									NewValue = AsText(Record.FieldOrDefault(_, "newValue", null))
+								])
+						in
+							Rows,
+					WithChanges = Table.AddColumn(Audited, "Changes", each ParseChanges([changedata]), type list),
+					Expanded = Table.ExpandListColumn(Table.RemoveColumns(WithChanges, {"changedata"}), "Changes"),
+					Fields = Table.ExpandRecordColumn(Expanded, "Changes", {"Field", "OldValue", "NewValue"}, {"Field", "Old Value", "New Value"}),
+					NotNoise = Table.SelectRows(Fields, each [Field] = null or not List.Contains(#"Audit Noise Fields", [Field])),
+				
+					Shaped = Table.AddColumn(NotNoise, "Shape", each [
+						ChangedOn = DateTimeZone.RemoveZone(DateTimeZone.ToUtc([createdon])),
+						RecordType = if [objecttypecode] = "sensei_project" then "Project" else if [objecttypecode] = "sensei_risk" then "Risk" else "Issue"
+					]),
+					Final = Table.FromRecords(
+						Table.TransformRows(Shaped, each [
+							#"Audit Id" = Text.Lower(Text.From([auditid])),
+							#"Transaction Id" = Text.Lower(Text.From([transactionid])),
+							#"Changed On" = [Shape][ChangedOn],
+							#"Changed Date" = DateTime.Date([Shape][ChangedOn]),
+							#"Changed Month" = Date.ToText(DateTime.Date([Shape][ChangedOn]), [Format = "yyyy-MM", Culture = "en-US"]),
+							#"Record Type" = [Shape][RecordType],
+							#"Record Id" = Text.Lower(Text.From([_objectid_value])),
+							#"Action Id" = [action],
+							Field = [Field],
+							#"Old Value" = [Old Value],
+							#"New Value" = [New Value],
+							#"User Id" = Text.Lower(Text.From([_userid_value]))
+						]),
+						type table [#"Audit Id" = text, #"Transaction Id" = text, #"Changed On" = datetime, #"Changed Date" = date, #"Changed Month" = text,
+									#"Record Type" = text, #"Record Id" = text, #"Action Id" = Int64.Type, Field = text,
+									#"Old Value" = text, #"New Value" = text, #"User Id" = text]
+					),
+					Typed = Table.TransformColumnTypes(Final, {{"Changed Date", type datetime}})
+				in
+					Typed
+				```
+
+	annotation PBI_ResultType = Table

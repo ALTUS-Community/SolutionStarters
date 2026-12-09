@@ -13,7 +13,7 @@ as well as AI agents.
 
 | Folder | Contents |
 |---|---|
-| `Standard Reports/Data Models` | Three semantic models in TMDL: **Altus Portfolio Model**, **Altus Resource Model**, **Altus Strategy Model** |
+| `Standard Reports/Data Models` | Five semantic models in TMDL: **Altus Portfolio Model**, **Altus Resource Model**, **Altus Strategy Model**, **Altus Hygiene Model**, **Altus Audit Model** |
 | `Standard Reports/Reports` | Thin reports bound to those models (see below) |
 | `Paginated Reports` | The Project, Program and Portfolio Status Reports (`.rdl`), each with the queries of its datasets as `.sql` files |
 | `scripts` | Deployment and maintenance scripts (PowerShell 7) |
@@ -31,6 +31,8 @@ Every model and report is named `Altus <Name>`, and the folder, `.pbip` and item
 | Altus Project Governance | Portfolio | PBIR |
 | Altus Resources Report | Resource | PBIR |
 | Altus Strategy Report | Strategy | PBIR |
+| Altus Hygiene Report | Hygiene | PBIR |
+| Altus Audit Report | Audit | PBIR |
 | Altus Work | Portfolio | legacy `report.json` |
 | Altus Portfolio Intake | Resource | legacy `report.json` |
 | Altus Portfolio Innovation | Portfolio | legacy `report.json` |

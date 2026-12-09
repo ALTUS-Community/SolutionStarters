@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Altus Hygiene Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "91c6abda-8dac-4729-8f86-661a2ef9c69e"
+  }
+}
