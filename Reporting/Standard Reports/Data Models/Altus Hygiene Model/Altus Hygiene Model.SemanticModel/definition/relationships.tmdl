@@ -1,0 +1,11 @@
+relationship 49732501-45ba-4421-85d5-bfd6d336dc61
+	fromColumn: 'Inactive Resource Project'.'Resource Id'
+	toColumn: 'Inactive Resource'.'Resource Id'
+
+relationship 7ee0c6d4-3911-4cdb-96ec-d82edecc4d68
+	fromColumn: 'Inactive Resource Task'.'Resource Id'
+	toColumn: 'Inactive Resource'.'Resource Id'
+
+relationship 7cd02169-08f5-4ff3-a108-d2a9c1644d28
+	fromColumn: 'Inactive Resource Request'.'Resource Id'
+	toColumn: 'Inactive Resource'.'Resource Id'

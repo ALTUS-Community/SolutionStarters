@@ -1,0 +1,25 @@
+table Workspace
+	lineageTag: 1d30d346-d653-4aef-8361-d0fd4ecd7107
+
+	column Id
+		dataType: string
+		lineageTag: 5bb1e8a2-6136-4038-887b-450d940eab37
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Workspace = m
+		mode: import
+		source =
+				let
+				    Source = WorkspaceId,
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Id"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

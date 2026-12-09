@@ -1,0 +1,451 @@
+table Ideas
+	lineageTag: 6c4821fc-97c2-488c-b1d7-90eddadd0084
+
+	column 'Idea Id'
+		dataType: string
+		lineageTag: c12b53a8-b87a-4ae7-958c-24fd270ad782
+		summarizeBy: none
+		sourceColumn: Idea Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: dd91f34d-dc13-4e03-a539-ccbe04b554be
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		isHidden
+		lineageTag: 258eebe4-b2cc-40d6-9f55-fcf79156e501
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: a368900d-04fb-4037-9f71-9a9ca3304bf3
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		isHidden
+		lineageTag: e32da6f3-567d-4306-9a93-9cf9fc58cb7f
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 4c92a8e9-64e7-4153-877a-b1352c5150a6
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 32b091c9-3de2-4c1d-9e2a-938ff7b2f26e
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		isHidden
+		lineageTag: 692a6a64-bbdb-433b-a5f6-20ce0de6160c
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: 6aa9f1b8-fb56-4318-9d6f-b26652adbb3c
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		lineageTag: 06250904-5198-47ed-b356-28ac2dd43ea7
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		isHidden
+		lineageTag: 6f863966-3516-42a8-8491-10b102bcbfca
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		isHidden
+		lineageTag: d1eedcf2-d412-4a74-afc6-f8ec9f1e6a6f
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 5a315a95-5915-4b32-8629-28ad9f9410a9
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: b7221506-f029-4e3c-903b-589af9111deb
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ideas Status'
+		dataType: string
+		lineageTag: 51e140d7-3db1-4274-996c-bba41bcee7dc
+		summarizeBy: none
+		sourceColumn: Ideas Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Idea Name'
+		dataType: string
+		lineageTag: 2eb29518-190a-4f51-b684-8d756ddcb8d3
+		summarizeBy: none
+		sourceColumn: Idea Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Process Id'
+		dataType: string
+		lineageTag: 83d360c1-bb1d-4054-bf1c-8c5186bf7852
+		summarizeBy: none
+		sourceColumn: Process Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contributors Invited'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 930156ac-91e7-46a2-bb79-c453e176ba10
+		summarizeBy: none
+		sourceColumn: Contributors Invited
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contributors Invited Name'
+		dataType: string
+		lineageTag: 37c80ee3-5860-4299-838d-cd1f0140569d
+		summarizeBy: none
+		sourceColumn: Contributors Invited Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Create Proposal'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7653ff49-4a4e-40c5-8e22-7022a55571fb
+		summarizeBy: none
+		sourceColumn: Create Proposal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Create Proposal Name'
+		dataType: string
+		lineageTag: 1781738a-349f-4e2b-a42c-f250898e0af7
+		summarizeBy: none
+		sourceColumn: Create Proposal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: int64
+		formatString: 0
+		lineageTag: e63227fa-41e7-40ae-b1fe-5f00981ff9f9
+		summarizeBy: sum
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: 4e8540db-8c06-4bef-8080-fda7d51a4a87
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 59fc4204-0ca8-4006-9504-9639dc214afc
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: c18f3603-b013-4f08-a13b-a327e4d28895
+		summarizeBy: sum
+		sourceColumn: Effort Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Cost'
+		dataType: double
+		lineageTag: 27516ced-8450-42ed-886a-7f14a88ad572
+		summarizeBy: sum
+		sourceColumn: Estimated Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Idea Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f488d05-d1ee-402e-8fd0-cb2a1827ebce
+		summarizeBy: sum
+		sourceColumn: Idea Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impact Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: f08ecbaf-8319-4943-8056-0f392192c819
+		summarizeBy: sum
+		sourceColumn: Impact Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b49053-ada6-4009-8e89-318fa9dbb70d
+		summarizeBy: sum
+		sourceColumn: Investment Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category Name'
+		dataType: string
+		lineageTag: e6533067-371b-4085-a243-f0046c9ac9b7
+		summarizeBy: none
+		sourceColumn: Investment Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Votes'
+		dataType: int64
+		formatString: 0
+		lineageTag: 775ae55f-7304-42ab-b1d1-d5637fc9ac8a
+		summarizeBy: sum
+		sourceColumn: Number of Votes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Challenge Id'
+		dataType: string
+		lineageTag: b24960f1-2933-4e6b-9753-443ec79e38c3
+		summarizeBy: none
+		sourceColumn: Related Challenge Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Completed'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0c328b60-84a3-4445-b81c-e293e27077d5
+		summarizeBy: none
+		sourceColumn: Review Completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Completed Name'
+		dataType: string
+		lineageTag: e3089944-4853-48b5-a294-32663bba02c2
+		summarizeBy: none
+		sourceColumn: Review Completed Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: e238a4ec-1c52-498f-bf97-07f04fa1dc1a
+		summarizeBy: sum
+		sourceColumn: Risk Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submit for Review'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d6a3f375-900a-4969-8458-0fd074fbbc1f
+		summarizeBy: none
+		sourceColumn: Submit for Review
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submit for Review Name'
+		dataType: string
+		lineageTag: 634c7b27-d9f8-4909-86b7-72a4d6f68c80
+		summarizeBy: none
+		sourceColumn: Submit for Review Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: int64
+		formatString: 0
+		lineageTag: fb346385-5b54-4fe6-90ec-330d5c4e0938
+		summarizeBy: sum
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type Name'
+		dataType: string
+		lineageTag: 9a20a828-03e8-487e-a347-5ce3004c2642
+		summarizeBy: none
+		sourceColumn: Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Challenge Name'
+		dataType: string
+		lineageTag: 8016629d-2900-4e57-b625-b1b2f3e53720
+		summarizeBy: none
+		sourceColumn: Related Challenge Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ideas = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						sensei_ideaid AS [Idea Id],
+						createdon AS [Created On],
+						createdby AS [createdbyid],
+						modifiedon AS [Modified On],
+						modifiedby AS [modifiedbyid],
+						createdbyname AS [Created By Name],
+						modifiedbyname AS [Modified By Name],
+						ownerid AS [Owner Id],
+						owneridname AS [Owner Name],
+						owningbusinessunit AS [owningbusinessunitid],
+						owninguser AS [owninguserid],
+						owningteam AS [owningteamid],
+						owningbusinessunitname AS [Owning Business Unit Name],
+						statuscode AS [Status Code],
+						statuscodename AS [Ideas Status],
+						sensei_name AS [Idea Name],
+						processid AS [Process Id],
+						sensei_contributorsinvited AS [Contributors Invited],
+						sensei_contributorsinvitedname AS [Contributors Invited Name],
+						sensei_createproposal AS [Create Proposal],
+						sensei_createproposalname AS [Create Proposal Name],
+						sensei_department AS [Department],
+						sensei_departmentname AS [Department Name],
+						sensei_description AS [Description],
+						sensei_effortscore AS [Effort Score],
+						sensei_estimatedcost AS [Estimated Cost],
+						sensei_ideascore AS [Idea Score],
+						sensei_impactscore AS [Impact Score],
+						sensei_investmentcategory AS [Investment Category],
+						sensei_investmentcategoryname AS [Investment Category Name],
+						sensei_numberofvotes AS [Number of Votes],
+						sensei_relatedchallenge AS [Related Challenge Id],
+						sensei_reviewcompleted AS [Review Completed],
+						sensei_reviewcompletedname AS [Review Completed Name],
+						sensei_riskscore AS [Risk Score],
+						sensei_submitforreview AS [Submit for Review],
+						sensei_submitforreviewname AS [Submit for Review Name],
+						sensei_type AS [Type],
+						sensei_typename AS [Type Name],
+						sensei_relatedchallengename AS [Related Challenge Name]
+				  FROM  dbo.sensei_idea
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,693 @@
+table Benefits
+	lineageTag: e12303d2-804a-47d8-973a-fdb7780b5024
+
+	column 'Benefit Id'
+		dataType: string
+		lineageTag: 9f13f1fd-5c0e-4ea4-962b-da0472f66b36
+		summarizeBy: none
+		sourceColumn: Benefit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 9a36052d-ab70-49f9-bf2f-1e68991d6ff5
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		isHidden
+		lineageTag: 709df8fe-5367-4150-b5c8-627e1057f0d5
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: a0b1c3e2-256c-4082-a084-2719fa5a7cd6
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		isHidden
+		lineageTag: f2887035-0374-49a2-8f3a-14ad793b25eb
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 0d9241ce-e1cf-4d3b-8ca1-8e1ae06db72a
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: aab00d93-6e5f-4150-9a8d-5f338ddf6a5a
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		isHidden
+		lineageTag: bc7c3573-6e70-4b26-8e56-b8e378ba0b36
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: 293ebffd-7ccc-4d2a-9d18-2400bdb9dd04
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		isHidden
+		lineageTag: 4d3a185b-49c2-48d2-a2c0-dec56fb66720
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		isHidden
+		lineageTag: 741f4ecc-f990-46c3-9f85-ae68d2639fa4
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		isHidden
+		lineageTag: 56a5b510-eb53-4bd4-b980-48d7ca421fa9
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: bb2dfeb8-a3e3-44df-accb-8c2829f413ec
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: e3605cc0-1876-4c71-8dcb-6e965fc5f344
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefits Status'
+		dataType: string
+		lineageTag: ebddee09-9035-4ed2-898a-b75d59504a24
+		summarizeBy: none
+		sourceColumn: Benefits Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Name'
+		dataType: string
+		lineageTag: ce440303-ad05-49d1-9ed7-6e75038c7f35
+		summarizeBy: none
+		sourceColumn: Benefit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Process Id'
+		dataType: string
+		lineageTag: 590a896f-d8de-484c-bb90-e42a3b185746
+		summarizeBy: none
+		sourceColumn: Process Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefit Goal Value'
+		dataType: double
+		lineageTag: 214b67d0-de6f-41eb-8078-87519887691d
+		summarizeBy: sum
+		sourceColumn: Benefit Goal Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Category Value'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3537cea8-a43c-405b-ac9f-1fbd2104d1b0
+		summarizeBy: sum
+		sourceColumn: Category Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 293293d1-b11d-4ae9-aa71-8caf0438a36a
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cumulative Measure'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a672f9db-c3b6-4bbf-b0e1-3ee3b84fbf7e
+		summarizeBy: none
+		sourceColumn: Cumulative Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cumulative Measure Name'
+		dataType: string
+		lineageTag: 9e4f2fb7-d3ee-4cd5-b281-2b12dfbb3436
+		summarizeBy: none
+		sourceColumn: Cumulative Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e415c60-0b6a-4c72-af46-61dc6f4fe0be
+		summarizeBy: sum
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: fe583695-972d-4d13-a23c-774ee4cb915d
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: da7adfe6-bb85-4a57-bd73-dabd55556387
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: addb8a33-9049-4150-a5d5-901bb4324c1f
+		summarizeBy: none
+		sourceColumn: Direct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Direct Name'
+		dataType: string
+		lineageTag: 3075cf4b-e3dc-40d3-ab6c-a122aec1b3ea
+		summarizeBy: none
+		sourceColumn: Direct Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Benefit'
+		dataType: int64
+		formatString: 0
+		lineageTag: f183ee1f-1446-41ac-924d-10a5723200a1
+		summarizeBy: sum
+		sourceColumn: Financial Benefit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Benefit Name'
+		dataType: string
+		lineageTag: 1384fafa-5a82-409c-ad16-b54a2620bdf5
+		summarizeBy: none
+		sourceColumn: Financial Benefit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: f6eb57ef-8fe1-425f-9f7e-27dc6b583c58
+		summarizeBy: none
+		sourceColumn: Finish Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Investment Category'
+		dataType: int64
+		formatString: 0
+		lineageTag: a4717447-679f-45a3-9911-4847c7e5981f
+		summarizeBy: sum
+		sourceColumn: Investment Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category Name'
+		dataType: string
+		lineageTag: 14c5c770-29a6-47ae-b05e-787696cfcd69
+		summarizeBy: none
+		sourceColumn: Investment Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: int64
+		formatString: 0
+		lineageTag: d6745c47-9bd8-411c-b660-5606982922a5
+		summarizeBy: sum
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: f67954f7-4ca5-41e4-ad3a-34b94264b0d8
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objective Assumptions'
+		dataType: string
+		lineageTag: f00a96c2-35bd-4326-9f36-8ca819059848
+		summarizeBy: none
+		sourceColumn: Objective Assumptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objective Dependencies'
+		dataType: string
+		lineageTag: 831dd597-6791-4651-8a0b-f0afffccd42d
+		summarizeBy: none
+		sourceColumn: Objective Dependencies
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objective Goal'
+		dataType: string
+		lineageTag: f46fd3c0-19c6-485e-9dd0-6d6716dbcb63
+		summarizeBy: none
+		sourceColumn: Objective Goal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objective Timeline'
+		dataType: string
+		lineageTag: 6258c0ac-189e-4f24-9239-66a72b8ad197
+		summarizeBy: none
+		sourceColumn: Objective Timeline
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		isHidden
+		lineageTag: 1528b66c-1ded-4a72-84d2-49d131c28d91
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		isHidden
+		lineageTag: 39e7aef0-8cb7-43c2-946f-1b4c1b6e76ea
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		lineageTag: b782c5ba-b12a-4bab-b726-98224f8231bc
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Realised Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f08a5fb6-e717-451c-8b64-66fbaf779dcb
+		summarizeBy: none
+		sourceColumn: Realised Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scale
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e080c42-bfac-43ba-b57e-afc30d4a0ae7
+		summarizeBy: sum
+		sourceColumn: Scale
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scale Name'
+		dataType: string
+		lineageTag: addf9780-32e8-46d8-9822-7e58e6f0aa30
+		summarizeBy: none
+		sourceColumn: Scale Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sponsor Id'
+		dataType: string
+		lineageTag: 571fa6f6-d5f2-4427-b5e4-19bf05523f15
+		summarizeBy: none
+		sourceColumn: Sponsor Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 9eda9621-e53d-4f25-ad42-b59f1eb111c5
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Strategic Goal'
+		dataType: string
+		lineageTag: 7ad5274c-5d58-4446-8321-16fc9044fa63
+		summarizeBy: none
+		sourceColumn: Strategic Goal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme'
+		dataType: string
+		lineageTag: 35fd6b90-717d-4248-a11f-75db33ca6d4f
+		summarizeBy: none
+		sourceColumn: Strategic Theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tangible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 988c96fd-7c42-40e7-a704-9b7248e5504d
+		summarizeBy: none
+		sourceColumn: Tangible
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tangible Name'
+		dataType: string
+		lineageTag: 228a3544-d31c-465d-b107-eb3b6a880b88
+		summarizeBy: none
+		sourceColumn: Tangible Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timeline
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ba1ba29a-2902-48bf-b284-f3ab869181fd
+		summarizeBy: none
+		sourceColumn: Timeline
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timeline Name'
+		dataType: string
+		lineageTag: 2f5f5380-7681-4ffb-b213-9d300ea73f6c
+		summarizeBy: none
+		sourceColumn: Timeline Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 64201ba2-06b0-4225-9f11-293b580f6677
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type Name'
+		dataType: string
+		lineageTag: 934c03c7-f9cb-46da-8553-c46c0a90ed56
+		summarizeBy: none
+		sourceColumn: Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit of Measure'
+		dataType: int64
+		formatString: 0
+		lineageTag: eaf0c035-d3bd-43d5-9141-4a8a02e06b04
+		summarizeBy: sum
+		sourceColumn: Unit of Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit of Measure Name'
+		dataType: string
+		lineageTag: d3922acc-97df-4e6c-a32e-353fb323e3bb
+		summarizeBy: none
+		sourceColumn: Unit of Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Update Interval'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b97d6cd-2e12-4129-94f1-8f3b43898b46
+		summarizeBy: sum
+		sourceColumn: Update Interval
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Update Interval Name'
+		dataType: string
+		lineageTag: 5de820c4-0ba0-4362-9125-d81f98931f9c
+		summarizeBy: none
+		sourceColumn: Update Interval Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 72d43cc5-00bc-410b-b1fa-1ec89642eaeb
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: f14a4095-7f56-40de-93de-2ded144d1c1d
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sponsor Name'
+		dataType: string
+		lineageTag: b8129b45-0cd8-4932-a744-4aa9b7974d23
+		summarizeBy: none
+		sourceColumn: Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name'
+		dataType: string
+		lineageTag: fa5bf14e-614b-459e-9a2f-858fd51b53d7
+		summarizeBy: none
+		sourceColumn: Strategic Goal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme Name'
+		dataType: string
+		lineageTag: c8291923-8483-4a2f-be9d-387baa154c29
+		summarizeBy: none
+		sourceColumn: Strategic Theme Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 7a4d24a3-30b0-48bb-9597-f1f248cab5b0
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Benefits = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						benefit.sensei_benefitid AS [Benefit Id],
+						benefit.createdon AS [Created On],
+						benefit.createdby AS [createdbyid],
+						benefit.modifiedon AS [Modified On],
+						benefit.modifiedby AS [modifiedbyid],
+						benefit.createdbyname AS [Created By Name],
+						benefit.modifiedbyname AS [Modified By Name],
+						benefit.ownerid AS [Owner Id],
+						benefit.owneridname AS [Owner Name],
+						benefit.owningbusinessunit AS [owningbusinessunitid],
+						benefit.owninguser AS [owninguserid],
+						benefit.owningteam AS [owningteamid],
+						benefit.owningbusinessunitname AS [Owning Business Unit Name],
+						benefit.statuscode AS [Status Code],
+						benefit.statuscodename AS [Benefits Status],
+						benefit.sensei_name AS [Benefit Name],
+						benefit.processid AS [Process Id],
+						benefit.sensei_benefitgoalvalue AS [Benefit Goal Value],
+						benefit.sensei_category AS [Category Value],
+						benefit.sensei_categoryname AS [Category Name],
+						benefit.sensei_cumulativemeasure AS [Cumulative Measure],
+						benefit.sensei_cumulativemeasurename AS [Cumulative Measure Name],
+						benefit.sensei_department AS [Department],
+						benefit.sensei_departmentname AS [Department Name],
+						benefit.sensei_description AS [Description],
+						benefit.sensei_direct AS [Direct],
+						benefit.sensei_directname AS [Direct Name],
+						benefit.sensei_financialbenefit AS [Financial Benefit],
+						benefit.sensei_financialbenefitname AS [Financial Benefit Name],
+						benefit.sensei_finish AS [Finish Date],
+						benefit.sensei_investmentcategory AS [Investment Category],
+						benefit.sensei_investmentcategoryname AS [Investment Category Name],
+						benefit.sensei_location AS [Location],
+						benefit.sensei_locationname AS [Location Name],
+						benefit.sensei_objectiveassumptions AS [Objective Assumptions],
+						benefit.sensei_objectivedependencies AS [Objective Dependencies],
+						benefit.sensei_objectivegoal AS [Objective Goal],
+						benefit.sensei_objectivetimeline AS [Objective Timeline],
+						benefit.sensei_portfolio AS [Portfolio Id],
+						benefit.sensei_program AS [Program Id],
+						benefit.sensei_project AS [Project Id],
+						benefit.sensei_realiseddate AS [Realised Date],
+						benefit.sensei_scale AS [Scale],
+						benefit.sensei_scalename AS [Scale Name],
+						benefit.sensei_sponsor AS [Sponsor Id],
+						benefit.sensei_start AS [Start Date],
+						benefit.sensei_strategicgoal AS [Strategic Goal],
+						benefit.sensei_strategictheme AS [Strategic Theme],
+						benefit.sensei_tangible AS [Tangible],
+						benefit.sensei_tangiblename AS [Tangible Name],
+						benefit.sensei_timeline AS [Timeline],
+						benefit.sensei_timelinename AS [Timeline Name],
+						benefit.sensei_type AS [Type],
+						benefit.sensei_typename AS [Type Name],
+						benefit.sensei_unitofmeasure AS [Unit of Measure],
+						benefit.sensei_unitofmeasurename AS [Unit of Measure Name],
+						benefit.sensei_updateinterval AS [Update Interval],
+						benefit.sensei_updateintervalname AS [Update Interval Name],
+						benefit.sensei_portfolioname AS [Portfolio Name],
+						benefit.sensei_projectname AS [Project Name],
+						benefit.sensei_sponsorname AS [Sponsor Name],
+						benefit.sensei_strategicgoalname AS [Strategic Goal Name],
+						benefit.sensei_strategicthemename AS [Strategic Theme Name],
+						benefit.sensei_programname AS [Program Name]
+				  FROM  dbo.sensei_benefit AS benefit
+				
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

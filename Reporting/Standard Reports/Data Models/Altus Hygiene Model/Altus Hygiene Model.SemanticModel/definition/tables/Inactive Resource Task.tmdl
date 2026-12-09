@@ -1,0 +1,107 @@
+table 'Inactive Resource Task'
+
+	column 'Task Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Task Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Percent Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Start'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Task Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Finish'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Task Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Task URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inactive Resource Task' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT
+							t.sensei_taskid AS [Task Id],
+							r.sensei_bookableresourceid AS [Resource Id],
+							t.sensei_name AS [Task Name],
+							t.sensei_projectname AS [Project Name],
+							r.sensei_name AS [Resource Name],
+							t.sensei_percentcomplete AS [Percent Complete],
+							t.sensei_taskstart AS [Task Start],
+							t.sensei_taskfinish AS [Task Finish]
+						FROM dbo.sensei_resourceassignment AS ra
+						INNER JOIN dbo.sensei_bookableresource AS r
+								ON r.sensei_bookableresourceid = ra.sensei_resource
+							   AND r.statuscode = 2                   -- Inactive
+							   AND r.sensei_resourcetype = 955000001  -- Named
+						INNER JOIN dbo.sensei_task AS t
+								ON t.sensei_taskid = ra.sensei_task
+						INNER JOIN dbo.sensei_project AS p
+								ON p.sensei_projectid = t.sensei_project
+						WHERE p.statuscode IN (1, 955000002)          -- Active, On Hold
+						  AND t.sensei_percentcomplete < 100
+						  AND t.sensei_taskfinish >= GETDATE()
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Task Id", type text}, {"Resource Id", type text}, {"Task Name", type text}, {"Project Name", type text}, {"Resource Name", type text}, {"Percent Complete", type number}, {"Task Start", type datetime}, {"Task Finish", type datetime}}),
+					WithUrl = Table.AddColumn(Typed, "Task URL", each #"Record URL"("sensei_task", [Task Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table

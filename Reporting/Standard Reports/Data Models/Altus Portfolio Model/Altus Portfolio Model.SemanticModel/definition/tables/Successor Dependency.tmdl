@@ -1,0 +1,160 @@
+table 'Successor Dependency'
+	lineageTag: e091bd2b-ef76-4c5e-b936-fd4b92b1bff8
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 94f17fec-36ce-4261-a362-87724868de5d
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project id'
+		dataType: string
+		isHidden
+		lineageTag: aaf40349-20f2-4a5d-96e8-91daf6449c17
+		summarizeBy: none
+		sourceColumn: Project id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dependency Id'
+		dataType: string
+		lineageTag: 3f1b5456-4a2b-4519-80a6-7bcdbfbabf02
+		summarizeBy: none
+		sourceColumn: Dependency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dependency Type'
+		dataType: string
+		lineageTag: adc6e69b-c305-4ba0-809d-217ba720db55
+		summarizeBy: none
+		sourceColumn: Dependency Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Successor id'
+		dataType: string
+		isHidden
+		lineageTag: 5ad5cb76-37de-4b6d-8a9f-f20877603b68
+		summarizeBy: none
+		sourceColumn: Successor id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Successor Name'
+		dataType: string
+		lineageTag: 2f1a95e9-b102-4cd2-b05a-c28dde335ffc
+		summarizeBy: none
+		sourceColumn: Successor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Successor Type'
+		dataType: string
+		lineageTag: aaa3dd5c-86ff-409d-8353-2e2e8d84183d
+		summarizeBy: none
+		sourceColumn: Successor Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dependency Status'
+		dataType: string
+		lineageTag: 525470bb-8623-48c8-84a0-bed1e782ae0c
+		summarizeBy: none
+		sourceColumn: Dependency Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 362e4203-a048-4aeb-ba38-83f28be17130
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 5343cb5b-4e63-4d25-9a56-ecd2b0db36e4
+		summarizeBy: none
+		sourceColumn: Finish Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Initiative Id'
+		dataType: string
+		isHidden
+		lineageTag: 0cca3a6b-81af-4b8d-807b-6ea7ecd686b5
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Successor Dependency' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				  
+				--successor
+				select d.sensei_predecessorname as [Project Name],
+				       p.sensei_projectid as [Project id],
+				       d.sensei_id as [Dependency Id],
+				       d.sensei_dependencytypename as [Dependency Type],
+				       d.sensei_successor as [Successor id],
+					   d.sensei_successorname as [Successor Name],
+					   d.sensei_successortypename as [Successor Type],
+					   d.statuscodename as [Dependency Status],
+					   p.sensei_projectstart as [Start Date],
+					   p.sensei_projectfinish as [Finish Date],
+					   i.sensei_initiativeid as [Initiative Id]
+				  from sensei_dependency d 
+				       left outer join sensei_initiative i on d.sensei_successor = i.sensei_initiativeid
+					   left outer join sensei_project p on i.sensei_project = p.sensei_projectid
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

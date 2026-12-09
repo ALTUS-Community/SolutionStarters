@@ -1,0 +1,404 @@
+table Scenario
+
+	column 'Scenario Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: sensei_scenarioid
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: createdon
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statecodename
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: statecodename
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscodename
+		dataType: string
+		summarizeBy: none
+		sourceColumn: statuscodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scenario Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sensei_name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		summarizeBy: sum
+		sourceColumn: sensei_budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	column transactioncurrencyid
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: transactioncurrencyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transactioncurrencyidname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: exchangerate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget (Base)'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		summarizeBy: sum
+		sourceColumn: sensei_budget_base
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	column 'Initiative Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Initiative Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entity Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Entity Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'In or Out'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: In or Out
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Finish Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Horizon Forecast'
+		dataType: int64
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		summarizeBy: sum
+		sourceColumn: Horizon Forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	column 'Simulated Start Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Simulated Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Simulated Finish Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		summarizeBy: none
+		sourceColumn: Simulated Finish Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'In Forecast'
+		dataType: int64
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		summarizeBy: sum
+		sourceColumn: In Forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	column 'Out Forecast'
+		dataType: int64
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		summarizeBy: sum
+		sourceColumn: Out Forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	column sensei_optimisationplan
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: sensei_optimisationplan
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Optimisation Plan'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sensei_optimisationplanname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Initiative Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Initiative Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scenario = m
+		mode: import
+		source =
+				let
+				    // Connect to Dataverse using parameter
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				
+				    // Load Scenario table
+				    dbo_sensei_scenario = Dataverse{[Schema="dbo",Item="sensei_scenario"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(dbo_sensei_scenario,{
+				        "sensei_scenarioid", "createdon", "modifiedon", "createdbyname", "modifiedbyname",
+				        "owneridname", "owningbusinessunitname", "statecodename", "statuscodename", "sensei_name",
+				        "sensei_budget", "transactioncurrencyid", "transactioncurrencyidname", "exchangerate",
+				        "sensei_budget_base", "sensei_json", "sensei_optimisationplan", "sensei_optimisationplanname"
+				    }),
+				
+				    // Parse and expand JSON
+				    #"Parsed JSON" = Table.TransformColumns(#"Removed Other Columns",{{"sensei_json", Json.Document}}),
+				    #"Expanded sensei_json" = Table.ExpandRecordColumn(#"Parsed JSON", "sensei_json", {
+				        "fieldMappings", "optimisationPlanInitiatives", "inForecast", "outForecast"
+				    }, {
+				        "sensei_json.fieldMappings", "sensei_json.optimisationPlanInitiatives", "sensei_json.inForecast", "sensei_json.outForecast"
+				    }),
+				    #"Expanded sensei_json.fieldMappings" = Table.ExpandListColumn(#"Expanded sensei_json", "sensei_json.fieldMappings"),
+				    #"Expanded sensei_json.optimisationPlanInitiatives" = Table.ExpandListColumn(#"Expanded sensei_json.fieldMappings", "sensei_json.optimisationPlanInitiatives"),
+				    #"Expanded sensei_json.optimisationPlanInitiatives1" = Table.ExpandRecordColumn(#"Expanded sensei_json.optimisationPlanInitiatives", "sensei_json.optimisationPlanInitiatives", {
+				        "l", "e", "i", "r", "I", "s", "f", "hf", "ir", "ss", "sf"
+				    }, {
+				        "sensei_json.optimisationPlanInitiatives.l", "sensei_json.optimisationPlanInitiatives.e", "sensei_json.optimisationPlanInitiatives.i.1",
+				        "sensei_json.optimisationPlanInitiatives.r", "sensei_json.optimisationPlanInitiatives.I", "sensei_json.optimisationPlanInitiatives.s",
+				        "sensei_json.optimisationPlanInitiatives.f", "sensei_json.optimisationPlanInitiatives.hf", "sensei_json.optimisationPlanInitiatives.ir",
+				        "sensei_json.optimisationPlanInitiatives.ss", "sensei_json.optimisationPlanInitiatives.sf"
+				    }),
+				
+				    // Cleanup columns and rename
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded sensei_json.optimisationPlanInitiatives1",{"sensei_json.fieldMappings"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{
+				        {"sensei_json.optimisationPlanInitiatives.e", "Entity Id"},
+				        {"sensei_json.optimisationPlanInitiatives.i.1", "Initiative Id"},
+				        {"sensei_json.optimisationPlanInitiatives.r", "Rank"},
+				        {"sensei_json.optimisationPlanInitiatives.I", "In or Out"},
+				        {"sensei_json.optimisationPlanInitiatives.s", "Start Date"},
+				        {"sensei_json.optimisationPlanInitiatives.f", "Finish Date"},
+				        {"sensei_json.optimisationPlanInitiatives.hf", "Horizon Forecast"}
+				    }),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns",{"sensei_json.optimisationPlanInitiatives.ir"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns1",{
+				        {"sensei_json.optimisationPlanInitiatives.ss", "Simulated Start Date"},
+				        {"sensei_json.optimisationPlanInitiatives.sf", "Simulated Finish Date"},
+				        {"sensei_json.inForecast", "In Forecast"},
+				        {"sensei_json.outForecast", "Out Forecast"}
+				    }),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns1",{{"sensei_json.optimisationPlanInitiatives.l", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","sensei_","",Replacer.ReplaceText,{"sensei_json.optimisationPlanInitiatives.l"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Replaced Value",{{"sensei_json.optimisationPlanInitiatives.l", Text.Proper, type text}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Capitalized Each Word",{{"sensei_json.optimisationPlanInitiatives.l", "Initiative Type"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns2",null,"",Replacer.ReplaceValue,{
+				        "Initiative Type", "Entity Id", "Initiative Id", "Rank", "In or Out", "Start Date", "Finish Date",
+				        "Horizon Forecast", "Simulated Start Date", "Simulated Finish Date", "In Forecast", "Out Forecast"
+				    }),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value1",{{"Initiative Id", type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Changed Type1",{{"Initiative Id", Text.Upper, type text}}),
+				
+				    // Convert In or Out from true/false to text
+				    #"Converted In or Out" = Table.TransformColumns(#"Uppercased Text", {
+				        {"In or Out", each if _ = true then "In" else "Out", type text}
+				    }),
+				
+				    // Inline Initiatives logic
+				    InitiativesRaw = Dataverse{[Schema="dbo",Item="sensei_initiative"]}[Data],
+				    InitiativesSelected = Table.SelectColumns(InitiativesRaw, {"sensei_initiativeid", "sensei_name", "statuscodename"}),
+				    InitiativesRenamed = Table.RenameColumns(InitiativesSelected, {
+				        {"sensei_initiativeid", "Initiative ID"},
+				        {"sensei_name", "Initiative Name"},
+				        {"statuscodename", "Initiative Status"}
+				    }),
+				    InitiativesFormatted = Table.TransformColumns(InitiativesRenamed,{{"Initiative ID", Text.Upper, type text}}),
+				
+				    // Merge
+				    Merged = Table.NestedJoin(#"Converted In or Out", {"Initiative Id"}, InitiativesFormatted, {"Initiative ID"}, "Initiatives", JoinKind.LeftOuter),
+				    #"Expanded Initiatives" = Table.ExpandTableColumn(Merged, "Initiatives", {"Initiative Status", "Initiative Name"}, {"Initiative Status", "Initiative Name"}),
+				
+				    // Remove duplicates based on Scenario ID, Optimisation Plan ID, and Initiative ID
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded Initiatives", {"sensei_scenarioid", "sensei_optimisationplan", "Initiative Id"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Duplicates",{{"Simulated Start Date", type date}, {"Simulated Finish Date", type date}, {"Horizon Forecast", Int64.Type}, {"In Forecast", Int64.Type}, {"Out Forecast", Int64.Type}, {"Start Date", type date}, {"Finish Date", type date}, {"Rank", Int64.Type}}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type2", {"Start Date"})
+				
+				in
+				    #"Removed Errors"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

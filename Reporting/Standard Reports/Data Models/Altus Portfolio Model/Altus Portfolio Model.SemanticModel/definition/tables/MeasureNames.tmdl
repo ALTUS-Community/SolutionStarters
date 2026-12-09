@@ -1,0 +1,34 @@
+table MeasureNames
+	isHidden
+	lineageTag: 2ca89fa8-8e3b-477d-8136-750f654e3f52
+
+	column MeasureLabel
+		isHidden
+		lineageTag: b1c5191a-2cf4-43a0-9ab8-4192a30be357
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MeasureLabel]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasureNames = calculated
+		mode: import
+		source = ```
+				DATATABLE(
+				    "MeasureLabel", STRING,
+				    {
+				        {"Projects"},
+				        {"Deliverables"},
+				        {"Schedule"},
+				        {"Financials"},
+				        {"Work"},
+				        {"Issues"},
+				        {"Risks"},
+				        {"Change Requests"}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 384676e98cc443f3963c3d0451334504
+

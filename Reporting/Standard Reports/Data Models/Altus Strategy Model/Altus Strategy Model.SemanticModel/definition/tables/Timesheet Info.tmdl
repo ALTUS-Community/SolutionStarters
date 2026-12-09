@@ -1,0 +1,221 @@
+table 'Timesheet Info'
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Timesheet Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Period Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Period Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Status Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bookable Resource Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Bookable Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Time'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Project Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Non Project Time'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Non Project Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sell Rate'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Sell Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Rate'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Cost Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TimesheetStatus
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: TimesheetStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filter
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Timesheet Info' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				     SELECT * FROM (SELECT *,
+				                     case when sensei_projecttime = 0 and sensei_nonprojectime is null then 1 
+									      when sensei_nonprojectime = 0 and sensei_projecttime  is null then 1 
+										  else 0 
+								      end  as Filter 
+				
+				                 FROM (SELECT tsd.sensei_date,
+				                              UPPER(tsr.sensei_timesheet)sensei_timesheet,
+											  tsr.sensei_timesheetname,
+											  ts.sensei_timesheetperiodname,
+											  ts.sensei_timesheetstatusname,
+				                              isnull(isnull(tsr.sensei_project,tsr.sensei_nonprojecttime),pro.sensei_projectid) as sensei_project,
+				                              tsr.sensei_task,
+				                              ts.sensei_bookableresource,
+				                              CASE WHEN tsr.sensei_nonprojecttime IS NULL THEN tsd.sensei_hours
+				                                   ELSE NULL
+				                               END AS sensei_projecttime,
+				                              CASE WHEN tsr.sensei_nonprojecttime IS NOT NULL THEN tsd.sensei_hours
+				                                   ELSE NULL
+				                               END AS sensei_nonprojectime,
+											  rsr.sensei_sellrate AS sensei_sellrate,
+				                              rcr.sensei_costrate AS sensei_costrate,
+					                          cast(right(ts.sensei_timesheetstatus,1) as int) as TimesheetStatus
+				                        FROM  [dbo].[sensei_timesheetdata] tsd
+				                         	  INNER JOIN dbo.sensei_timesheetrow tsr ON tsd.sensei_timesheetrow = tsr.sensei_timesheetrowid
+				                      	      INNER JOIN dbo.sensei_timesheet ts ON tsr.sensei_timesheet = ts.sensei_timesheetid
+				   	       	                  LEFT JOIN (SELECT o.sensei_effectivedate,
+				                                                Dateadd(day, -1, offset.sensei_effectivedate) AS sensei_effectivedateoffset,
+				                                                o.sensei_bookableresource,
+				                                                o.sensei_sellrate
+				                                          FROM (SELECT DISTINCT a.sensei_effectivedate,
+				                                                                a.sensei_bookableresource,
+				                                                                a.sensei_rate AS sensei_sellrate,
+				                                                                Row_number () OVER (partition BY a.sensei_bookableresource ORDER BY a.sensei_effectivedate ) AS RN
+				                                                          FROM [dbo].[sensei_resourcesellrate] a
+															    ) o
+				                                          LEFT JOIN (SELECT a.sensei_effectivedate,
+				                                                            a.sensei_bookableresource,
+				                                                            a.sensei_sellrate,
+				                                                            a.RN - 1 AS RNoffset
+				                                                      FROM (SELECT DISTINCT a.sensei_effectivedate,
+				                                                                   a.sensei_bookableresource,
+				                                                                   a.sensei_rate AS sensei_sellrate,
+				                                                                   Row_number () OVER (partition BY a.sensei_bookableresource ORDER BY a.sensei_effectivedate ) AS RN
+				                                                             FROM  [dbo].[sensei_resourcesellrate] a) a
+				                                                            ) offset ON o.sensei_bookableresource = offset.sensei_bookableresource 
+													     AND o.RN = offset.RNoffset) rsr ON ts.sensei_bookableresource = rsr.sensei_bookableresource 
+														                                    AND tsd.sensei_date > = rsr.sensei_effectivedate
+				                                                                            AND tsd.sensei_date < = Isnull(rsr.sensei_effectivedateoffset,Dateadd(hour, 10, Getdate()))
+				                              LEFT JOIN (SELECT o.sensei_effectivedate,Dateadd(day, -1, offset.sensei_effectivedate) AS sensei_effectivedateoffset,
+				                                                o.sensei_bookableresource,
+				                                                o.sensei_costrate
+				                                          FROM  (SELECT DISTINCT Isnull(a.sensei_effectivedate,
+				                                                                 cast(-53690 as datetime)) AS sensei_effectivedate,
+				                                                                 a.sensei_bookableresource,
+				                                                                 a.sensei_rate AS sensei_costrate,
+				                                                                 Row_number () OVER (partition BY a.sensei_bookableresource ORDER BY a.sensei_effectivedate ) AS RN
+				                                                  FROM  [dbo].[sensei_resourcecostrate] a
+																 ) o
+				                                          LEFT JOIN (SELECT a.sensei_effectivedate,
+				                                                            a.sensei_bookableresource,
+				                                                            a.sensei_costrate,
+				                                                            a.RN - 1 AS RNoffset
+				                                                      FROM  (SELECT DISTINCT a.sensei_effectivedate,
+				                                                                             a.sensei_bookableresource,
+				                                                                             a.sensei_rate AS sensei_costrate,
+				                                                                             Row_number () OVER (partition BY a.sensei_bookableresource ORDER BY a.sensei_effectivedate ) AS RN
+				                                                              FROM  [dbo].[sensei_resourcecostrate] a
+																			 ) a
+				                                        ) offset ON o.sensei_bookableresource = offset.sensei_bookableresource
+				                                          AND o.RN = offset.RNoffset) rcr ON ts.sensei_bookableresource = rcr.sensei_bookableresource
+				                                                                         AND tsd.sensei_date > = rcr.sensei_effectivedate
+				                                                                         AND tsd.sensei_date < = Isnull(rcr.sensei_effectivedateoffset,Dateadd(hour, 10, Getdate())) 
+				                              LEFT JOIN ( SELECT pro.sensei_name, pro.sensei_projectid from dbo.sensei_project pro ) pro on tsr.sensei_project_name = pro.sensei_name
+				            --where  ts.sensei_bookableresource = 'B1626EB7-ED55-EB11-A812-000D3A5A78D3'    and ts.sensei_timesheetperiodname = 'FY 2024 - Week 3'   
+				
+								 ) z
+							  ) F
+				 WHERE F.Filter = 0
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"sensei_date", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"sensei_bookableresource", "Bookable Resource Id"}, {"sensei_costrate", "Cost Rate"}, {"sensei_date", "Date"}, {"sensei_nonprojectime", "Non Project Time"}, {"sensei_project", "Project Id"}, {"sensei_projecttime", "Project Time"}, {"sensei_sellrate", "Sell Rate"}, {"sensei_task", "Task Id"}, {"sensei_timesheet", "Timesheet Id"}, {"sensei_timesheetname", "Timesheet Name"}, {"sensei_timesheetperiodname", "Timesheet Period Name"}, {"sensei_timesheetstatusname", "Timesheet Status Name"}})
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

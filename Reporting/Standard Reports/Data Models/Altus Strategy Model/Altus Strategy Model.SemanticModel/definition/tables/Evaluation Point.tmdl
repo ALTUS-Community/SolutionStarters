@@ -1,0 +1,291 @@
+table 'Evaluation Point'
+	lineageTag: f2ae1c9e-022a-4685-8801-f225eab49332
+
+	column 'Evaluation Point ID'
+		dataType: string
+		lineageTag: 9ac54a18-91b3-4153-851c-5a57b380aea9
+		summarizeBy: none
+		sourceColumn: Evaluation Point ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 0a0581b8-85ed-4694-89de-116f88534a73
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		lineageTag: 71c1952d-1e8f-44ca-a86b-a22e79ae0c69
+		summarizeBy: none
+		sourceColumn: Created By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 5939b4fc-5b3a-4d05-acd9-43a2c3056ee1
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified By'
+		dataType: string
+		isHidden
+		lineageTag: 37c4006f-75d6-45f6-8afb-9a9780167dd1
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 4d0cc759-758f-4f45-98c0-24d60e22ddaa
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 6420a5aa-42e4-4df7-9da6-ce6770a74d22
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner ID'
+		dataType: string
+		isHidden
+		lineageTag: ed4700ad-d407-46f2-b8cf-28fb0098b517
+		summarizeBy: none
+		sourceColumn: Owner ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: 22b44a4a-d044-4d62-b6fb-458602c6c4c1
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		lineageTag: 7993a80b-3859-4487-9c73-b3b03fcb31f2
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		isHidden
+		lineageTag: fa79ae9b-5ba3-49cb-a0dc-07da4af40da0
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		isHidden
+		lineageTag: 779feaf3-c064-4aa2-b190-f51f4d9aa8e8
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		isHidden
+		lineageTag: 2de27b76-5bab-44a2-bc20-f2e8ca780ceb
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 99c29f09-17fd-4d72-ba43-dcb93cd89493
+		summarizeBy: count
+		sourceColumn: State Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code Name'
+		dataType: string
+		isHidden
+		lineageTag: 8a57880f-b051-4794-b1c8-b07d30d0785c
+		summarizeBy: none
+		sourceColumn: State Code Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0320c459-38e0-481a-8913-6a5a7d25be54
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Point Status'
+		dataType: string
+		lineageTag: ebc9cd4b-af4f-4182-ac61-6c78af80a27f
+		summarizeBy: none
+		sourceColumn: Evaluation Point Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Point Name'
+		dataType: string
+		lineageTag: 8b3b8a14-ff52-4a7a-babf-2f7189ac3570
+		summarizeBy: none
+		sourceColumn: Evaluation Point Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Id'
+		dataType: string
+		lineageTag: 75167e4c-da93-446c-a1a1-506d57868caa
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Points
+		dataType: int64
+		formatString: 0
+		lineageTag: 750862aa-0ba8-4461-b1a4-cabda6b3259c
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: double
+		lineageTag: 995fc631-4050-4ddb-b357-1af672b868a2
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statement
+		dataType: string
+		lineageTag: ccec948f-8780-446e-ab37-1f7c67d99b1c
+		summarizeBy: none
+		sourceColumn: Statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Name'
+		dataType: string
+		lineageTag: 706375d2-39b6-4502-bc4e-365677b79a7e
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Evaluation Point' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+				SELECT [sensei_evaluationpointid] AS [Evaluation Point ID],
+				       [createdon] AS [Created On],
+				       [createdby] AS [Created By],
+				       [modifiedon] AS [Modified On],
+				       [modifiedby] AS [Modified By],
+				       [createdbyname] AS [Created By Name],
+				       [modifiedbyname] AS [Modified By Name],
+				       [ownerid] AS [Owner ID],
+				       [owneridname] AS [Owner Name],
+				       [owningbusinessunit] AS [Owning Business Unit],
+				       [owninguser] AS [Owning User],
+				       [owningteam] AS [Owning Team],
+				       [owningbusinessunitname] AS [Owning Business Unit Name],
+				       [statecode] AS [State Code],
+				       [statecodename] AS [State Code Name],
+				       [statuscode] AS [Status Code],
+				       [statuscodename] AS [Status Code Name],
+				       [sensei_name] AS [Name],
+				       [sensei_evaluationcriteria] AS [Evaluation Criteria],
+				       [sensei_points] AS [Points],
+				       [sensei_sortorder] AS [Sort Order],
+				       [sensei_statement] AS [Statement],
+				       [sensei_evaluationcriterianame] AS [Evaluation Criteria Name]
+				FROM [dbo].[sensei_evaluationpoint]
+				
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Evaluation Criteria", "Evaluation Criteria Id"}, {"Name", "Evaluation Point Name"}, {"Status Code Name", "Evaluation Point Status"}})
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

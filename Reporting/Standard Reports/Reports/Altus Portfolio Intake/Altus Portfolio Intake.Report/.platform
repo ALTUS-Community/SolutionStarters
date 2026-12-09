@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Altus Portfolio Intake"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c3aa541-02e9-4523-a0b4-3b2af6933b44"
+  }
+}

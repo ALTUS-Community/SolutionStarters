@@ -1,0 +1,118 @@
+table 'Hygiene Measures'
+
+	/// Active Named resources that have an End Date in the past.
+	measure 'Resources Past End Date' = SUM ( 'Resource Hygiene'[Past End Date] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources No Primary Role' = SUM ( 'Resource Hygiene'[No Primary Role] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources No Enterprise Calendar' = SUM ( 'Resource Hygiene'[No Enterprise Calendar] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources No Line Manager' = SUM ( 'Resource Hygiene'[No Line Manager] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources No Timesheet Manager' = SUM ( 'Resource Hygiene'[No Timesheet Manager] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources No Cost Rate' = SUM ( 'Resource Hygiene'[No Cost Rate] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources No Sell Rate' = SUM ( 'Resource Hygiene'[No Sell Rate] ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resources With Findings' = CALCULATE ( COUNTROWS ( 'Resource Hygiene' ), 'Resource Hygiene'[Failed Checks] > 0 ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Active Named Resources' = COUNTROWS ( 'Resource Hygiene' ) + 0
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Projects Schedule Finish In Past' = SUM ( 'Project Hygiene'[Schedule Finish In Past] ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Projects Target Finish In Past' = SUM ( 'Project Hygiene'[Target Finish In Past] ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Projects EAC Over Budget' = SUM ( 'Project Hygiene'[EAC Over Budget] ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Projects 10 Percent Or Less Remaining' = SUM ( 'Project Hygiene'[Ten Percent Or Less Remaining] ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Projects 80 Hours Or Less Remaining' = SUM ( 'Project Hygiene'[Eighty Hours Or Less Remaining] ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Projects With Findings' = CALCULATE ( COUNTROWS ( 'Project Hygiene' ), 'Project Hygiene'[Failed Checks] > 0 ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Active Projects' = COUNTROWS ( 'Project Hygiene' ) + 0
+		formatString: 0
+		displayFolder: Projects
+
+	measure 'Inactive Named Resources' = COUNTROWS ( 'Inactive Resource' ) + 0
+		formatString: 0
+		displayFolder: Inactive Resources
+
+	measure 'Projects Managed By Inactive Resources' = COUNTROWS ( 'Inactive Resource Project' ) + 0
+		formatString: 0
+		displayFolder: Inactive Resources
+
+	measure 'Future Tasks For Inactive Resources' = COUNTROWS ( 'Inactive Resource Task' ) + 0
+		formatString: 0
+		displayFolder: Inactive Resources
+
+	measure 'Future Requests For Inactive Resources' = COUNTROWS ( 'Inactive Resource Request' ) + 0
+		formatString: 0
+		displayFolder: Inactive Resources
+
+	measure 'Risk Items' = CALCULATE ( COUNTROWS ( 'Register Hygiene' ), 'Register Hygiene'[Register] = "Risk" ) + 0
+		formatString: 0
+		displayFolder: Registers
+
+	measure 'Issue Items' = CALCULATE ( COUNTROWS ( 'Register Hygiene' ), 'Register Hygiene'[Register] = "Issue" ) + 0
+		formatString: 0
+		displayFolder: Registers
+
+	measure 'Decision Items' = CALCULATE ( COUNTROWS ( 'Register Hygiene' ), 'Register Hygiene'[Register] = "Decision" ) + 0
+		formatString: 0
+		displayFolder: Registers
+
+	measure 'Change Request Items' = CALCULATE ( COUNTROWS ( 'Register Hygiene' ), 'Register Hygiene'[Register] = "Change Request" ) + 0
+		formatString: 0
+		displayFolder: Registers
+
+	measure 'Deliverable Items' = CALCULATE ( COUNTROWS ( 'Register Hygiene' ), 'Register Hygiene'[Register] = "Deliverable" ) + 0
+		formatString: 0
+		displayFolder: Registers
+
+	measure 'Last Refresh' = FORMAT ( MAX ( 'Last Refresh'[LastRefresh] ), "yyyy-mm-dd hh:mm" )
+		displayFolder: Refresh
+
+	column Column
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Hygiene Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())

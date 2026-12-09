@@ -1,0 +1,123 @@
+table 'Inactive Resource Request'
+
+	column 'Resource Request Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Resource Request Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Request Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Request Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Draft Units'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: sum
+		sourceColumn: Draft Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Units'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: sum
+		sourceColumn: Proposed Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approved Hours'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: sum
+		sourceColumn: Approved Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Future Date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: First Future Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Future Date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Last Future Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Request URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Resource Request URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inactive Resource Request' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT
+							rr.sensei_resourcerequestid AS [Resource Request Id],
+							r.sensei_bookableresourceid AS [Resource Id],
+							rr.sensei_name AS [Resource Request Name],
+							rr.sensei_projectname AS [Project Name],
+							r.sensei_name AS [Resource Name],
+							SUM(rd.sensei_draftunits) AS [Draft Units],
+							SUM(rd.sensei_proposedunits) AS [Proposed Units],
+							SUM(rd.sensei_approvedunitshours) AS [Approved Hours],
+							MIN(rd.sensei_date) AS [First Future Date],
+							MAX(rd.sensei_date) AS [Last Future Date]
+						FROM dbo.sensei_resourcerequestdata AS rd
+						INNER JOIN dbo.sensei_resourcerequest AS rr
+								ON rr.sensei_resourcerequestid = rd.sensei_resourcerequest
+						INNER JOIN dbo.sensei_bookableresource AS r
+								ON r.sensei_bookableresourceid = rr.sensei_bookableresource
+							   AND r.statuscode = 2                   -- Inactive
+							   AND r.sensei_resourcetype = 955000001  -- Named
+						WHERE rd.sensei_date > GETDATE()
+						  AND (rd.sensei_draftunits > 0 OR rd.sensei_proposedunits > 0 OR rd.sensei_approvedunitshours > 0)
+						GROUP BY rr.sensei_resourcerequestid, r.sensei_bookableresourceid, rr.sensei_name, rr.sensei_projectname, r.sensei_name
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Resource Request Id", type text}, {"Resource Id", type text}, {"Resource Request Name", type text}, {"Project Name", type text}, {"Resource Name", type text}, {"Draft Units", type number}, {"Proposed Units", type number}, {"Approved Hours", type number}, {"First Future Date", type datetime}, {"Last Future Date", type datetime}}),
+					WithUrl = Table.AddColumn(Typed, "Resource Request URL", each #"Record URL"("sensei_resourcerequest", [Resource Request Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table

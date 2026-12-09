@@ -1,0 +1,37 @@
+table 'Work Change Request KPI'
+
+	column 'Change Request Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Change Request Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kpi Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Kpi Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Work Change Request KPI' = calculated
+		mode: import
+		source = ```
+
+				SELECTCOLUMNS (
+				    'Change Requests',
+				    "Change Request Id", 'Change Requests'[Change Request Id],
+				    "Kpi Name",
+				        SWITCH (
+				            TRUE (),
+				            'Change Requests'[Change Requests Status] IN { "Completed", "Approved", "Rejected" }, "Completed",
+				            ISBLANK ( 'Change Requests'[Due Date] ), "Future",
+				            'Change Requests'[Due Date] < NOW () + TIME ( 10, 0, 0 ), "Overdue",
+				            "Future"
+				        )
+				)
+				```
+
+	annotation PBI_Id = 7c0e3a9d5b6f4d2e8a1b3c4d5e6f7a85
+

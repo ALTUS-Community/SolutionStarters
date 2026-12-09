@@ -1,0 +1,32 @@
+table ProjectBridge
+	lineageTag: c8ebbba1-250c-44e4-8072-e74bb7809623
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: 18b90d6b-4113-482f-bdc3-d8d3ad7034f6
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 3cf65a10-73f8-4872-af34-c8aca617761a
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProjectBridge = m
+		mode: import
+		source =
+				let
+				    Source = Project,
+				    KeepColumns = Table.SelectColumns(Source, {"Project Id", "Project Name"})
+				in
+				    KeepColumns
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

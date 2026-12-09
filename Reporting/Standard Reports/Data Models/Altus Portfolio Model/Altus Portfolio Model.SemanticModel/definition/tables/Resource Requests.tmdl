@@ -1,0 +1,177 @@
+table 'Resource Requests'
+	lineageTag: f91fda67-77f9-49f8-a32c-752040df5e66
+
+	column 'Resource RequestdataId'
+		dataType: string
+		lineageTag: c586e50a-c765-460b-99a5-064cb4d3429e
+		summarizeBy: none
+		sourceColumn: Resource RequestdataId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: e8a6cd7b-c0ee-4f2b-ad45-55a17eccdd93
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bookable ResourceId'
+		dataType: string
+		lineageTag: a849e80c-8d9b-414c-90a2-6092d1314681
+		summarizeBy: none
+		sourceColumn: Bookable ResourceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a68bb51-9826-4c53-bf14-224b7ec4dc3d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Draft Units'
+		dataType: double
+		lineageTag: b5e6d4bd-d8d8-4f21-80b4-762816c36ba7
+		summarizeBy: sum
+		sourceColumn: Draft Units
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Proposed Units'
+		dataType: double
+		lineageTag: 9ef0fb1a-9571-4dee-af2b-76fe0867ee55
+		summarizeBy: sum
+		sourceColumn: Proposed Units
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approved Units Hours'
+		dataType: double
+		lineageTag: 3dcfaaf7-2ca8-4849-90b8-df8f7963d153
+		summarizeBy: sum
+		sourceColumn: Approved Units Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approval Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eed4c11-b291-4a64-ab72-a714839124f4
+		summarizeBy: sum
+		sourceColumn: Approval Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approval Status Name'
+		dataType: string
+		lineageTag: 4f0f5a8b-4abe-4f49-b7ec-6fafeeab17a9
+		summarizeBy: none
+		sourceColumn: Approval Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Request Status'
+		dataType: string
+		lineageTag: 10ae47d6-7bb0-443d-9162-b6d66fb2611c
+		summarizeBy: none
+		sourceColumn: Resource Request Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning BusinessUnitId'
+		dataType: string
+		lineageTag: 7edd1214-06a0-4520-96ab-eb187f372b46
+		summarizeBy: none
+		sourceColumn: Owning BusinessUnitId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business UnitName'
+		dataType: string
+		lineageTag: fd2118a0-0f4f-4206-a1fe-b0b0a7cd4a95
+		summarizeBy: none
+		sourceColumn: Owning Business UnitName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bookable Resource Name'
+		dataType: string
+		lineageTag: 25609f6f-60dd-4d51-9d8d-9befe2111de8
+		summarizeBy: none
+		sourceColumn: Bookable Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Request Name'
+		dataType: string
+		lineageTag: 750cb212-3054-4bec-9541-d8ae127fc912
+		summarizeBy: none
+		sourceColumn: Resource Request Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Requests' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    // SQL query goes here
+				    SQL = "
+				SELECT 
+						[sensei_resourcerequestdataid],
+						isnull(rr.sensei_project,rr.sensei_proposal) as sensei_project,
+						br.sensei_bookableresourceid,
+						a.sensei_date,
+						a.sensei_draftunits,
+						a.sensei_proposedunits,
+						sensei_approvedunitshours,
+						a.sensei_approvalstatus,
+						a.sensei_approvalstatusname,
+						rr.sensei_statusname,
+						rr.owningbusinessunit,
+						rr.owningbusinessunitname,
+						rr.sensei_bookableresource,
+						rr.sensei_bookableresourcename,
+						rr.sensei_name,
+						rr.statuscodename
+				  FROM [dbo].[sensei_resourcerequestdata] a
+				       LEFT JOIN [dbo].[sensei_resourcerequest] rr
+				                 on a.sensei_resourcerequest = rr.sensei_resourcerequestid
+					   LEFT JOIN [dbo].[sensei_bookableresource] br
+				                 on rr.sensei_bookableresource = br.sensei_bookableresourceid
+				       left join sensei_project p on p.sensei_projectid = rr.sensei_project
+				",
+				 Source = Value.NativeQuery(
+				        Dataverse,  // The data source
+				        SQL,        // The SQL query to be executed
+				        null,       // No additional parameters
+				        [EnableFolding=true]  // Enables query folding for better performance
+				    ) ,
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"sensei_resourcerequestdataid", "Resource RequestdataId"}, {"sensei_project", "Project Id"}, {"sensei_bookableresourceid", "Bookable ResourceId"}, {"sensei_date", "Date"}, {"sensei_draftunits", "Draft Units"}, {"sensei_proposedunits", "Proposed Units"}, {"sensei_approvedunitshours", "Approved Units Hours"}, {"sensei_approvalstatus", "Approval Status"}, {"sensei_approvalstatusname", "Approval Status Name"}, {"sensei_statusname", "Status Name"}, {"owningbusinessunit", "Owning BusinessUnitId"}, {"owningbusinessunitname", "Owning Business UnitName"}, {"sensei_bookableresource", "Bookable Resource Id"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"Bookable Resource Id"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"sensei_bookableresourcename", "Bookable Resource Name"}, {"sensei_name", "Resource Request Name"}, {"statuscodename", "Resource Request Status"}, {"Status Name", "Resource Request Status Name"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns1",{"Resource Request Status"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns1",{{"Date", type date}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type",{{"Resource Request Status Name", "Resource Request Status"}})
+				in
+				    #"Renamed Columns2"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

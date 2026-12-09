@@ -1,0 +1,379 @@
+table 'Initiative Evaluation Prioritisation'
+	lineageTag: 40ec9b33-30d4-4bdc-a529-90f314cfb1db
+
+	column 'Plan Id'
+		dataType: string
+		lineageTag: 0cc6d291-683e-467a-9142-cad8e181a990
+		summarizeBy: none
+		sourceColumn: Plan ID
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Plan Name'
+		dataType: string
+		lineageTag: dd02470e-ac51-4879-ab49-57c5a8c5fdda
+		summarizeBy: none
+		sourceColumn: Prioritisation Plan Name
+
+		changedProperty = Name
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Plan Status'
+		dataType: string
+		lineageTag: 2b0ba706-c719-45ac-918b-ac5ba3dc744d
+		summarizeBy: none
+		sourceColumn: Prioritisation Plan Status
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Model Id'
+		dataType: string
+		lineageTag: 9a636e58-b647-4467-8b3f-c7efdd1a0157
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Id
+
+		changedProperty = IsHidden
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Model Name'
+		dataType: string
+		lineageTag: 011a7b76-1f5b-4fa2-a846-62d7367569c9
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column JSON
+		dataType: string
+		isHidden
+		lineageTag: c323f768-6da2-493a-9846-d76277fb3090
+		summarizeBy: none
+		sourceColumn: sensei_json
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Id'
+		dataType: string
+		lineageTag: 0ab652b5-9bf2-4840-96fa-9e40e0b684aa
+		summarizeBy: none
+		sourceColumn: Initiative Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: int64
+		formatString: 0
+		lineageTag: d08a4147-d637-4376-b5f0-7f7a838f999b
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Weighted Positive Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: cf382db2-aaf8-47df-aae6-ea5d64d57bbd
+		summarizeBy: none
+		sourceColumn: Weighted Positive Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Weighted Negative Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f0b4e78-c590-4d7b-bcf7-cacb1c1f66f3
+		summarizeBy: none
+		sourceColumn: Weighted Negative Score
+
+		annotation SummarizationSetBy = User
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 85ecb311-5c22-4d0e-8daa-b1a773a49ece
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = User
+
+	column 'Entity Logical Name'
+		dataType: string
+		isHidden
+		lineageTag: 6c42645f-5e3d-44db-bafb-d9e82eaab46e
+		summarizeBy: none
+		sourceColumn: Entity Logical Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entity Id'
+		dataType: string
+		isHidden
+		lineageTag: c65eb2b6-88de-4260-b054-a2177c8f4839
+		summarizeBy: none
+		sourceColumn: Entity Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Id'
+		dataType: string
+		lineageTag: a44d160e-702a-41a3-8d7b-59c11dec27f6
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Name'
+		dataType: string
+		lineageTag: 6ff81729-0e93-4cf1-872c-29a4a5868124
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f4cfd3a-3461-4f77-866d-e1e6b6ed66a4
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = User
+
+	column 'Evaluation Point Name'
+		dataType: string
+		lineageTag: 2bfca52f-564f-474f-90e8-ed398347a7e9
+		summarizeBy: none
+		sourceColumn: Evaluation Point Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Id'
+		dataType: string
+		lineageTag: fc42308a-942b-450a-ab18-3e2def97e2a8
+		summarizeBy: none
+		sourceColumn: Category Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Type'
+		dataType: string
+		lineageTag: 188f11b6-11c2-459f-9369-d3f6549089e8
+		summarizeBy: none
+		sourceColumn: Initiative Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 0bbf3b2c-2785-44ce-9df6-ed6e33d043ae
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Point Id'
+		dataType: string
+		lineageTag: 00030d58-4903-4e26-911d-8effb5308ef0
+		summarizeBy: none
+		sourceColumn: Evaluation Point Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Points
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a064b6-d533-4322-a4d4-e3acb385263d
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = User
+
+	column 'Impact Name'
+		dataType: string
+		lineageTag: 9b4bbf4b-46c8-45ab-b343-28e3df0d7cb9
+		summarizeBy: none
+		sourceColumn: Impact Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IEP Status'
+		dataType: string
+		lineageTag: 2db9b688-2727-480a-b4af-5c14873c1be3
+		summarizeBy: none
+		sourceColumn: IEP Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Criteria Status'
+		dataType: string
+		lineageTag: 83cdfa58-1318-4e15-935a-e00c685b0bfe
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Status'
+		dataType: string
+		lineageTag: 285e0447-09f5-4ba2-aef8-03eda805cca1
+		summarizeBy: none
+		sourceColumn: Initiative Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative Name'
+		dataType: string
+		lineageTag: 0a6573d4-3264-47ec-87c4-15f73d18a1a2
+		summarizeBy: none
+		sourceColumn: Initiative Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Initiative Evaluation Prioritisation' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				
+				    // Base table: sensei_plan
+				    PlanRaw = Dataverse{[Name="sensei_plan", Schema="dbo"]}[Data],
+				    PlanBuffered = Table.Buffer(PlanRaw),
+				    PlanSelected = Table.SelectColumns(PlanBuffered, {
+				        "sensei_planid", "sensei_name", "statuscodename", "sensei_prioritisationmodel", "sensei_prioritisationmodelname",
+				        "sensei_json","sensei_description"
+				    }),
+				    PlanRenamed = Table.RenameColumns(PlanSelected, {
+				        {"sensei_planid", "Plan ID"},
+				        {"sensei_name", "Prioritisation Plan Name"},
+				        {"statuscodename", "Prioritisation Plan Status"},
+				        {"sensei_prioritisationmodel", "Prioritisation Model Id"},
+				        {"sensei_prioritisationmodelname", "Prioritisation Model Name"}
+				    }),
+				
+				    // Expand JSON
+				    WithJson = Table.AddColumn(PlanRenamed, "Parsed JSON", each try Json.Document([sensei_json]) otherwise null),
+				    WithInitiatives = Table.ExpandRecordColumn(WithJson, "Parsed JSON", {"planInitiatives"}, {"planInitiatives"}),
+				    InitiativeList = Table.ExpandListColumn(WithInitiatives, "planInitiatives"),
+				    InitiativeExpanded = Table.ExpandRecordColumn(InitiativeList, "planInitiatives", {"i", "s", "p", "n", "r", "l", "e"}, {
+				        "Initiative Id", "Score", "Weighted Positive Score", "Weighted Negative Score", "Rank", "Entity Logical Name", "Entity Id"
+				    }),
+				    // Cleanup and cast
+				    InitiativeFormatted = Table.TransformColumns(InitiativeExpanded, {
+				        {"Initiative Id", Text.Upper, type text},
+				        {"Score",each try Int64.From(_) otherwise null, Int64.Type},
+				        {"Rank", each try Int64.From(_) otherwise null, Int64.Type},
+				        {"Weighted Positive Score", each try Int64.From(_) otherwise null, Int64.Type},
+				        {"Weighted Negative Score", each try Int64.From(_) otherwise null, Int64.Type}
+				    }),
+				
+				    // Load Prioritisation Evaluation Criteria
+				    PEC = Table.SelectColumns(
+				        Dataverse{[Name="sensei_prioritisationmodelevaluationcriteria", Schema="dbo"]}[Data],
+				        {"sensei_prioritisationmodel", "sensei_evaluationcriteria", "sensei_evaluationcriterianame", "sensei_weight"}
+				    ),
+				    PEC_Renamed = Table.RenameColumns(PEC, {
+				        {"sensei_prioritisationmodel", "Prioritisation Model Id"},
+				        {"sensei_evaluationcriteria", "Evaluation Criteria Id"},
+				        {"sensei_evaluationcriterianame", "Evaluation Criteria Name"},
+				        {"sensei_weight", "Weight"}
+				    }),
+				
+				    // Join PEC
+				    JoinPEC = Table.NestedJoin(InitiativeFormatted, {"Prioritisation Model Id"}, PEC_Renamed, {"Prioritisation Model Id"}, "PEC", JoinKind.LeftOuter),
+				    ExpandedPEC = Table.ExpandTableColumn(JoinPEC, "PEC", {"Evaluation Criteria Id", "Evaluation Criteria Name", "Weight"}),
+				
+				    // Load Initiative Evaluation Point
+				    IEP = Table.SelectColumns(
+				        Dataverse{[Name="sensei_initiativeevaluationpoint", Schema="dbo"]}[Data],
+				        {"sensei_initiative", "sensei_evaluationcriteria", "sensei_evaluationpointname", "statuscodename","sensei_evaluationpoint"}
+				    ),
+				    IEP_Renamed = Table.RenameColumns(IEP, {
+				        {"sensei_initiative", "Initiative Id"},
+				        {"sensei_evaluationcriteria", "Evaluation Criteria Id"},
+				        {"sensei_evaluationpointname", "Evaluation Point Name"},
+				        {"sensei_evaluationpoint", "Evaluation Point Id"},
+				        {"statuscodename", "IEP Status"}
+				    }),
+				
+				    // Join IEP
+				    JoinIEP = Table.NestedJoin(ExpandedPEC, {"Initiative Id", "Evaluation Criteria Id"}, IEP_Renamed, {"Initiative Id", "Evaluation Criteria Id"}, "IEP", JoinKind.LeftOuter),
+				    ExpandedIEP = Table.ExpandTableColumn(JoinIEP, "IEP", {"Evaluation Point Name", "IEP Status","Evaluation Point Id"}),
+				
+				       // Load Evaluation Point
+				    EP = Table.SelectColumns(
+				        Dataverse{[Name="sensei_evaluationpoint", Schema="dbo"]}[Data],
+				        {"sensei_evaluationpointid", "sensei_points"}
+				    ),
+				    EP_Renamed = Table.RenameColumns(EP, {
+				        {"sensei_evaluationpointid", "Evaluation Point Id"},
+				        {"sensei_points", "Points"}
+				        
+				    }),
+				
+				     // Join EP
+				    JoinEP = Table.NestedJoin(ExpandedIEP, {"Evaluation Point Id"}, EP_Renamed, {"Evaluation Point Id"}, "EP", JoinKind.LeftOuter),
+				    ExpandedEP = Table.ExpandTableColumn(JoinEP, "EP", {"Points"}),
+				
+				
+				    // Load Evaluation Criteria
+				    EC = Table.SelectColumns(
+				        Dataverse{[Name="sensei_evaluationcriteria", Schema="dbo"]}[Data],
+				        {"sensei_evaluationcriteriaid", "statuscodename", "sensei_category","sensei_impactname"}
+				    ),
+				    EC_Renamed = Table.RenameColumns(EC, {
+				        {"sensei_evaluationcriteriaid", "Evaluation Criteria Id"},
+				        {"statuscodename", "Evaluation Criteria Status"},
+				        {"sensei_category", "Category Id"},
+				        {"sensei_impactname", "Impact Name"}
+				    }),
+				
+				    // Join EC
+				    JoinEC = Table.NestedJoin(ExpandedEP, {"Evaluation Criteria Id"}, EC_Renamed, {"Evaluation Criteria Id"}, "EC", JoinKind.LeftOuter),
+				    ExpandedEC = Table.ExpandTableColumn(JoinEC, "EC", {"Evaluation Criteria Status", "Category Id", "Impact Name"}),
+				
+				    // Load Initiatives
+				    Init = Table.SelectColumns(
+				        Dataverse{[Name="sensei_initiative", Schema="dbo"]}[Data],
+				        {"sensei_initiativeid", "sensei_name", "statuscodename", "sensei_type"}
+				    ),
+				    Init_Renamed = Table.RenameColumns(Init, {
+				        {"sensei_initiativeid", "Initiative Id"},
+				        {"sensei_name", "Initiative Name"},
+				        {"statuscodename", "Initiatives Status"},
+				        {"sensei_type", "Initiative Type"}
+				    }),
+				
+				    // Join Initiatives
+				    JoinInit = Table.NestedJoin(ExpandedEC, {"Initiative Id"}, Init_Renamed, {"Initiative Id"}, "Initiatives", JoinKind.LeftOuter),
+				    ExpandedInit = Table.ExpandTableColumn(JoinInit, "Initiatives", {"Initiatives Status", "Initiative Name", "Initiative Type"}),
+				    // Final filter and rename
+				    Filtered = Table.SelectRows(ExpandedInit, each [Evaluation Criteria Status] = "Active"),
+				    Final = Table.RenameColumns(Filtered,{{"Evaluation Point Name", "Evaluation Point Name"}, {"Evaluation Criteria Name", "Evaluation Criteria Name"}, {"IEP Status", "IEP Status"}, {"Initiatives Status", "Initiative Status"}, {"sensei_description", "Description"}}),
+				    #"Filtered Rows" = Table.SelectRows(Final, each ([Prioritisation Plan Status] = "Active")),
+				    #"Sorted Rows" = Table.Sort(#"Filtered Rows",{{"Prioritisation Plan Name", Order.Ascending}, {"Initiative Name", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

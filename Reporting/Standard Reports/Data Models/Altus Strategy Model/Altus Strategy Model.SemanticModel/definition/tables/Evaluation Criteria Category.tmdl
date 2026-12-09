@@ -1,0 +1,265 @@
+table 'Evaluation Criteria Category'
+	lineageTag: f4fec9ac-8328-4767-8f6a-7e16c0c4bbfd
+
+	column 'Evaluation Criteria Category ID'
+		dataType: string
+		lineageTag: 3ba7e085-1b80-443e-bb0e-c472844db958
+		summarizeBy: none
+		sourceColumn: Evaluation Criteria Category ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: f4415173-37b1-4729-9efe-ebd00cba0364
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		lineageTag: 94423530-0a39-4fb5-8787-f46d1d4a1ad2
+		summarizeBy: none
+		sourceColumn: Created By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 73f5b00f-3a06-4fed-836f-6b8255d255f6
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified By'
+		dataType: string
+		isHidden
+		lineageTag: b1140909-0a07-40ed-b8d0-624048276252
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: b0f768e5-e7fe-4f7f-9eb3-9ed491a164b0
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 31162861-fdf5-4e76-b0c7-454ad83852df
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner ID'
+		dataType: string
+		isHidden
+		lineageTag: 15bc4dd7-68b6-4a62-964e-48808c439929
+		summarizeBy: none
+		sourceColumn: Owner ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: cc0bde30-3e2d-4ff9-9528-5510ca059e9d
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		lineageTag: 5ea94a68-1a3f-430c-a919-339879274996
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		isHidden
+		lineageTag: 3c63ce75-4d4f-46a7-9b45-e68f222ea51d
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		isHidden
+		lineageTag: 326e5443-6c30-47ef-8b5e-e35cb61f3281
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		isHidden
+		lineageTag: e49360d4-0d1e-4e15-a2d6-72f8ae1951ad
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3d12454-dc47-4381-a31f-5a9875eae467
+		summarizeBy: count
+		sourceColumn: State Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code Name'
+		dataType: string
+		isHidden
+		lineageTag: db29790b-4be1-45ef-9a83-fbb570c9a130
+		summarizeBy: none
+		sourceColumn: State Code Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c30f01d-0a2c-4033-a9d2-7e942cf53fe0
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Status'
+		dataType: string
+		lineageTag: 9b4ba42d-8fa1-481d-9701-cb3ba95624a4
+		summarizeBy: none
+		sourceColumn: Category Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: ed19a10b-d239-4c02-ac9c-80caa83d8a42
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 5eb01a9e-d59b-4d05-b791-12d619a18302
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: double
+		lineageTag: 4a3600e5-06be-4f0e-acda-49635e0a3c54
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Evaluation Criteria Category' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				
+				    SELECT [sensei_evaluationcriteriacategoryid] AS [Evaluation Criteria Category ID],
+				       [createdon] AS [Created On],
+				       [createdby] AS [Created By],
+				       [modifiedon] AS [Modified On],
+				       [modifiedby] AS [Modified By],
+				       [createdbyname] AS [Created By Name],
+				       [modifiedbyname] AS [Modified By Name],
+				       [ownerid] AS [Owner ID],
+				       [owneridname] AS [Owner Name],
+				       [owningbusinessunit] AS [Owning Business Unit],
+				       [owninguser] AS [Owning User],
+				       [owningteam] AS [Owning Team],
+				       [owningbusinessunitname] AS [Owning Business Unit Name],
+				       [statecode] AS [State Code],
+				       [statecodename] AS [State Code Name],
+				       [statuscode] AS [Status Code],
+				       [statuscodename] AS [Status Code Name],
+				       [sensei_name] AS [Name],
+				       [sensei_description] AS [Description],
+				       [sensei_sortorder] AS [Sort Order]
+				FROM [dbo].[sensei_evaluationcriteriacategory]
+				
+										
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Name", "Category Name"}, {"Status Code Name", "Category Status"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,41 @@
+table MeasureNames
+	isHidden
+
+	column Metric
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasureNames = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Metric", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"Evaluation Point Name", 1},
+				        {"Impact Score", 2},
+				        {"Rank", 3},
+				        {"Score", 4}
+				    }
+				)
+				
+				
+				```
+
+	annotation PBI_Id = f0b286d0cba24266bc65fc8888c94da3
+

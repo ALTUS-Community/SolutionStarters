@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Altus Portfolio Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f5a96aa5-3059-4f6e-889f-4f4f7632f0b3"
+  }
+}

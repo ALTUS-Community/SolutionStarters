@@ -1,0 +1,169 @@
+table 'Register Hygiene'
+
+	column 'Item Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Item Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Register
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Register
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parent Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parent Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parent Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Item Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To Inactive Resource'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Assigned To Inactive Resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'In Inactive Parent'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: In Inactive Parent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Item URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Register Hygiene' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT
+							u.Register AS [Register],
+							u.Entity AS [Entity],
+							u.ItemId AS [Item Id],
+							u.ItemName AS [Item Name],
+							CASE WHEN u.ProjectId IS NOT NULL THEN 'Project' WHEN u.ProgramId IS NOT NULL THEN 'Program' ELSE 'Portfolio' END AS [Parent Type],
+							COALESCE(p.sensei_name, g.sensei_name, f.sensei_name) AS [Parent Name],
+							COALESCE(p.statuscodename, g.statuscodename, f.statuscodename) AS [Parent Status],
+							u.AssignedTo AS [Assigned To],
+							u.ItemStatus AS [Item Status],
+							u.DueDate AS [Due Date],
+							CASE WHEN iu.sensei_user IS NOT NULL THEN 1 ELSE 0 END AS [Assigned To Inactive Resource],
+							CASE WHEN (p.sensei_projectid IS NOT NULL AND p.statuscode IN (955000000, 955000001, 955000002, 2))     -- Completed, Cancelled, On Hold, Inactive
+									  OR (g.sensei_programid IS NOT NULL AND g.statuscode IN (955000003, 955000002, 955000001, 955000009))
+									  OR (f.sensei_portfolioid IS NOT NULL AND f.statuscode IN (955000003, 955000002, 955000001, 2))
+								 THEN 1 ELSE 0 END AS [In Inactive Parent]
+						FROM (
+							SELECT 'Risk' AS Register, 'sensei_risk' AS Entity, x.sensei_riskid AS ItemId, x.sensei_name AS ItemName,
+								   x.sensei_assignedto AS AssignedToId, x.sensei_assignedtoname AS AssignedTo, x.sensei_duedate AS DueDate,
+								   x.statuscodename AS ItemStatus, x.sensei_project AS ProjectId, x.sensei_program AS ProgramId, x.sensei_portfolio AS PortfolioId
+							FROM dbo.sensei_risk AS x
+							WHERE x.statuscode NOT IN (2, 955000000, 955000001, 955000002)
+							UNION ALL
+							SELECT 'Issue' AS Register, 'sensei_issue' AS Entity, x.sensei_issueid AS ItemId, x.sensei_name AS ItemName,
+								   x.sensei_assignedto AS AssignedToId, x.sensei_assignedtoname AS AssignedTo, x.sensei_duedate AS DueDate,
+								   x.statuscodename AS ItemStatus, x.sensei_project AS ProjectId, x.sensei_program AS ProgramId, x.sensei_portfolio AS PortfolioId
+							FROM dbo.sensei_issue AS x
+							WHERE x.statuscode NOT IN (2, 955000000, 955000001)
+							UNION ALL
+							SELECT 'Decision' AS Register, 'sensei_decision' AS Entity, x.sensei_decisionid AS ItemId, x.sensei_name AS ItemName,
+								   x.sensei_assignedto AS AssignedToId, x.sensei_assignedtoname AS AssignedTo, x.sensei_duedate AS DueDate,
+								   x.statuscodename AS ItemStatus, x.sensei_project AS ProjectId, x.sensei_program AS ProgramId, x.sensei_portfolio AS PortfolioId
+							FROM dbo.sensei_decision AS x
+							WHERE x.statuscode NOT IN (2, 955000001, 955000002)
+							UNION ALL
+							SELECT 'Change Request' AS Register, 'sensei_changerequest' AS Entity, x.sensei_changerequestid AS ItemId, x.sensei_name AS ItemName,
+								   x.sensei_assignedto AS AssignedToId, x.sensei_assignedtoname AS AssignedTo, x.sensei_duedate AS DueDate,
+								   x.statuscodename AS ItemStatus, x.sensei_project AS ProjectId, x.sensei_program AS ProgramId, x.sensei_portfolio AS PortfolioId
+							FROM dbo.sensei_changerequest AS x
+							WHERE x.statuscode NOT IN (2, 955000001, 955000002)
+							UNION ALL
+							SELECT 'Deliverable' AS Register, 'sensei_deliverable' AS Entity, x.sensei_deliverableid AS ItemId, x.sensei_name AS ItemName,
+								   x.sensei_assignedto AS AssignedToId, x.sensei_assignedtoname AS AssignedTo, x.sensei_duedate AS DueDate,
+								   x.statuscodename AS ItemStatus, x.sensei_project AS ProjectId, x.sensei_program AS ProgramId, x.sensei_portfolio AS PortfolioId
+							FROM dbo.sensei_deliverable AS x
+							WHERE x.statuscode NOT IN (2, 955000001, 955000002)
+						) AS u
+						LEFT JOIN dbo.sensei_project AS p ON p.sensei_projectid = u.ProjectId
+						LEFT JOIN dbo.sensei_program AS g ON g.sensei_programid = u.ProgramId
+						LEFT JOIN dbo.sensei_portfolio AS f ON f.sensei_portfolioid = u.PortfolioId
+						LEFT JOIN (
+							SELECT DISTINCT sensei_user
+							FROM dbo.sensei_bookableresource
+							WHERE statuscode = 2 AND sensei_resourcetype = 955000001 AND sensei_user IS NOT NULL
+						) AS iu ON iu.sensei_user = u.AssignedToId
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Item Id", type text}, {"Register", type text}, {"Item Name", type text}, {"Parent Type", type text}, {"Parent Name", type text}, {"Parent Status", type text}, {"Assigned To", type text}, {"Item Status", type text}, {"Due Date", type datetime}, {"Assigned To Inactive Resource", Int64.Type}, {"In Inactive Parent", Int64.Type}, {"Entity", type text}}),
+					WithUrl = Table.AddColumn(Typed, "Item URL", each #"Record URL"([Entity], [Item Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table

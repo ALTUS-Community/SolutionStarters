@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Altus Audit Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d3dfdd9b-c103-424b-8aab-1ff89d0694aa"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "9e97eb8b212f4b55ad7e",
+  "position": {
+    "x": 670,
+    "y": 519,
+    "z": 1000,
+    "height": 296,
+    "width": 622,
+    "tabOrder": 16000
+  },
+  "visualGroup": {
+    "displayName": "Risk Matrix Group - Details",
+    "groupMode": "ScaleMode"
+  }
+}

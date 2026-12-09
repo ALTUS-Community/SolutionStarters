@@ -1,0 +1,49 @@
+table 'Resource Slicer Portfolio'
+	lineageTag: 9c4378db-2932-42c7-bcae-51dd8e727e3c
+
+	column 'Resource Slicer Port'
+		lineageTag: f148db1f-48b6-42fb-b7ba-e8199f4fb432
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Resource Slicer Port Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Resource Slicer Port Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Slicer Port Fields'
+		isHidden
+		lineageTag: 06dd50b9-d3cf-4c1d-a7bf-9217dfdad344
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Resource Slicer Port Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Slicer Port Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7debbbf0-7619-4694-a053-a889e58bb3aa
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Slicer Portfolio' = calculated
+		mode: import
+		source =
+				{
+				    ("Committed Hrs", NAMEOF('Measure'[Committed Hrs Portfolio]), 0),
+				    ("Draft Hrs", NAMEOF('Measure'[Draft Hrs Portfolio]), 1),
+				    ("Proposed Hrs", NAMEOF('Measure'[Proposed Hrs Portfolio] ), 2)
+				}
+
+	annotation PBI_Id = e515675514dd427daada80b6aa91abda
+

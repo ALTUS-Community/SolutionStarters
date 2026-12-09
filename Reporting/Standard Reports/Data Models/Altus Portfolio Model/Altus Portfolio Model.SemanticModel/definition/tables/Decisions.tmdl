@@ -1,0 +1,643 @@
+table Decisions
+	lineageTag: 7d0b5a03-916b-488a-9b78-293f9bb55e0c
+
+	column 'Decision Id'
+		dataType: string
+		lineageTag: a945a609-cbf5-47fd-bc6f-f36e7181f63e
+		summarizeBy: none
+		sourceColumn: Decision Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 9a193adb-af09-4eaa-98a9-6526c458bcee
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		isHidden
+		lineageTag: 54b5844f-ed84-47fe-82cb-012277f07337
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 093b22de-c18e-48fe-a116-cb7dfd78c3da
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		isHidden
+		lineageTag: 7b8e3dca-2a59-4453-9698-f7ffc4ef53f6
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 6e733854-968e-4bae-8d6f-bf8bfb50bb02
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 873ef9fb-8246-4719-a3ad-ecb34af11616
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		isHidden
+		lineageTag: 3d052dbc-0806-438f-9e75-6e9beb6a8ef7
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: 384ff4d1-cb3f-410a-b840-08457775ba3a
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		isHidden
+		lineageTag: 20712f08-f2fa-42fd-ac62-1737ae295b3a
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		isHidden
+		lineageTag: b0718b02-8329-4032-8e51-77c052bf155e
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		isHidden
+		lineageTag: 5d08c630-6e55-4293-9499-4e8e9e477459
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 8ea1a661-8cd1-495f-8432-1ad25b3b771c
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7737c508-681b-4016-8142-8eb44071143f
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Decisions Status'
+		dataType: string
+		lineageTag: d432d144-d6f7-4adf-8a05-dd02daa20051
+		summarizeBy: none
+		sourceColumn: Decisions Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Decision Name'
+		dataType: string
+		lineageTag: 5e922aff-bd06-4800-b9a8-912b5112943a
+		summarizeBy: none
+		sourceColumn: Decision Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approver Id'
+		dataType: string
+		lineageTag: 3d8c0c9c-a993-4e6f-9c89-0b25b9af8243
+		summarizeBy: none
+		sourceColumn: Approver Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		isHidden
+		lineageTag: 8d386c08-c39a-45f0-86a3-829e6338a9a0
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: int64
+		formatString: 0
+		lineageTag: 50ee1cff-f77d-408d-94dd-26da21ff380b
+		summarizeBy: sum
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 598405f9-9daf-4351-aab6-90268abf9890
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 22c0087d-7957-4578-b30e-70e0d564b1d0
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Decision Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 576bbeec-dce0-4d3b-b700-9ffd6b87d131
+		summarizeBy: none
+		sourceColumn: Decision Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Description
+		dataType: string
+		lineageTag: 46b2dcdd-dd97-4344-915c-55bd4a7a0aaa
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 2e708998-debb-4461-9ce1-97d18a86a74f
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Escalation Manager Id'
+		dataType: string
+		lineageTag: 6ccb52c9-021a-4aa9-866d-f21429244ef3
+		summarizeBy: none
+		sourceColumn: Escalation Manager Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Required'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1c38a521-34d0-4e23-9a69-9ab4d6632e39
+		summarizeBy: none
+		sourceColumn: Escalation Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Required Name'
+		dataType: string
+		lineageTag: ec25cc2b-a83f-4fac-a64a-672e7f694205
+		summarizeBy: none
+		sourceColumn: Escalation Required Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		lineageTag: 025f947a-c5d0-4f7e-92bd-2935645915a9
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 81cc0d61-82b7-4f1f-b503-09665a30c193
+		summarizeBy: sum
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Name'
+		dataType: string
+		lineageTag: de40f0a9-115f-4886-b0ec-7697065a161d
+		summarizeBy: none
+		sourceColumn: Priority Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		lineageTag: 040cbdde-2696-49a7-a907-867f1216367c
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: 7c24c225-0b9f-4a8d-a969-d689c668d286
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approver Name'
+		dataType: string
+		lineageTag: 49eaf553-05d3-4d01-b5c9-3dc3c4f5a706
+		summarizeBy: none
+		sourceColumn: Approver Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approver Yomi Name'
+		dataType: string
+		isHidden
+		lineageTag: ac4cd5b2-94a4-4ba8-96d8-c32f81827fd5
+		summarizeBy: none
+		sourceColumn: Approver Yomi Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: c9f25807-505f-4074-a2e8-e36cdd2d7c95
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 67d72f32-9db9-4313-ad76-546c89ff3da7
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 47813f02-e05f-43f3-9d85-eab1d068403b
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To Name'
+		dataType: string
+		lineageTag: 36bf3cc0-6916-4ed4-8bc1-893010915432
+		summarizeBy: none
+		sourceColumn: Assigned To Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To Yomi Name'
+		dataType: string
+		isHidden
+		lineageTag: 70b1da34-aeb8-4948-a2f8-19ef6b211706
+		summarizeBy: none
+		sourceColumn: Assigned To Yomi Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Manager Name'
+		dataType: string
+		lineageTag: 8510bb55-2fcf-4526-8a1e-af8d6a413a73
+		summarizeBy: none
+		sourceColumn: Escalation Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Manager Yomi Name'
+		dataType: string
+		lineageTag: 8712ca64-14b5-4b38-88ef-e612b95740b7
+		summarizeBy: none
+		sourceColumn: Escalation Manager Yomi Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Decision Internal Id'
+		dataType: string
+		lineageTag: 92ad0908-2a9b-4258-8ee5-950918d7e976
+		summarizeBy: none
+		sourceColumn: Decision Internal Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In Program Report'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7c918bdf-11d4-476a-925f-646108949d62
+		summarizeBy: none
+		sourceColumn: Include In Program Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In Program Report Name'
+		dataType: string
+		lineageTag: f60edf25-d046-4fad-8dd3-e1e6880c93e2
+		summarizeBy: none
+		sourceColumn: Include In Program Report Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In PSR'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 835b4444-ae74-45e0-9a0e-afe82dbbe87a
+		summarizeBy: none
+		sourceColumn: Include In PSR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include In PSR Name'
+		dataType: string
+		lineageTag: ab46e0fc-c6da-465f-a615-04c33b2ee79c
+		summarizeBy: none
+		sourceColumn: Include In PSR Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProjectId
+		dataType: string
+		lineageTag: 0c49779c-b020-4c9c-bcd1-b3e284c2d086
+		summarizeBy: none
+		sourceColumn: Proj_ProjectId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProgramId
+		dataType: string
+		lineageTag: ac25c835-22e8-4d44-b38f-335d60a6b1ca
+		summarizeBy: none
+		sourceColumn: Proj_ProgramId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proj_ProjectName
+		dataType: string
+		lineageTag: e0d7ba90-28fa-45c3-8904-c1fcb9e6dc3b
+		summarizeBy: none
+		sourceColumn: Proj_ProjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProgramId_Resolved
+		dataType: string
+		lineageTag: f2b86863-3d4a-4737-831d-e4ad21a7a8ae
+		summarizeBy: none
+		sourceColumn: ProgramId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decision_URL
+		dataType: string
+		lineageTag: b0b4d370-498d-4380-be63-34d673b5515a
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Decision_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectId_Resolved
+		dataType: string
+		lineageTag: b9ca34d9-d155-476d-808d-f8abb79f426b
+		summarizeBy: none
+		sourceColumn: ProjectId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column PortfolioId_Resolved
+		dataType: string
+		lineageTag: 42d755e5-7b0c-4815-b506-156a92e5af44
+		summarizeBy: none
+		sourceColumn: PortfolioId_Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Decision Level'
+		dataType: string
+		lineageTag: 790dbfad-7b39-4107-8d35-87c52ea2f016
+		summarizeBy: none
+		sourceColumn: Decision Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date Display' = ```
+			
+			IF( 
+			    ISBLANK( 'Decisions'[Due Date] ), 
+			    "No Due Date", 
+			    FORMAT( 'Decisions'[Due Date], "dd/mm/yy" ) 
+			)
+			
+			```
+		lineageTag: f219478c-0656-4eb4-8547-19e3a2c0ff9e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Decisions = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT 
+						decision.sensei_decisionid AS [Decision Id],
+						CONVERT(DATE, decision.createdon) AS [Created On],
+						decision.createdby AS [createdbyid],
+						CONVERT(DATE, decision.modifiedon) AS [Modified On],
+						decision.modifiedby AS [modifiedbyid],
+						decision.createdbyname AS [Created By Name],
+						decision.modifiedbyname AS [Modified By Name],
+						decision.ownerid AS [Owner Id],
+						decision.owneridname AS [Owner Name],
+						decision.owningbusinessunit AS [owningbusinessunitid],
+						decision.owninguser AS [owninguserid],
+						decision.owningteam AS [owningteamid],
+						decision.owningbusinessunitname AS [Owning Business Unit Name],
+						decision.statuscode AS [Status Code],
+						decision.statuscodename AS [Decisions Status],
+						decision.sensei_name AS [Decision Name],
+						decision.sensei_approver AS [Approver Id],
+						decision.sensei_assignedto AS [Assigned To],
+						decision.sensei_category AS [Category],
+						decision.sensei_categoryname AS [Category Name],
+						CONVERT(DATE, decision.sensei_datecreated) AS [Date Created],
+						CONVERT(DATE, decision.sensei_decisiondate) AS [Decision Date],
+						decision.sensei_description AS [Description],
+						CONVERT(DATE, decision.sensei_duedate) AS [Due Date],
+						decision.sensei_escalationmanager AS [Escalation Manager Id],
+						decision.sensei_escalationrequired AS [Escalation Required],
+						decision.sensei_escalationrequiredname AS [Escalation Required Name],
+						decision.sensei_portfolio AS [Portfolio Id],
+						decision.sensei_priority AS [Priority],
+						decision.sensei_priorityname AS [Priority Name],
+						decision.sensei_program AS [Program Id],
+						decision.sensei_project AS [Project Id],
+						decision.sensei_approvername AS [Approver Name],
+						decision.sensei_approveryominame AS [Approver Yomi Name],
+						decision.sensei_portfolioname AS [Portfolio Name],
+						decision.sensei_programname AS [Program Name],
+						decision.sensei_projectname AS [Project Name],
+						decision.sensei_assignedtoname AS [Assigned To Name],
+						decision.sensei_assignedtoyominame AS [Assigned To Yomi Name],
+						decision.sensei_escalationmanagername AS [Escalation Manager Name],
+						decision.sensei_escalationmanageryominame AS [Escalation Manager Yomi Name],
+						decision.sensei_id AS [Decision Internal Id],
+						decision.sensei_includeinprogramreport AS [Include In Program Report],
+						decision.sensei_includeinprogramreportname AS [Include In Program Report Name],
+						decision.sensei_includeinpsr AS [Include In PSR],
+						decision.sensei_includeinpsrname AS [Include In PSR Name],
+						p.sensei_projectid                                    AS Proj_ProjectId,
+					    p.sensei_program                                      AS Proj_ProgramId,
+				        p.sensei_name                                         AS Proj_ProjectName,
+						CAST(
+							COALESCE(
+								NULLIF(LTRIM(RTRIM(decision.sensei_program)), ''),
+								NULLIF(LTRIM(RTRIM(p.sensei_program)), '')
+									) AS NVARCHAR(100)
+							)     AS ProgramId_Resolved,
+										      CAST(
+				            COALESCE(
+				                NULLIF(LTRIM(RTRIM(decision.sensei_project)), ''),
+				                NULLIF(LTRIM(RTRIM(p.sensei_projectid)), '')
+				            ) AS NVARCHAR(100)
+				        ) AS ProjectId_Resolved,
+						    CAST(
+				    COALESCE(
+				                NULLIF(LTRIM(RTRIM(decision.sensei_portfolio)), ''),
+				                NULLIF(LTRIM(RTRIM(p.sensei_reportingportfolio)), ''),   -- from Project
+				                NULLIF(LTRIM(RTRIM(pg.sensei_portfolio)), '')            -- fallback from Program
+				            ) AS NVARCHAR(100)
+				        ) AS PortfolioId_Resolved,
+				
+					CASE 
+				        WHEN p.sensei_projectid IS NOT NULL THEN 'Project'
+				        WHEN pg.sensei_programid IS NOT NULL THEN 'Program'
+				        WHEN decision.sensei_portfolio IS NOT NULL THEN 'Portfolio'
+				        ELSE 'Unassigned'
+				    END AS [Decision Level],
+				
+						CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_decision&id=',[sensei_decisionid]) as Decision_URL
+				   FROM dbo.sensei_decision AS decision
+				        LEFT JOIN dbo.sensei_project AS p
+				               ON p.sensei_projectid = decision.sensei_project
+						LEFT JOIN dbo.sensei_program AS pg
+				            ON LTRIM(RTRIM(pg.sensei_programid)) = LTRIM(RTRIM(decision.sensei_program))
+					    CROSS JOIN (
+								  SELECT appmoduleid 
+									FROM appmodule 
+								   WHERE uniquename = 'sensei_kaizen'
+								   ) AS app
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

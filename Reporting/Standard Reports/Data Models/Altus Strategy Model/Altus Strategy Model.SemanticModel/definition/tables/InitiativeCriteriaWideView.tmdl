@@ -1,0 +1,190 @@
+table InitiativeCriteriaWideView
+
+	column Plan
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Plan]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Column Label'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column Label]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RankSortValue
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [RankSortValue]
+
+		annotation SummarizationSetBy = Automatic
+
+	column InitiativeType
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [InitiativeType]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initiative
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Initiative]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initiative (No Rank)'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Initiative (No Rank)]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InitiativeCriteriaWideView = calculated
+		mode: import
+		source = ```
+				
+				VAR RankedTable =
+				    ADDCOLUMNS(
+				        'Initiative Evaluation Prioritisation',
+				        "InitiativeRank", 'Initiative Evaluation Prioritisation'[Rank],   //  take rank directly
+				        "ScoreRaw",
+				            CALCULATE(
+				                MAX('Initiative Evaluation Prioritisation'[Score]),
+				                'Initiative Evaluation Prioritisation'[IEP Status] = "Active"
+				            ),
+				        "ScoreNorm",
+				            COALESCE(
+				                CALCULATE(
+				                    MAX('Initiative Evaluation Prioritisation'[Score]),
+				                    'Initiative Evaluation Prioritisation'[IEP Status] = "Active"
+				                ),
+				                0
+				            )   //  blank → 0 (only for calc)
+				    )
+				RETURN
+				UNION(
+				
+				    // Rank row (use given rank, display blank if 0)
+				    SELECTCOLUMNS(
+				        RankedTable,
+				        "Plan", [Prioritisation Plan Name],
+				        "Initiative",
+				            VAR RankNum = [InitiativeRank]
+				            VAR RankText =
+				                SWITCH(
+				                    TRUE(),
+				                    RankNum = 0, "",
+				                    RankNum < 10, "0" & RankNum,
+				                    RankNum < 100, "00" & RankNum,
+				                    RankNum
+				                )
+				            RETURN
+				                IF(RankNum = 0, [Initiative Name], RankText & " - " & [Initiative Name]),
+				        "Initiative (No Rank)", [Initiative Name],
+				        "Column Label", "Rank",
+				        "SortOrder", 1,
+				        "Value", IF([InitiativeRank] = 0, BLANK(), [InitiativeRank]),   //  hide 0 in display
+				        "RankSortValue", [InitiativeRank],
+				        "InitiativeType", BLANK()
+				    ),
+				
+				    // Score row (use ScoreNorm for calc but ScoreRaw for display)
+				    SELECTCOLUMNS(
+				        RankedTable,
+				        "Plan", [Prioritisation Plan Name],
+				        "Initiative",
+				            VAR RankNum = [InitiativeRank]
+				            VAR RankText =
+				                SWITCH(
+				                    TRUE(),
+				                    RankNum = 0, "",
+				                    RankNum < 10, "0" & RankNum,
+				                    RankNum < 100, "00" & RankNum,
+				                    RankNum
+				                )
+				            RETURN
+				                IF(RankNum = 0, [Initiative Name], RankText & " - " & [Initiative Name]),
+				        "Initiative (No Rank)", [Initiative Name],
+				        "Column Label", "Score",
+				        "SortOrder", 2,
+				        "Value", [ScoreRaw],          //  keep blank in display
+				        "RankSortValue", [InitiativeRank],
+				        "InitiativeType", BLANK()
+				    ),
+				
+				    // Initiative Type row
+				    SELECTCOLUMNS(
+				        ADDCOLUMNS(
+				            RankedTable,
+				            "InitiativeType", CALCULATE(SELECTEDVALUE('Initiative Evaluation Prioritisation'[Initiative Type]))
+				        ),
+				        "Plan", [Prioritisation Plan Name],
+				        "Initiative",
+				            VAR RankNum = [InitiativeRank]
+				            VAR RankText =
+				                SWITCH(
+				                    TRUE(),
+				                    RankNum = 0, "",
+				                    RankNum < 10, "0" & RankNum,
+				                    RankNum < 100, "00" & RankNum,
+				                    RankNum
+				                )
+				            RETURN
+				                IF(RankNum = 0, [Initiative Name], RankText & " - " & [Initiative Name]),
+				        "Initiative (No Rank)", [Initiative Name],
+				        "Column Label", "Initiative Type",
+				        "SortOrder", 3,
+				        "Value", [InitiativeType],
+				        "RankSortValue", [InitiativeRank],
+				        "InitiativeType", [InitiativeType]
+				    ),
+				
+				    // Evaluation Criteria rows
+				    SELECTCOLUMNS(
+				        RankedTable,
+				        "Plan", [Prioritisation Plan Name],
+				        "Initiative",
+				            VAR RankNum = [InitiativeRank]
+				            VAR RankText =
+				                SWITCH(
+				                    TRUE(),
+				                    RankNum = 0, "",
+				                    RankNum < 10, "0" & RankNum,
+				                    RankNum < 100, "00" & RankNum,
+				                    RankNum
+				                )
+				            RETURN
+				                IF(RankNum = 0, [Initiative Name], RankText & " - " & [Initiative Name]),
+				        "Initiative (No Rank)", [Initiative Name],
+				        "Column Label", [Evaluation Criteria Name],
+				        "SortOrder", 4,
+				        "Value", [Evaluation Point Name],
+				        "RankSortValue", [InitiativeRank],
+				        "InitiativeType", [Initiative Type]
+				    )
+				)
+				
+				```
+
+	annotation PBI_Id = dd1b85c88d6d4942907fd8be0e715e51
+

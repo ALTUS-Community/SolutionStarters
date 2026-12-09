@@ -1,0 +1,124 @@
+table 'Strategic Goal Portfolio'
+	lineageTag: ca8eea1f-d6c6-4a3a-9acc-7f89a6b6261c
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: a74cbf45-1834-47a1-811e-e400efecc7af
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category Name'
+		dataType: string
+		lineageTag: 2de03679-ae56-4748-9bc1-75262ea4700f
+		summarizeBy: none
+		sourceColumn: Investment Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 3dd3049f-0cab-4412-87d0-c71de0154311
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Status'
+		dataType: string
+		lineageTag: b37a93ed-c592-4d7f-8b89-201e31ca1718
+		summarizeBy: none
+		sourceColumn: Portfolio Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sponsor Name'
+		dataType: string
+		lineageTag: 6f717659-1050-4d1a-b61e-6dfa5806a932
+		summarizeBy: none
+		sourceColumn: Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name'
+		dataType: string
+		lineageTag: 5aafd58c-7c77-482f-9ea0-7fccba2865a9
+		summarizeBy: none
+		sourceColumn: Strategic Goal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		lineageTag: 8e7209a6-c628-4b7b-b054-eae4721de577
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Id'
+		dataType: string
+		lineageTag: d9d5357e-af9c-4130-8a5f-e7e49343ce94
+		summarizeBy: none
+		sourceColumn: Strategic Goal Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Portfolioid'
+		dataType: string
+		isHidden
+		lineageTag: 944df211-7cb0-4f0a-8785-e993d8d7bbf6
+		summarizeBy: none
+		sourceColumn: Strategic Goal Portfolioid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Goal Portfolio' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    	SELECT
+				    ssp.sensei_portfolioid AS [Portfolio Id],
+				    ssp.sensei_strategicgoalid AS [Strategic Goal Id],
+				    ssp.sensei_strategicgoal_sensei_portfolioid AS [Strategic Goal Portfolioid],
+				    p.sensei_departmentname as [Department Name],
+				    p.sensei_investmentcategoryname as [Investment Category Name],
+				    p.sensei_name as [Portfolio Name],
+				    p.[statuscodename] as [Portfolio Status],
+				    p.[sensei_sponsorname] as [Sponsor Name],
+				    sg.[sensei_name] as [Strategic Goal Name]
+				FROM
+				    sensei_strategicgoal_sensei_portfolio AS ssp
+				LEFT JOIN
+				    sensei_portfolio AS p
+				    ON ssp.sensei_portfolioid = p.[sensei_portfolioid]
+				LEFT JOIN
+				    [sensei_strategicgoal] AS sg
+				    ON ssp.sensei_strategicgoalid = sg.[sensei_strategicgoalid]
+				
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				    
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

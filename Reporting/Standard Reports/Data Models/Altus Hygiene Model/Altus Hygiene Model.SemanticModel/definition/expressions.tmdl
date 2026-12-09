@@ -1,0 +1,25 @@
+expression Environment = "YOUR-ORG.crm.dynamics.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// Id of the Altus app module, used to build record links. Null (links then omit the app) if the app module is not found.
+expression 'App Module Id' =
+		let
+			Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+			Source = Value.NativeQuery(Dataverse, "SELECT appmoduleid FROM appmodule WHERE uniquename = 'sensei_kaizen'", null, [EnableFolding = false]),
+			Id = if Table.RowCount(Source) = 0 then null else Text.From(Source{0}[appmoduleid])
+		in
+			Id
+
+	annotation PBI_ResultType = Text
+
+/// Builds the link that opens a record in the Altus model-driven app.
+expression 'Record URL' =
+		(EntityName as text, RecordId as text) as text =>
+			"https://" & Environment & "/main.aspx?"
+				& (if #"App Module Id" = null then "" else "appid=" & #"App Module Id" & "&")
+				& "pagetype=entityrecord&etn=" & EntityName & "&id=" & RecordId
+
+	annotation PBI_ResultType = Function

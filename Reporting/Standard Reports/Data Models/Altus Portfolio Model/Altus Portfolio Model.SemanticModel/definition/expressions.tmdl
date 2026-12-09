@@ -1,0 +1,60 @@
+expression GenerateDates =
+		(StartDate, FinishDate) =>    {
+		        let
+		            Dates = List.DateTimes(
+		                StartDate, Duration.Days(DateTime.Date(FinishDate) - DateTime.Date(StartDate)) + 1, #duration(
+		                    1, 0, 0, 0
+		                )
+		            ),
+		            FinalTable = Table.FromList(Dates, Splitter.SplitByNothing(), null, null, ExtraValues.Error)
+		        in
+		            FinalTable
+		    }
+	lineageTag: 3fd4d458-9c6e-4de8-bf50-c07bc6bab24a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression Environment = "YOUR-ORG.crm.dynamics.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f4d85b74-d1e4-41d2-bc62-233bc81c0c15
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Database = "YOUR-ORG" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0111b7ea-d497-46aa-a44a-d57e3fd21577
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression WorkspaceId = "00000000-0000-0000-0000-000000000000" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 08802340-6f74-4204-92b7-f48c38cf2f7f
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression ProjectReportId = null meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	lineageTag: 35234af3-92a0-4f22-8634-b4436cd1b440
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression ProgramReportId = null meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	lineageTag: 7a23020d-5dba-4667-bbc3-b50de52433dc
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression PortfolioReportId = null meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	lineageTag: 4529bd14-bbd6-4da8-a15a-bf85fa3e7713
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

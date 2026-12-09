@@ -1,0 +1,34 @@
+table 'Audit User'
+
+	column 'User Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: User Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Audit User' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT u.systemuserid AS [User Id], u.fullname AS [Full Name]
+						FROM dbo.systemuser AS u
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"User Id", type text}, {"Full Name", type text}}),
+					Lowered = Table.TransformColumns(Typed, {{"User Id", Text.Lower, type text}})
+				in
+					Lowered
+				```
+
+	annotation PBI_ResultType = Table

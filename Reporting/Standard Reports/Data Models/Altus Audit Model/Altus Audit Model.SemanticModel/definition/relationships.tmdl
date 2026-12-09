@@ -1,0 +1,11 @@
+relationship 9d537292-bbaa-4bd8-838f-342dfd194631
+	fromColumn: 'Audit'.'Record Id'
+	toColumn: 'Audit Record'.'Record Id'
+
+relationship 5d7de0a2-81ab-4040-9ac1-40690b1147f3
+	fromColumn: 'Audit'.'User Id'
+	toColumn: 'Audit User'.'User Id'
+
+relationship b22935b5-4b2c-4794-b9fb-4e021a4f44a1
+	fromColumn: 'Audit'.'Action Id'
+	toColumn: 'Audit Action'.'Action Id'

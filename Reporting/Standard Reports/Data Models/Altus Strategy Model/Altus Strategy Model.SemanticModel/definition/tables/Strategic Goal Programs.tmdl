@@ -1,0 +1,137 @@
+table 'Strategic Goal Programs'
+	lineageTag: 7f4804f6-20db-433c-b716-a2f4244a49c7
+
+	column 'Department Name'
+		dataType: string
+		lineageTag: bb5e5b56-24fd-4dd8-b912-c516a1db4dd7
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 463ce0b9-3d10-412c-9ca6-052508416990
+		summarizeBy: none
+		sourceColumn: Finish Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 2108e994-9d00-4613-9f72-e82cf8b66535
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 8ea9427b-2248-4d69-a21f-6ffc8c12c597
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sponsor Name'
+		dataType: string
+		lineageTag: 583ef82c-39c7-4c5f-b7f2-467167692f61
+		summarizeBy: none
+		sourceColumn: Sponsor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bed52f3b-bd15-4262-96ca-bc89266da3e8
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name'
+		dataType: string
+		lineageTag: 8c2868e3-5e1e-4b81-b8d8-833e2a3bf9ef
+		summarizeBy: none
+		sourceColumn: Strategic Goal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		lineageTag: 5854aba6-63fa-4cda-8d52-a9b9be7a3b2c
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Id'
+		dataType: string
+		lineageTag: 2426f326-47bc-4ed4-936c-8e1bb6e994ad
+		summarizeBy: none
+		sourceColumn: Strategic Goal Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic goal Programid'
+		dataType: string
+		isHidden
+		lineageTag: 1d4f951c-9bf2-4d8d-9aaa-03b73c3bdbfd
+		summarizeBy: none
+		sourceColumn: Strategic goal Programid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Goal Programs' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				
+				        	SELECT
+				    ssp.sensei_programid AS [Program Id],
+				    ssp.sensei_strategicgoalid AS [Strategic Goal Id],
+				    ssp.sensei_strategicgoal_sensei_programid AS [Strategic goal Programid],
+				    p.sensei_departmentname as [Department Name],
+				    p.sensei_finishdate as [Finish Date],
+				    p.sensei_portfolioname as [Portfolio Name],
+				    p.sensei_name as [Program Name],
+				    p.sensei_sponsorname as [Sponsor Name],
+				    p.sensei_startdate as [Start Date],
+				    sg.sensei_name as [Strategic Goal Name]
+				    
+				FROM
+				    sensei_strategicgoal_sensei_program AS ssp
+				LEFT JOIN
+				    sensei_program AS p
+				    ON ssp.sensei_programid = p.[sensei_programid]
+				LEFT JOIN
+				    [sensei_strategicgoal] AS sg
+				    ON ssp.sensei_strategicgoalid = sg.[sensei_strategicgoalid]
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				    
+				    
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

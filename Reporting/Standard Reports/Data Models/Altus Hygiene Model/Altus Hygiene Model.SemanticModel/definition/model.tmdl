@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Environment","App Module Id","Record URL","Resource Hygiene","Project Hygiene","Inactive Resource","Inactive Resource Project","Inactive Resource Task","Inactive Resource Request","Register Hygiene","Last Refresh"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Resource Hygiene'
+ref table 'Project Hygiene'
+ref table 'Inactive Resource'
+ref table 'Inactive Resource Project'
+ref table 'Inactive Resource Task'
+ref table 'Inactive Resource Request'
+ref table 'Register Hygiene'
+ref table 'Hygiene Measures'
+ref table 'Last Refresh'

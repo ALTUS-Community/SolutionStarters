@@ -1,0 +1,321 @@
+table 'Strategic Goal'
+	lineageTag: 3d19dc22-4f84-4dd2-a6ca-f6a8f6d8ba81
+
+	column 'Strategic Goal Id'
+		dataType: string
+		lineageTag: 18a217ca-1bbc-485b-b5e9-e18854800f74
+		summarizeBy: none
+		sourceColumn: Strategic Goal Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: c8bf8834-f78d-468f-95e5-6293f8c33398
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		lineageTag: dd509f85-f559-48ca-bed3-447ba8d3439a
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: ed313a41-c461-4204-944c-919e902db8e0
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		lineageTag: 280a3fa2-8aaf-477e-8b1d-d402b75570b8
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 379683ba-d4b8-40cc-b666-cfa3846a6dce
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 9c987f41-0c75-4f44-86b6-96d2469b6c38
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: 8dc81cb2-6e37-43d0-b71f-0b4a8b10d1ac
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: d0478128-3a83-4640-879b-795c52077a59
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		lineageTag: a24959ff-fccb-47d2-a7ad-6bb8574059f5
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		lineageTag: c2dc674c-2ea2-4321-abe4-f864a826331d
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		lineageTag: fa2ad944-9aa7-4e56-b4c1-3ba420329a41
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: baa85128-ea40-434d-a353-0e2de3ea82cf
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5444b8e-1926-4cab-a24a-abc7b7c0515f
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Status'
+		dataType: string
+		lineageTag: 1b00fdee-0bcf-4da5-97af-9f1a51db6f68
+		summarizeBy: none
+		sourceColumn: Strategic Goal Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Goal Name'
+		dataType: string
+		lineageTag: caf36389-bd1f-41db-bf11-a3dffbe2c684
+		summarizeBy: none
+		sourceColumn: Strategic Goal Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objective
+		dataType: string
+		lineageTag: 7050bd35-8bba-46bd-ac4b-b5d59b49704c
+		summarizeBy: none
+		sourceColumn: Objective
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		lineageTag: 74e76b12-32c4-4175-84db-056097f334df
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		lineageTag: 97a7cac5-5907-4e24-8bc6-39288496cb1e
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scale
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f918e0e-1e14-4591-a63e-bd86882cf1b6
+		summarizeBy: sum
+		sourceColumn: Scale
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scale Name'
+		dataType: string
+		lineageTag: 60c247fb-3660-466f-9895-d6e42b6de386
+		summarizeBy: none
+		sourceColumn: Scale Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme'
+		dataType: string
+		lineageTag: a2055df3-db4a-4784-b08f-b9c3426b33cd
+		summarizeBy: none
+		sourceColumn: Strategic Theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: d21adcbb-9fc1-4911-b9e0-71b3007d50a5
+		summarizeBy: none
+		sourceColumn: Target Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Unit of Measure'
+		dataType: int64
+		formatString: 0
+		lineageTag: 16189049-7e79-4372-aae8-84aa52379915
+		summarizeBy: sum
+		sourceColumn: Unit of Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit of Measure Name'
+		dataType: string
+		lineageTag: 4a6ea664-8184-4e5d-b5d6-0ace267153d5
+		summarizeBy: none
+		sourceColumn: Unit of Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: a56833de-10c6-4439-9942-b39104a24e01
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 61b545c8-860d-4a59-a2bd-877ef254a2be
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 83c92e47-c7cc-4308-8e42-13308803f81c
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategic Theme Name'
+		dataType: string
+		lineageTag: 2f6555d6-3202-4802-a439-aa73bad5438c
+		summarizeBy: none
+		sourceColumn: Strategic Theme Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Strategic Goal' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						strategicgoal.sensei_strategicgoalid AS [Strategic Goal Id],
+						strategicgoal.createdon AS [Created On],
+						strategicgoal.createdby AS [createdbyid],
+						strategicgoal.modifiedon AS [Modified On],
+						strategicgoal.modifiedby AS [modifiedbyid],
+						strategicgoal.createdbyname AS [Created By Name],
+						strategicgoal.modifiedbyname AS [Modified By Name],
+						strategicgoal.ownerid AS [Owner Id],
+						strategicgoal.owneridname AS [Owner Name],
+						strategicgoal.owningbusinessunit AS [owningbusinessunitid],
+						strategicgoal.owninguser AS [owninguserid],
+						strategicgoal.owningteam AS [owningteamid],
+						strategicgoal.owningbusinessunitname AS [Owning Business Unit Name],
+						strategicgoal.statuscode AS [Status Code],
+						strategicgoal.statuscodename AS [Strategic Goal Status],
+						strategicgoal.sensei_name AS [Strategic Goal Name],
+						strategicgoal.sensei_objective AS [Objective],
+						strategicgoal.sensei_portfolio AS [Portfolio Id],
+						strategicgoal.sensei_program AS [Program Id],
+						strategicgoal.sensei_scale AS [Scale],
+						strategicgoal.sensei_scalename AS [Scale Name],
+						strategicgoal.sensei_strategictheme AS [Strategic Theme],
+						strategicgoal.sensei_targetdate AS [Target Date],
+						strategicgoal.sensei_unitofmeasure AS [Unit of Measure],
+						strategicgoal.sensei_unitofmeasurename AS [Unit of Measure Name],
+						strategicgoal.sensei_value AS [Value],
+						strategicgoal.sensei_portfolioname AS [Portfolio Name],
+						strategicgoal.sensei_programname AS [Program Name],
+						strategicgoal.sensei_strategicthemename AS [Strategic Theme Name]
+				   FROM dbo.sensei_strategicgoal AS strategicgoal
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

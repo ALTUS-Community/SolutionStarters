@@ -1,0 +1,31 @@
+table PortfolioReport
+	isHidden
+	lineageTag: f4f8eb36-f6a5-49cd-b0a3-86a76bca2e34
+
+	column Id
+		dataType: string
+		isHidden
+		lineageTag: 35bfa8f3-faf0-46d5-9644-96884504ce57
+		summarizeBy: none
+		sourceColumn: Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PortfolioReport = m
+		mode: import
+		source =
+				let
+				    Source = PortfolioReportId,
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Id"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

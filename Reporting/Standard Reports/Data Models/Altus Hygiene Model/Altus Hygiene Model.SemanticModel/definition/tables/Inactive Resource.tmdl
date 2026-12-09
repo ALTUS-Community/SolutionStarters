@@ -1,0 +1,46 @@
+table 'Inactive Resource'
+
+	column 'Resource Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Resource URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inactive Resource' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT
+							r.sensei_bookableresourceid AS [Resource Id],
+							r.sensei_name AS [Resource Name]
+						FROM dbo.sensei_bookableresource AS r
+						WHERE r.statuscode = 2            -- Inactive
+						  AND r.sensei_resourcetype = 955000001   -- Named
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Resource Id", type text}, {"Resource Name", type text}}),
+					WithUrl = Table.AddColumn(Typed, "Resource URL", each #"Record URL"("sensei_bookableresource", [Resource Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table

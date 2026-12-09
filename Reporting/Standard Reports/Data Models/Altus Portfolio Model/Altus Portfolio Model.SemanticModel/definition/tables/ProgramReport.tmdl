@@ -1,0 +1,31 @@
+table ProgramReport
+	isHidden
+	lineageTag: 12ca62a6-ce7a-4e77-ae21-43b855516eab
+
+	column Id
+		dataType: string
+		isHidden
+		lineageTag: f0c68e63-2253-4c03-9855-703dffe7ddb7
+		summarizeBy: none
+		sourceColumn: Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProgramReport = m
+		mode: import
+		source =
+				let
+				    Source = ProgramReportId,
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Id"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

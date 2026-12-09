@@ -1,0 +1,568 @@
+table Resources
+
+	column 'Bookable Resource Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Bookable Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On Behalf By Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modified On Behalf By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Sequence Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Import Sequence Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Transaction Currency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Currency Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Transaction Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Base'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Cost Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Default Cost Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Default Cost Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise Calendar'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Enterprise Calendar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Resource Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: External Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External System'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: External System
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Lock'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Field Lock
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Capacity Calculation Completion'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Last Capacity Calculation Completion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origin of Change'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin of Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Role'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Primary Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Resource'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Related Resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Department'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Resource Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Department Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Type'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Resource Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Type Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Role Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Role Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 1'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Secondary Role 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 2'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Secondary Role 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sell Rate'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Sell Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sell Rate Base'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Sell Rate Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Utilization'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Target Utilization
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Manager'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Required'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		sourceColumn: Timesheet Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Required Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Required Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Time Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trigger Capacity Calculation'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Trigger Capacity Calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column User
+		dataType: string
+		summarizeBy: none
+		sourceColumn: User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Default Cost Category Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Default Cost Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise Calendar Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Enterprise Calendar Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External System Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: External System Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager Yomi Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line Manager Yomi Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Role Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Primary Role Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related Resource Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Related Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 1 Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Secondary Role 1 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Role 2 Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Secondary Role 2 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: User Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resources = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+						resource.sensei_bookableresourceid AS [Bookable Resource Id],
+						resource.createdon AS [Created On],
+						resource.createdby AS [Created By],
+						resource.modifiedon AS [Modified On],
+						resource.modifiedby AS [Modified By],
+						resource.createdbyname AS [Created By Name],
+						resource.modifiedbyname AS [Modified By Name],
+						resource.modifiedonbehalfbyname AS [Modified On Behalf By Name],
+						resource.ownerid AS [Owner Id],
+						resource.owneridname AS [Owner Name],
+						resource.owningbusinessunit AS [Owning Business Unit],
+						resource.owninguser AS [Owning User],
+						resource.owningteam AS [Owning Team],
+						resource.owningbusinessunitname AS [Owning Business Unit Name],
+						resource.statuscode AS [Status Code],
+						resource.statuscodename AS [Resource Status],
+						resource.importsequencenumber AS [Import Sequence Number],
+						resource.sensei_name AS [Resource Name],
+						resource.sensei_cost AS [Cost],
+						resource.transactioncurrencyid AS [Transaction Currency Id],
+						resource.transactioncurrencyidname AS [Transaction Currency Name],
+						resource.exchangerate AS [Exchange Rate],
+						resource.sensei_cost_base AS [Cost Base],
+						resource.sensei_defaultcostcategory AS [Default Cost Category],
+						resource.sensei_enddate AS [End Date],
+						resource.sensei_enterprisecalendar AS [Enterprise Calendar],
+						resource.sensei_externalresourceid AS [External Resource Id],
+						resource.sensei_externalsystem AS [External System],
+						resource.sensei_fieldlock AS [Field Lock],
+						resource.sensei_lastcapacitycalculationcompletion AS [Last Capacity Calculation Completion],
+						resource.sensei_linemanager AS [Line Manager],
+						resource.sensei_location AS [Location],
+						resource.sensei_originofchange AS [Origin of Change],
+						resource.sensei_primaryrole AS [Primary Role],
+						resource.sensei_relatedresource AS [Related Resource],
+						resource.sensei_resourcedepartment AS [Resource Department],
+						resource.sensei_resourcedepartmentname AS [Resource Department Name],
+						resource.sensei_resourcetype AS [Resource Type],
+						resource.sensei_resourcetypename AS [Resource Type Name],
+						resource.sensei_role AS [Role],
+						resource.sensei_rolename AS [Role Name],
+						resource.sensei_secondaryrole1 AS [Secondary Role 1],
+						resource.sensei_secondaryrole2 AS [Secondary Role 2],
+						resource.sensei_sellrate AS [Sell Rate],
+						resource.sensei_sellrate_base AS [Sell Rate Base],
+						resource.sensei_startdate AS [Start Date],
+						resource.sensei_targetutilization AS [Target Utilization],
+						resource.sensei_timesheetmanager AS [Timesheet Manager],
+						resource.sensei_timesheetrequired AS [Timesheet Required],
+						resource.sensei_timesheetrequiredname AS [Timesheet Required Name],
+						resource.sensei_timezone AS [Time Zone],
+						resource.sensei_triggercapacitycalculation AS [Trigger Capacity Calculation],
+						resource.sensei_user AS [User],
+						resource.sensei_defaultcostcategoryname AS [Default Cost Category Name],
+						resource.sensei_enterprisecalendarname AS [Enterprise Calendar Name],
+						resource.sensei_externalsystemname AS [External System Name],
+						resource.sensei_linemanagername AS [Line Manager Name],
+						resource.sensei_linemanageryominame AS [Line Manager Yomi Name],
+						resource.sensei_primaryrolename AS [Primary Role Name],
+						resource.sensei_relatedresourcename AS [Related Resource Name],
+						resource.sensei_secondaryrole1name AS [Secondary Role 1 Name],
+						resource.sensei_secondaryrole2name AS [Secondary Role 2 Name],
+						resource.sensei_timesheetmanagername AS [Timesheet Manager Name],
+						resource.sensei_username AS [User Name]
+				  FROM  dbo.sensei_bookableresource AS resource					
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

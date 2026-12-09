@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "0723c234bfada8b85851",
+  "position": {
+    "x": 12.299422120682705,
+    "y": 100.28759575325898,
+    "z": 17000,
+    "height": 317.892756349953,
+    "width": 526.982932401559,
+    "tabOrder": 14000
+  },
+  "visualGroup": {
+    "displayName": "Risk Matrix Group - Details",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

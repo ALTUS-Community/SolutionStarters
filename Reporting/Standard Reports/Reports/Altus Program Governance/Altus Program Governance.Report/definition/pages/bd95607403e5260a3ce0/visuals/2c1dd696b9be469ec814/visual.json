@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "2c1dd696b9be469ec814",
+  "position": {
+    "x": 443.42427093132648,
+    "y": 100.24459078080903,
+    "z": 13001,
+    "height": 450.64910630291627,
+    "width": 812.06289477220821,
+    "tabOrder": 13501
+  },
+  "visualGroup": {
+    "displayName": "Decisions",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

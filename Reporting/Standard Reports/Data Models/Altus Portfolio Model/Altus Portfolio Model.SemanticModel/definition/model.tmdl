@@ -1,0 +1,126 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+extendedProperty SQLBI_BRAVO_ManageDatesConfiguration =
+		{
+		  "templateUri": "file:///C:/Users/USER/AppData/Local/Bravo/.temp/ManageDates/Templates/Config-07.template.json",
+		  "isCurrent": false,
+		  "isCustom": false,
+		  "name": "Config-07",
+		  "description": "Weekly calendar",
+		  "isoFormat": "en-AU",
+		  "isoTranslation": "en-AU",
+		  "autoScan": 0,
+		  "onlyTablesColumns": [],
+		  "exceptTablesColumns": [],
+		  "isoCountry": "US",
+		  "firstYear": 2000,
+		  "lastYear": 2075,
+		  "autoNaming": 1,
+		  "targetMeasures": [],
+		  "defaults": {
+		    "firstFiscalMonth": 7,
+		    "firstDayOfWeek": 1,
+		    "workingDayType": "Working day",
+		    "nonWorkingDayType": "Non-working day",
+		    "typeStartFiscalYear": 1,
+		    "quarterWeekType": 445,
+		    "weeklyType": 0
+		  },
+		  "dateAvailable": true,
+		  "dateEnabled": true,
+		  "dateTableName": "Dim_Date",
+		  "dateTableValidation": 1,
+		  "dateReferenceTableName": "DateAutoTemplate",
+		  "dateReferenceTableValidation": 1,
+		  "holidaysAvailable": true,
+		  "holidaysEnabled": false,
+		  "holidaysTableName": "Holidays",
+		  "holidaysTableValidation": 0,
+		  "holidaysDefinitionTableName": "HolidaysDefinition",
+		  "holidaysDefinitionTableValidation": 0,
+		  "timeIntelligenceAvailable": true,
+		  "timeIntelligenceEnabled": false
+		}
+
+annotation PBI_QueryOrder = ["Project Financials","Project","Programs","Portfolio","Task Financials","Tasks","Assumption","Baseline","Task Baseline","Financial Transaction","Financial Item","Financial Category","Risks","Risks Consequence","Decisions","Strategic Goal","Deliverables","Stakeholders","Strategic Themes","Constraints","Ideas","Issues","Change Requests","Lesson Learned","Predecessor Dependency","Successor Dependency","Benefits","Key Dates","Status Updates","Business Unit","User","Fiscalperiod","Date","Calendar Exception","Configsettings","Timesheet Period","GenerateDates","Environment","Database","WorkspaceId","ProjectReportId","ProgramReportId","PortfolioReportId","Risks Likelihood","Risk Score Filter","Resources","Resource Assignment","Resource Capacity","Resource Requests","ProjectBridge","Workspace","ProjectReport","ProgramReport","Project Stages","PortfolioReport","Altus Transaction Currency"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Assumption
+ref table Baseline
+ref table 'Task Baseline'
+ref table 'Task Financials'
+ref table 'Financial Transaction'
+ref table 'Financial Item'
+ref table 'Financial Category'
+ref table Risks
+ref table Decisions
+ref table 'Strategic Goal'
+ref table Deliverables
+ref table Stakeholders
+ref table Constraints
+ref table Ideas
+ref table Challenge
+ref table 'Idea Links'
+ref table 'Innovation Measures'
+ref table Issues
+ref table 'Change Requests'
+ref table 'Lesson Learned'
+ref table Benefits
+ref table Tasks
+ref table 'Key Dates'
+ref table 'Status Updates'
+ref table Fiscalperiod
+ref table Configsettings
+ref table 'Timesheet Period'
+ref table 'Strategic Themes'
+ref table User
+ref table Date
+ref table Measure
+ref table 'Calendar Exception'
+ref table 'Project Financials'
+ref table Programs
+ref table Portfolio
+ref table Project
+ref table 'Business Unit'
+ref table 'Risks Consequence'
+ref table 'Risks Likelihood'
+ref table 'Risk Score Filter'
+ref table 'Predecessor Dependency'
+ref table 'Successor Dependency'
+ref table MeasureNames
+ref table Resources
+ref table 'Resource Assignment'
+ref table 'Resource Capacity'
+ref table 'Resource Requests'
+ref table 'Resource Slicer'
+ref table ProjectBridge
+ref table Workspace
+ref table ProjectReport
+ref table ProgramReport
+ref table 'Project Stages'
+ref table 'Portfolio EntityType'
+ref table PortfolioReport
+ref table 'Work Measures'
+ref table 'Work Task Status'
+ref table 'Work Risk KPI'
+ref table 'Work Issue KPI'
+ref table 'Work Decision KPI'
+ref table 'Work Change Request KPI'
+ref table 'Work Deliverable KPI'
+ref role RLS_Work
+ref table 'Resource Slicer Portfolio'
+ref table 'Altus Transaction Currency'
+
+ref cultureInfo en-US
+

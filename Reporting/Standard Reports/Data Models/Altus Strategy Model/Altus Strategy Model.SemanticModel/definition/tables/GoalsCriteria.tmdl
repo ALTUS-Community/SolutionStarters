@@ -1,0 +1,105 @@
+table GoalsCriteria
+	isHidden
+
+	column 'Strategic Goal'
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Strategic Goal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initiative
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Initiative]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Column Label'
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GoalsCriteria = calculated
+		mode: import
+		source = ```
+				
+				UNION(
+				
+				    // Evaluation Point Name
+				    SELECTCOLUMNS(
+				        'Strategic Goals Evaluation Initiative',
+				        "Strategic Goal", 'Strategic Goals Evaluation Initiative'[Strategic Goal Name],
+				        "Initiative", 'Strategic Goals Evaluation Initiative'[Initiative Name],
+				        "Column Label", "Evaluation Point",
+				        "SortOrder", 1,
+				        "Value", 'Strategic Goals Evaluation Initiative'[Evaluation Point Name]
+				    ),
+				
+				    // Objective
+				    SELECTCOLUMNS(
+				        'Strategic Goals Evaluation Initiative',
+				        "Strategic Goal", 'Strategic Goals Evaluation Initiative'[Strategic Goal Name],
+				        "Initiative", 'Strategic Goals Evaluation Initiative'[Initiative Name],
+				        "Column Label", "Objective",
+				        "SortOrder", 2,
+				        "Value", 'Strategic Goals Evaluation Initiative'[Objective]
+				    ),
+				
+				    // Target Date
+				    SELECTCOLUMNS(
+				        'Strategic Goals Evaluation Initiative',
+				        "Strategic Goal", 'Strategic Goals Evaluation Initiative'[Strategic Goal Name],
+				        "Initiative", 'Strategic Goals Evaluation Initiative'[Initiative Name],
+				        "Column Label", "Target Date",
+				        "SortOrder", 3,
+				        "Value", FORMAT('Strategic Goals Evaluation Initiative'[Target Date], "dd-mmm-yyyy")
+				    ),
+				
+				    // Unit of Measure
+				    SELECTCOLUMNS(
+				        'Strategic Goals Evaluation Initiative',
+				        "Strategic Goal", 'Strategic Goals Evaluation Initiative'[Strategic Goal Name],
+				        "Initiative", 'Strategic Goals Evaluation Initiative'[Initiative Name],
+				        "Column Label", "Unit of Measure",
+				        "SortOrder", 4,
+				        "Value", 'Strategic Goals Evaluation Initiative'[Unit of Measure Name]
+				    ),
+				
+				    // Value
+				    SELECTCOLUMNS(
+				        'Strategic Goals Evaluation Initiative',
+				        "Strategic Goal", 'Strategic Goals Evaluation Initiative'[Strategic Goal Name],
+				        "Initiative", 'Strategic Goals Evaluation Initiative'[Initiative Name],
+				        "Column Label", "Value",
+				        "SortOrder", 5,
+				        "Value", 'Strategic Goals Evaluation Initiative'[Value]
+				    )
+				)
+				
+				```
+
+	annotation PBI_Id = 28f51af26c68407e8fb4e1aa571e5a44
+

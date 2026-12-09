@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "099a2b83958d07998506",
+  "displayName": "Finance Tooltip",
+  "displayOption": "ActualSize",
+  "height": 110,
+  "width": 220,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

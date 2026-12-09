@@ -1,0 +1,31 @@
+table ProjectReport
+	isHidden
+	lineageTag: 84a19336-038e-458f-b3b2-bcdd5684101a
+
+	column Id
+		dataType: string
+		isHidden
+		lineageTag: a75569c2-5fc6-40ad-9f7a-0943dc511b23
+		summarizeBy: none
+		sourceColumn: Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProjectReport = m
+		mode: import
+		source =
+				let
+				    Source = ProjectReportId,
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Id"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

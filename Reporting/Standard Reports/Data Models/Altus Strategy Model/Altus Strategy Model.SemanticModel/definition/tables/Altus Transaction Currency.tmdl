@@ -1,0 +1,95 @@
+table 'Altus Transaction Currency'
+
+	column createdon
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: createdon
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencyname
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currencyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencyprecision
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: currencyprecision
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencysymbol
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currencysymbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchangerate
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: exchangerate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column isocurrencycode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: isocurrencycode
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscodename
+		dataType: string
+		summarizeBy: none
+		sourceColumn: statuscodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactioncurrencyid
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transactioncurrencyid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Altus Transaction Currency' = m
+		mode: import
+		source =
+				let
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    SQL = "
+				        SELECT
+				            trans.createdon AS createdon,
+				            trans.currencyname AS currencyname,
+				            trans.currencyprecision AS currencyprecision,
+				            trans.currencysymbol AS currencysymbol,
+				            trans.exchangerate AS exchangerate,
+				            trans.isocurrencycode AS isocurrencycode,
+				            trans.statuscodename AS statuscodename,
+				            trans.transactioncurrencyid AS transactioncurrencyid
+				        FROM dbo.transactioncurrency AS trans
+				        INNER JOIN dbo.organization AS org
+				            ON trans.transactioncurrencyid = org.basecurrencyid
+				        WHERE trans.exchangerate = 1.0
+				    ",
+				    Source = Value.NativeQuery(
+				        Dataverse,
+				        SQL,
+				        null,
+				        [EnableFolding = true]
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,715 @@
+table 'Task Financials'
+	lineageTag: 2ffe9496-ad4a-4e93-a891-c6fd4971a6c1
+
+	column 'Task Id'
+		dataType: string
+		lineageTag: e0b2e08b-12b3-4047-95b2-fda0df789817
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 5565320c-0899-49b5-9fd7-35145ed24580
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By Id'
+		dataType: string
+		lineageTag: 0370c9d9-bb59-4772-a72a-23905d484d9d
+		summarizeBy: none
+		sourceColumn: Created By Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 5f879c5e-90b1-45ef-a8b8-f68909b74e0b
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modified By Id'
+		dataType: string
+		lineageTag: fc74474b-804b-45a7-87f7-1864cf30ddbd
+		summarizeBy: none
+		sourceColumn: Modified By Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 7bb0a976-267e-4d19-ae77-cb586241625d
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: 62e1c01d-d7b3-435d-a24e-d1029b564a57
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: fc7ca274-454d-4014-b2f2-7cea483eab9c
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 453ce288-b228-4219-903c-2bd96d51ae50
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Id'
+		dataType: string
+		lineageTag: b4a686ee-2046-4efc-b016-ea1e40ceae93
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User Id'
+		dataType: string
+		lineageTag: bc8ea190-19b2-4d60-a952-8cd22e13e5ed
+		summarizeBy: none
+		sourceColumn: Owning User Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team Id'
+		dataType: string
+		lineageTag: 49507646-79c8-4f75-a434-0ce34e36e410
+		summarizeBy: none
+		sourceColumn: Owning Team Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 02f488f5-0dac-49a5-bdc2-ec91edeb56b5
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9feac844-ffa3-4d79-983f-d1b54a3d1c4b
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Status'
+		dataType: string
+		lineageTag: 63e60b7e-ec22-4d20-8b54-131912ec2666
+		summarizeBy: none
+		sourceColumn: Task Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Name'
+		dataType: string
+		lineageTag: f931235e-50b9-43b4-9a25-c69a796b101f
+		summarizeBy: none
+		sourceColumn: Task Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: 10b75fe2-3c66-4524-b083-3a377017dc8d
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 2773f0e8-b554-4d69-9da5-73f99b04a589
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucket Id'
+		dataType: string
+		lineageTag: d579887f-0856-40b4-b6fe-3224706ff179
+		summarizeBy: none
+		sourceColumn: Bucket Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 12614d78-798f-46ea-8747-7526165efc90
+		summarizeBy: count
+		sourceColumn: Category Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: f261c2a3-076e-401b-a80f-80e4d970d35a
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 290c8dae-a7f5-4b69-ba42-7cbc5a52b2b8
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Duration
+		dataType: double
+		lineageTag: e163712e-544b-44ab-a083-357782dccb69
+		summarizeBy: sum
+		sourceColumn: Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Effort
+		dataType: double
+		lineageTag: d4b09481-0e20-4e46-b737-4e7d37bda57f
+		summarizeBy: sum
+		sourceColumn: Effort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Completed'
+		dataType: double
+		lineageTag: 934488f2-4850-4a29-8abb-21fdf134a881
+		summarizeBy: sum
+		sourceColumn: Effort Completed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining Override'
+		dataType: double
+		lineageTag: f87018ec-23ba-4ac4-99d1-38fc16400517
+		summarizeBy: sum
+		sourceColumn: Effort Remaining Override
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'External Parent Task Id'
+		dataType: string
+		lineageTag: 59f55464-f0a8-4021-9606-a497b78ad006
+		summarizeBy: none
+		sourceColumn: External Parent Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Project Id'
+		dataType: string
+		lineageTag: 96341ed7-eaf0-4202-98be-b258b55e3511
+		summarizeBy: none
+		sourceColumn: External Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Task Id'
+		dataType: string
+		lineageTag: 57f8e3b1-481e-47bb-88cd-20f86f01b150
+		summarizeBy: none
+		sourceColumn: External Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Lock'
+		dataType: string
+		lineageTag: 2adf2967-12b4-4471-98b3-c95bbf7e8a03
+		summarizeBy: none
+		sourceColumn: Field Lock
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: d025080b-88dc-4fbb-9a8f-af4cc9aa8a1d
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Sync Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: c08d0845-8143-4ea6-a4c7-e448a5bfe93c
+		summarizeBy: none
+		sourceColumn: Last Sync Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Level
+		dataType: int64
+		formatString: 0
+		lineageTag: 877fe69d-8163-4d48-b2b7-95d1d490964c
+		summarizeBy: sum
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Milestone Id'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a249e18a-7878-40cb-a684-3ba659e40020
+		summarizeBy: none
+		sourceColumn: Milestone Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Milestone Name'
+		dataType: string
+		lineageTag: 3e2ebcb4-7327-46bf-9f64-a9f2eebd9cc7
+		summarizeBy: none
+		sourceColumn: Milestone Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 43fd4b76-0a4d-44cb-977a-93101270e133
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: dbbef906-932a-46cf-9369-c251ff7e05a5
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origin of Change'
+		dataType: string
+		lineageTag: b2471a8c-b9d3-4dfe-ae23-5488fa7d8f48
+		summarizeBy: none
+		sourceColumn: Origin of Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Task Id'
+		dataType: string
+		lineageTag: fdefe2e1-0d5a-4fc8-9a26-9d7252f3f568
+		summarizeBy: none
+		sourceColumn: Parent Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: int64
+		formatString: 0
+		lineageTag: 99b627f2-7716-4692-9ea8-e8b6ebeda4ae
+		summarizeBy: sum
+		sourceColumn: Percent Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete Decimal'
+		dataType: double
+		lineageTag: 4c2061ed-fed4-4a60-87f2-e2d2ba0327a1
+		summarizeBy: sum
+		sourceColumn: Percent Complete Decimal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Priority Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: c7403f00-da00-43fa-9404-cb3aee7bd987
+		summarizeBy: count
+		sourceColumn: Priority Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Name'
+		dataType: string
+		lineageTag: baf6b07a-ef47-43d8-9ecc-e6ebb7e031c3
+		summarizeBy: none
+		sourceColumn: Priority Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Type Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: adbe788f-1138-4b40-8441-cd14c1b90796
+		summarizeBy: count
+		sourceColumn: Schedule Type Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Type Name'
+		dataType: string
+		lineageTag: b2b0dc1d-a770-48be-92fe-fb97ca53344c
+		summarizeBy: none
+		sourceColumn: Schedule Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 90648a4c-3186-450a-a329-56843d1e439c
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sprint Id'
+		dataType: string
+		lineageTag: be798bb4-486b-4c39-b952-186c264e4639
+		summarizeBy: none
+		sourceColumn: Sprint Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Summary Id'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aaf67c89-c40d-40e2-b5ab-06cff97824e3
+		summarizeBy: none
+		sourceColumn: Summary Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Summary Name'
+		dataType: string
+		lineageTag: 3849466e-17d0-4841-85b5-479ebe48c70e
+		summarizeBy: none
+		sourceColumn: Summary Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Finish'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 988e0c8e-22c7-4867-9f1e-15da6029c677
+		summarizeBy: none
+		sourceColumn: Task Finish
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Task Number'
+		dataType: string
+		lineageTag: 6fcc67fa-60b4-44d2-ba63-4866cf42ae53
+		summarizeBy: none
+		sourceColumn: Task Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Start'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 7111fd2b-8b93-4cd8-9088-ae8904aa17ae
+		summarizeBy: none
+		sourceColumn: Task Start
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Task Type Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 60dd3c31-362e-4c7e-a115-5810d432c396
+		summarizeBy: count
+		sourceColumn: Task Type Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Type Name'
+		dataType: string
+		lineageTag: ffb25448-227e-4a42-a052-6c3cd8f797f2
+		summarizeBy: none
+		sourceColumn: Task Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Remaining'
+		dataType: double
+		lineageTag: 2ba99e7c-c4ee-49a3-bb72-382b510ccbd3
+		summarizeBy: sum
+		sourceColumn: Effort Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is External'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f7117770-045d-4e3c-a59b-c444e162874e
+		summarizeBy: none
+		sourceColumn: Is External
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is External Name'
+		dataType: string
+		lineageTag: 4d1756b0-89cb-4039-9146-bc66e45ccff2
+		summarizeBy: none
+		sourceColumn: Is External Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucket Name'
+		dataType: string
+		lineageTag: 1d56c2c7-74b9-4e10-a6e6-20ed1b04897e
+		summarizeBy: none
+		sourceColumn: Bucket Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Task Name'
+		dataType: string
+		lineageTag: 577564d2-1501-4a88-84e7-7540a5c5d1e6
+		summarizeBy: none
+		sourceColumn: Parent Task Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sprint Name'
+		dataType: string
+		lineageTag: ec5e8f45-a06e-47ad-ab4e-7bdab012acb7
+		summarizeBy: none
+		sourceColumn: Sprint Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Locked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2647f754-2512-4899-918c-0ff1984224ec
+		summarizeBy: none
+		sourceColumn: Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Locked Name'
+		dataType: string
+		lineageTag: b29fc3a6-6fa3-4aea-a3e9-bcc593f9b439
+		summarizeBy: none
+		sourceColumn: Locked Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form Updated'
+		dataType: string
+		lineageTag: dbb4d3d8-620b-4c74-b08f-370664a703a4
+		summarizeBy: none
+		sourceColumn: Form Updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Finish DateTime'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 86160ec0-feb8-492d-b62c-d66f2bf2ceb0
+		summarizeBy: none
+		sourceColumn: Task Finish DateTime
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Task Start DateTime'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 3d1e789a-d2c0-4554-8738-6e4272b50e1b
+		summarizeBy: none
+		sourceColumn: Task Start DateTime
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column IsFutureMilestone = ```
+			
+			IF(
+			    'Task Financials'[Milestone Name] = "Yes" &&
+			    'Task Financials'[Task Finish] > TODAY(),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: c746d6f2-339f-49d5-a7d7-dab9764ce3e8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Task Financials' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				   SELECT 
+				    sensei_taskid AS [Task Id],
+				    createdon AS [Created On],
+				    createdby AS [Created By Id],
+				    modifiedon AS [Modified On],
+				    modifiedby AS [Modified By Id],
+				    createdbyname AS [Created By Name],
+				    modifiedbyname AS [Modified By Name],
+				    ownerid AS [Owner Id],
+				    owneridname AS [Owner Name],
+				    owningbusinessunit AS [Owning Business Unit Id],
+				    owninguser AS [Owning User Id],
+				    owningteam AS [Owning Team Id],
+				    owningbusinessunitname AS [Owning Business Unit Name],
+				    statuscode AS [Status Code],
+				    statuscodename AS [Task Status],
+				    sensei_name AS [Name],
+				    sensei_project AS [Project Id],
+				    sensei_projectname AS [Project Name],
+				    sensei_bucket AS [Bucket Id],
+				    sensei_category AS [Category Id],
+				    sensei_categoryname AS [Category Name],
+				    sensei_duedate AS [Due Date],
+				    sensei_duration AS [Duration],
+				    sensei_effort AS [Effort],
+				    sensei_effortcompleted AS [Effort Completed],
+				    sensei_effortremainingoverride AS [Effort Remaining Override],
+				    sensei_externalparenttaskid AS [External Parent Task Id],
+				    sensei_externalprojectid AS [External Project Id],
+				    sensei_externaltaskid AS [External Task Id],
+				    sensei_fieldlock AS [Field Lock],
+				    sensei_index AS [Index],
+				    sensei_lastsyncdate AS [Last Sync Date],
+				    sensei_level AS [Level],
+				    sensei_milestone AS [Milestone Id],
+				    sensei_milestonename AS [Milestone Name],
+				    sensei_notes AS [Notes],
+				    sensei_order AS [Order],
+				    sensei_originofchange AS [Origin of Change],
+				    sensei_parenttask AS [Parent Task Id],
+				    sensei_percentcomplete AS [Percent Complete],
+				    sensei_percentcompletedecimal AS [Percent Complete Decimal],
+				    sensei_priority AS [Priority Id],
+				    sensei_priorityname AS [Priority Name],
+				    sensei_scheduletype AS [Schedule Type Id],
+				    sensei_scheduletypename AS [Schedule Type Name],
+				    sensei_size AS [Size],
+				    sensei_sprint AS [Sprint Id],
+				    sensei_summary AS [Summary Id],
+				    sensei_summaryname AS [Summary Name],
+				    sensei_taskfinish AS [Task Finish],
+				    sensei_tasknumber AS [Task Number],
+				    sensei_taskstart AS [Task Start],
+				    sensei_tasktype AS [Task Type Id],
+				    sensei_tasktypename AS [Task Type Name],
+				    sensei_effortremaining AS [Effort Remaining],
+				    sensei_isexternal AS [Is External],
+				    sensei_isexternalname AS [Is External Name],
+				    sensei_bucketname AS [Bucket Name],
+				    sensei_parenttaskname AS [Parent Task Name],
+				    sensei_sprintname AS [Sprint Name],
+				    sensei_locked AS [Locked],
+				    sensei_lockedname AS [Locked Name],
+				    sensei_formupdated AS [Form Updated],
+				    sensei_taskfinishdatetime AS [Task Finish DateTime],
+				    sensei_taskstartdatetime AS [Task Start DateTime]
+				FROM dbo.sensei_task				
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Name", "Task Name"}})  
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

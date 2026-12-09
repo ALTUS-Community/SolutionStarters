@@ -1,0 +1,383 @@
+table 'Prioritisation Model'
+	lineageTag: 429bc16d-86dc-4851-b52a-a747158cea31
+
+	column 'Prioritisation Model ID'
+		dataType: string
+		isHidden
+		lineageTag: bd365dbc-be21-4448-8ab8-bacbc214998f
+		summarizeBy: none
+		sourceColumn: Prioritisation Model ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 662147e2-e99a-4da0-bd46-8ebd0aec2e0c
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By'
+		dataType: string
+		isHidden
+		lineageTag: e8253533-0aaa-4020-9426-4f5c69f8a288
+		summarizeBy: none
+		sourceColumn: Created By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: b6110ca7-4c03-49d4-aa3c-0de3296a3715
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Modified By'
+		dataType: string
+		isHidden
+		lineageTag: ab566b68-7bc1-43f9-abfd-8207438cf14b
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On Behalf By'
+		dataType: string
+		isHidden
+		lineageTag: 67fb878d-39a5-4360-8ec3-25153c35fd52
+		summarizeBy: none
+		sourceColumn: Created On Behalf By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On Behalf By'
+		dataType: string
+		isHidden
+		lineageTag: 2bc547df-59ff-457e-aa4c-7980454387e7
+		summarizeBy: none
+		sourceColumn: Modified On Behalf By
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: a245dbda-381e-4869-9718-c5b885cbbb03
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		isHidden
+		lineageTag: 36420ee3-7dd0-4d9b-84c2-bee499a9bdd6
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Yomi Name'
+		dataType: string
+		isHidden
+		lineageTag: 3ff24fc5-e3d8-4a88-81fc-ac90dbd831b5
+		summarizeBy: none
+		sourceColumn: Modified By Yomi Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner ID'
+		dataType: string
+		isHidden
+		lineageTag: 4034918e-11a5-4c3c-8ed2-6409a7a0f074
+		summarizeBy: none
+		sourceColumn: Owner ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		isHidden
+		lineageTag: e679698e-809c-4830-8607-cf932e0fcb29
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		isHidden
+		lineageTag: 36dfed29-2927-4408-b638-f6c2485efbf8
+		summarizeBy: none
+		sourceColumn: Owning Business Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		isHidden
+		lineageTag: 7d5873c5-3d7a-4298-a8b4-33886aac5f10
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		isHidden
+		lineageTag: 3bf41036-63f9-4cb0-af3f-3947084e995b
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		isHidden
+		lineageTag: 972591d2-e82e-4874-8805-fc4935448539
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec68d092-e14b-4808-b07e-086e9f3a4235
+		summarizeBy: count
+		sourceColumn: State Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code Name'
+		dataType: string
+		isHidden
+		lineageTag: e4aa820f-6669-44ae-a2f5-997e921bacc1
+		summarizeBy: none
+		sourceColumn: State Code Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b4117cb1-9d62-48b5-942b-fbeb2eaa5557
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Model Status'
+		dataType: string
+		lineageTag: f61e4ff4-e6a4-4521-909d-980f62d2785d
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Model Name'
+		dataType: string
+		lineageTag: 8d0fa7fb-da86-4c3f-9cf8-c87c7377e93f
+		summarizeBy: none
+		sourceColumn: Prioritisation Model Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 3b8e084b-0c16-473f-a45f-0d74a92ba9f7
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form Updated Token'
+		dataType: string
+		isHidden
+		lineageTag: c6fd778f-5c2b-4f90-8012-58a69f6d1c26
+		summarizeBy: none
+		sourceColumn: Form Updated Token
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'JSON Data'
+		dataType: string
+		isHidden
+		lineageTag: 204c3f41-2749-4a3b-ba41-5ee3fc4994ac
+		summarizeBy: none
+		sourceColumn: JSON Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Formula'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 965b88ae-a404-4ed4-8d04-dde515865fa0
+		summarizeBy: sum
+		sourceColumn: Prioritisation Formula
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioritisation Formula Name'
+		dataType: string
+		lineageTag: ce844abd-6f9c-443c-b014-d6b441939ba9
+		summarizeBy: none
+		sourceColumn: Prioritisation Formula Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Prioritisations'
+		dataType: int64
+		formatString: 0
+		lineageTag: 276f58e1-1162-4670-83f4-c2e2e9918c22
+		summarizeBy: none
+		sourceColumn: Number of Prioritisations
+
+		annotation SummarizationSetBy = User
+
+	column 'Number of Prioritisations Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: eee7898d-1ea0-4398-a346-6e86c9f22c31
+		summarizeBy: none
+		sourceColumn: Number of Prioritisations Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Prioritisations State'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4f452cfc-e406-45a2-ba7a-a971d1954d83
+		summarizeBy: sum
+		sourceColumn: Number of Prioritisations State
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Prioritisation Model' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    
+					SELECT [sensei_prioritisationmodelid] AS [Prioritisation Model ID],
+				       [createdon] AS [Created On],
+				       [createdby] AS [Created By],
+				       [modifiedon] AS [Modified On],
+				       [modifiedby] AS [Modified By],
+				       [createdonbehalfby] AS [Created On Behalf By],
+				       [modifiedonbehalfby] AS [Modified On Behalf By],
+				       [createdbyname] AS [Created By Name],
+				       [modifiedbyname] AS [Modified By Name],
+				       [modifiedbyyominame] AS [Modified By Yomi Name],
+				       [ownerid] AS [Owner ID],
+				       [owneridname] AS [Owner Name],
+				       [owningbusinessunit] AS [Owning Business Unit],
+				       [owninguser] AS [Owning User],
+				       [owningteam] AS [Owning Team],
+				       [owningbusinessunitname] AS [Owning Business Unit Name],
+				       [statecode] AS [State Code],
+				       [statecodename] AS [State Code Name],
+				       [statuscode] AS [Status Code],
+				       [statuscodename] AS [Status Code Name],
+				       [sensei_name] AS [Name],
+				       [sensei_description] AS [Description],
+				       [sensei_formupdatedtoken] AS [Form Updated Token],
+				       [sensei_json] AS [JSON Data],
+				       [sensei_prioritisationformula] AS [Prioritisation Formula],
+				       [sensei_prioritisationformulaname] AS [Prioritisation Formula Name],
+				       [sensei_numberofprioritisations] AS [Number of Prioritisations],
+				       [sensei_numberofprioritisations_date] AS [Number of Prioritisations Date],
+				       [sensei_numberofprioritisations_state] AS [Number of Prioritisations State]
+				FROM [dbo].[sensei_prioritisationmodel]
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Name", "Prioritisation Model Name"}, {"Status Code Name", "Prioritisation Model Status"}})
+				
+				   
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

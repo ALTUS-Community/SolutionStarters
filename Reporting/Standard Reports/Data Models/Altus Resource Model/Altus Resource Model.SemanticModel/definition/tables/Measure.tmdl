@@ -1,0 +1,718 @@
+table Measure
+	lineageTag: d2a87ef9-901b-4147-929f-55e89410f621
+
+	measure 'Resource Capacity Hrs' = ```
+			
+			    SUM ( 'Resource Capacity'[Capacity] )
+			
+			   
+			```
+		displayFolder: Resources
+		lineageTag: 1221722f-92b4-4b49-96d0-917f9fc6177b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Committed Hrs Display' =
+			
+			VAR SelectedTypes = VALUES ( 'Resource Request Type'[Type] )
+			VAR CommittedSelected =
+			    COUNTROWS ( FILTER ( SelectedTypes, 'Resource Request Type'[Type] = "Committed" ) ) > 0
+			RETURN
+			    IF ( CommittedSelected, [Committed Hrs], BLANK () )
+		displayFolder: Resources
+		lineageTag: b24cf713-3ef6-4cc2-b186-4770195e4524
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs Display' =
+			
+			VAR SelectedTypes = VALUES ( 'Resource Request Type'[Type] )
+			VAR ProposedSelected =
+			    COUNTROWS ( FILTER ( SelectedTypes, 'Resource Request Type'[Type] = "Proposed" ) ) > 0
+			RETURN
+			    IF ( ProposedSelected, SUM ( 'Resource Requests'[Proposed Units] ), BLANK () )
+		displayFolder: Resources
+		lineageTag: 0118c1cd-f79f-416f-a34a-0b211a7636c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Draft Hrs Display' =
+			
+			VAR DH = SUM('Resource Requests'[Draft Units])
+			RETURN
+			IF ( ISBLANK (DH), "-", DH)
+		formatString: 0
+		displayFolder: Resources
+		lineageTag: b82779af-7b56-4728-ac76-e662aa4fe8b6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Actual Hrs' = [Total Project Actual Hrs] + [Total NonProject Actual Hrs]
+		displayFolder: Timesheet
+		lineageTag: 6168a5de-5ac1-44ac-8d83-947a3292c436
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total NonProject Actual Hrs' = SUM('Timesheet Info'[Non Project Time])
+		displayFolder: Timesheet
+		lineageTag: 5333c827-b7d8-4210-8270-98ee1a1c57c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Project Actual Hrs' = SUM('Timesheet Info'[Project Time])
+		formatString: 0
+		displayFolder: Resources
+		lineageTag: 5ae8e83a-3b62-4caf-aaf1-57b15fd8c9e3
+
+	measure 'Resource Availability Hrs' = ```
+			
+			IF (
+			    ISINSCOPE ( Projects[Project Name] ),
+			    BLANK(),
+			    IF (
+			        ISINSCOPE ( Resources[Resource Name] ),
+			        -- Resource subtotal row
+			        VAR Capacity =
+			            CALCULATE ( [Resource Capacity Hrs], REMOVEFILTERS ( Projects ) )
+			        VAR Committed = [Committed Hrs]
+			        VAR Proposed  = [Proposed Hrs]
+			        RETURN
+			            IF (
+			                ISBLANK ( Committed ) && ISBLANK ( Proposed ),
+			                BLANK(),
+			                Capacity - Committed
+			            ),
+			        -- Grand total row
+			        VAR GrandTotal =
+			            SUMX (
+			                VALUES ( Resources[Resource Name] ),
+			                VAR Capacity =
+			                    CALCULATE ( [Resource Capacity Hrs], REMOVEFILTERS ( Projects ) )
+			                VAR Committed = [Committed Hrs]
+			                VAR Proposed  = [Proposed Hrs]
+			                RETURN
+			                    IF (
+			                        ISBLANK ( Committed ) && ISBLANK ( Proposed ),
+			                        BLANK(),
+			                        Capacity - Committed
+			                    )
+			            )
+			        RETURN
+			            IF ( GrandTotal = 0, BLANK(), GrandTotal )
+			    )
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: aa553094-b39c-4573-9c22-c1adf8d7d950
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ResourceAvailabilityHrsColour = ```
+			
+			SWITCH(
+			    TRUE(),
+			     ISBLANK ( [Resource Availability Hrs] ), BLANK(),
+			    [Resource Availability Hrs] = 0, "#ADD9B3",
+			    [Resource Availability Hrs] > 0, "#C7DDF0",
+			    [Resource Availability Hrs] < 0, "#F2A8A0"
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: d0d7d7db-a7cb-4ff1-9753-883400bd338b
+
+	measure 'Committed Hrs Colour' = ```
+			
+			VAR RoleAvail =
+			    CALCULATE(
+			        [Resource Availability Hrs],     -- numeric version!
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] )
+			    )
+			VAR Comm = [Committed Hrs Display]
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(Comm) || ISBLANK(RoleAvail), BLANK(),   
+			    Comm = RoleAvail, "#ADD9B3",                    
+			    Comm > RoleAvail, "#F2A8A0",                    
+			    "#C7DDF0"                                       
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: 68de9b9e-9fe2-4161-ad60-9cd73d3547f2
+
+	measure 'Draft Colour' = ```
+			
+			VAR RoleAvail =
+			    CALCULATE(
+			        [Resource Availability],          -- numeric version
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] ) -- keep only Role filter
+			    )
+			VAR DraftNum = [Draft Hrs]                           -- numeric draft hrs
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(DraftNum) || ISBLANK(RoleAvail), BLANK(),  -- no colour when blank
+			    DraftNum = RoleAvail, "#ADD9B3",
+			    DraftNum > RoleAvail, "#F2A8A0",
+			    "#C7DDF0"
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: 7412b29e-c526-405d-856e-337495131b8e
+
+	measure 'Proposed Hrs Colour' = ```
+			
+			VAR RoleAvail =
+			    CALCULATE (
+			        [Resource Availability Hrs],
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] )   -- total availability per Role
+			    )
+			VAR ProposedNum = [Proposed Hrs]
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(ProposedNum) || ISBLANK(RoleAvail), BLANK(),
+			    ProposedNum = RoleAvail, "#ADD9B3",   -- equal
+			    ProposedNum > RoleAvail, "#F2A8A0",   -- over the role's availability (red)
+			    "#C7DDF0"                             -- under (blue)
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: f241d290-68f2-48be-963a-ceb59636f3ce
+
+	measure 'Resource Availability' = ```
+			
+			VAR Capacity =
+			    [Resource Capacity Hrs]
+			
+			VAR Committed =
+			    [Committed Hrs]
+			
+			VAR Proposed =
+			    [Proposed Hrs]
+			
+			RETURN
+			IF (
+			    ISBLANK ( Committed )
+			        && ISBLANK ( Proposed ),
+			    BLANK(),
+			    Capacity - Committed
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Resources
+		lineageTag: bfcbfc36-543d-4c47-9bfd-674503eaad05
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Committed Hrs' = ```
+			
+			SUM('Resource Requests'[Approved Units Hours])
+			
+			```
+		formatString: 0.0
+		displayFolder: Resources
+		lineageTag: abc50787-2a1c-49eb-a4bd-328f59e33865
+
+	measure 'Draft Hrs' = ```
+			
+			 SUM('Resource Requests'[Draft Units])
+			
+			```
+		displayFolder: Resources
+		lineageTag: e96a91fc-1769-4e4b-9122-87d16a39f652
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs' = ```
+			
+			SUM('Resource Requests'[Proposed Units])
+			
+			```
+		formatString: 0.0
+		displayFolder: Resources
+		lineageTag: 9d0048a3-0625-421e-872b-2f349c3fe980
+
+	measure 'Resource Availability Days' = ```
+			
+			IF (
+			    ISINSCOPE ( Projects[Project Name] ),
+			    BLANK(),
+			    VAR Capacity =
+			        [Resource Capacity Hrs]
+			    VAR Committed =
+			        [Committed Hrs]
+			    VAR Proposed =
+			        [Proposed Hrs]
+			    VAR HoursPerDay =
+			        SELECTEDVALUE ( DefaultHrsPerDay[sensei_hoursperworkday] )
+			    VAR AvailabilityHrs =
+			        Capacity - Committed
+			    RETURN
+			        IF (
+			            ISBLANK ( Committed )
+			                && ISBLANK ( Proposed ),
+			            BLANK(),
+			            DIVIDE ( AvailabilityHrs, HoursPerDay )
+			        )
+			)
+			
+			
+			```
+		formatString: 0.00
+		displayFolder: Resources
+		lineageTag: aba316dc-4aed-4500-b0d0-cbfe4fcf79fb
+
+	measure 'Committed Days' = ```
+			
+			VAR CommittedHrs =
+			    SUM ( 'Resource Requests'[Approved Units Hours] )
+			
+			VAR HoursPerDay =
+			    SELECTEDVALUE (
+			        DefaultHrsPerDay[sensei_hoursperworkday]
+			    )
+			
+			RETURN
+			IF (
+			    ISBLANK ( CommittedHrs ),
+			    BLANK(),
+			    DIVIDE ( CommittedHrs, HoursPerDay )
+			)
+			
+			```
+		formatString: 0.00
+		displayFolder: Resources
+		lineageTag: 1f385926-4014-4674-befd-9ac82b63e031
+
+	measure 'Proposed Days' = ```
+			
+			VAR ProposedHrs =
+			    SUM ( 'Resource Requests'[Proposed Units] )
+			
+			VAR HoursPerDay =
+			    SELECTEDVALUE (
+			        DefaultHrsPerDay[sensei_hoursperworkday]
+			    )
+			
+			RETURN
+			IF (
+			    ISBLANK ( ProposedHrs ),
+			    BLANK(),
+			    DIVIDE ( ProposedHrs, HoursPerDay )
+			)
+			
+			```
+		formatString: 0.00
+		displayFolder: Resources
+		lineageTag: e39d1850-53e4-418d-940b-2f8fe25ef395
+
+	measure 'Working Days' = ```
+			
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( 'Date'[Calendar Date] ),
+			        WEEKDAY ( 'Date'[Calendar Date], 2 ) <= 5
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Resources
+		lineageTag: 36ba8b8e-22d6-485e-acc8-e71d07738e57
+
+	measure 'Committed FTE' = ```
+			
+			IF (
+			    ISBLANK ( [Committed Hrs Display] ),
+			    BLANK(),
+			    DIVIDE (
+			        [Committed Hrs],
+			        [Working Days]
+			            * SELECTEDVALUE ( DefaultHrsPerDay[sensei_hoursperworkday] )
+			    )
+			)
+			
+			```
+		formatString: 0.00
+		displayFolder: Resources
+		lineageTag: 65ea6a7f-5199-441d-b8fa-506ba038635c
+
+	measure 'Proposed FTE' = ```
+			
+			IF (
+			    ISBLANK ( [Proposed Hrs] ),
+			    BLANK(),
+			    DIVIDE (
+			        [Proposed Hrs],
+			        [Working Days]
+			            * SELECTEDVALUE ( DefaultHrsPerDay[sensei_hoursperworkday] )
+			    )
+			)
+			
+			```
+		formatString: 0.00
+		displayFolder: Resources
+		lineageTag: d3a9d666-7eb1-4ab0-8902-f2d2922346bb
+
+	measure 'Resource Availability FTE' = ```
+			
+			IF (
+			    ISBLANK ( [Committed Hrs] )
+			        && ISBLANK ( [Proposed Hrs] ),
+			    BLANK(),
+			    DIVIDE (
+			        [Resource Capacity Hrs] - [Committed Hrs],
+			        [Working Days]
+			            * SELECTEDVALUE ( DefaultHrsPerDay[sensei_hoursperworkday] )
+			    )
+			)
+			
+			```
+		formatString: 0.00
+		displayFolder: Resources
+		lineageTag: e779c3f2-6fb8-4477-a0b9-2e19e9f6b67c
+
+	measure 'Availability FTE Resource Only' = ```
+			
+			IF (
+			    ISINSCOPE ( Projects[Project Name] ),
+			    BLANK(),
+			    [Resource Availability FTE]
+			)
+			
+			
+			```
+		displayFolder: Resources
+		lineageTag: 89214da5-e30a-4750-a7d3-030c63f8c04e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ResourceAvailabilityDayColour = ```
+			
+			SWITCH(
+			    TRUE(),
+			     ISBLANK ( [Resource Availability Days] ), BLANK(),
+			    [Resource Availability Days] = 0, "#ADD9B3",
+			    [Resource Availability Days] > 0, "#C7DDF0",
+			    [Resource Availability Days] < 0, "#F2A8A0"
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: 8a0e63de-d507-4525-a7a3-f254333e2a06
+
+	measure 'Proposed Day Colour' = ```
+			
+			VAR RoleAvail =
+			    CALCULATE (
+			        [Resource Availability Days],
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] )   -- total availability per Role
+			    )
+			VAR ProposedNum = [Proposed Days]
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(ProposedNum) || ISBLANK(RoleAvail), BLANK(),
+			    ProposedNum = RoleAvail, "#ADD9B3",   -- equal
+			    ProposedNum > RoleAvail, "#F2A8A0",   -- over the role's availability (red)
+			    "#C7DDF0"                             -- under (blue)
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: 62b65891-8a3b-4be0-ae00-55e285df6c1a
+
+	measure 'Committed Day Colour' = ```
+			
+			VAR RoleAvail =
+			    CALCULATE(
+			        [Resource Availability Days],     -- numeric version!
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] )
+			    )
+			VAR Comm = [Committed Days]
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(Comm) || ISBLANK(RoleAvail), BLANK(),   
+			    Comm = RoleAvail, "#ADD9B3",                    
+			    Comm > RoleAvail, "#F2A8A0",                    
+			    "#C7DDF0"                                       
+			)
+			```
+		displayFolder: Resources
+		lineageTag: 7ac49de5-bbc1-4dea-ba10-46cae1930c72
+
+	measure ResourceAvailabilityFTEColour = ```
+			
+			SWITCH(
+			    TRUE(),
+			     ISBLANK ( [Resource Availability FTE] ), BLANK(),
+			    [Resource Availability FTE] = 0, "#ADD9B3",
+			    [Resource Availability FTE] > 0, "#C7DDF0",
+			    [Resource Availability FTE] < 0, "#F2A8A0"
+			)
+			
+			```
+		displayFolder: Resources
+		lineageTag: 3740783b-9870-480f-8546-f51c9733fbb8
+
+	measure 'Committed FTE Colour' = ```
+			
+			VAR RoleAvail =
+			    CALCULATE(
+			        [Resource Availability FTE],     -- numeric version!
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] )
+			    )
+			VAR Comm = [Committed FTE]
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(Comm) || ISBLANK(RoleAvail), BLANK(),   
+			    Comm = RoleAvail, "#ADD9B3",                    
+			    Comm > RoleAvail, "#F2A8A0",                    
+			    "#C7DDF0"                                       
+			)
+			```
+		displayFolder: Resources
+		lineageTag: 1dff1989-ed08-4d4d-bdf5-3534ea2e7437
+
+	measure 'Proposed FTE Colour' =
+			
+			VAR RoleAvail =
+			    CALCULATE (
+			        [Resource Availability FTE],
+			        ALLEXCEPT ( 'Resources', 'Resources'[Resource Role] )   -- total availability per Role
+			    )
+			VAR ProposedNum = [Proposed FTE]
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK(ProposedNum) || ISBLANK(RoleAvail), BLANK(),
+			    ProposedNum = RoleAvail, "#ADD9B3",   -- equal
+			    ProposedNum > RoleAvail, "#F2A8A0",   -- over the role's availability (red)
+			    "#C7DDF0"                             -- under (blue)
+			)
+		displayFolder: Resources
+		lineageTag: 803277eb-22d3-4df2-9f98-b49b944768cb
+
+	measure 'Actual Project Timesheet Hours' = ```
+			
+			VAR Calc = CALCULATE(sum('Timesheet Info'[Project Time]))
+			
+			Return 
+			
+			Calc
+			```
+		displayFolder: Timesheet
+		lineageTag: c9bf35f1-af57-4376-ac27-8fb35921154f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Non Project Timesheet Hours' = ```
+			
+			
+			VAR Calc = CALCULATE(sum('Timesheet Info'[Non Project Time]))
+			
+			Return 
+			
+			Calc
+			```
+		displayFolder: Timesheet
+		lineageTag: ad01bcfc-ebe4-4ebe-89c2-8380d66d6c78
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Timesheet Hours Compliance' = ```
+			
+			 
+			 VAR Calc = [Actual Project Timesheet Hours] + [Actual Non Project Timesheet Hours]
+			 Return
+			Calc
+			```
+		displayFolder: Timesheet
+		lineageTag: 2ccec554-c95a-4320-a35a-76d8ce3b2a45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Timesheet Colour' = ```
+			
+			VAR StatusName =
+			    SELECTEDVALUE ( 'Timesheet Info'[Timesheet Status Name] )
+			RETURN
+			    SWITCH (
+			        TRUE(),
+			        StatusName = "Approved",  "#BFE1C4",
+			        StatusName = "Draft",     "#F0E199",
+			        StatusName = "Submitted", "#F5C4AF",
+			        StatusName = "Rejected",  "#E68F96",
+			        BLANK()
+			    )
+			
+			```
+		displayFolder: Timesheet
+		lineageTag: a65fd80d-2373-4977-8635-edbc8252cd59
+
+	measure 'Count of Timesheets' = ```
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Timesheet Info'[Timesheet Id] ),
+			    NOT ISBLANK ( 'Timesheet Info'[Timesheet Id] )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Timesheet
+		lineageTag: 7f51fbbc-7a49-488c-990c-713c515fa277
+
+	measure 'Resource Sell' =
+			
+			SUMX(
+			    'Timesheet Info',
+			    (
+			        'Timesheet Info'[Project Time] + 'Timesheet Info'[Non Project Time]
+			    ) *
+			    IF(
+			        NOT ISBLANK('Timesheet Info'[OverrideSellRate]),
+			        'Timesheet Info'[OverrideSellRate],
+			        'Timesheet Info'[Sell Rate]
+			    )
+			)
+		displayFolder: Timesheet
+		lineageTag: 06961b25-8380-4ea8-98ee-5af0ad074c6c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resource Cost' =
+			
+			SUMX('Timesheet Info',('Timesheet Info'[Project Time]+'Timesheet Info'[Non Project Time])*'Timesheet Info'[Cost Rate])
+		displayFolder: Timesheet
+		lineageTag: a1377881-d4cf-4da3-aa27-03fd30a69bd7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resource Margin' = [Resource Sell] - [Resource Cost]
+		displayFolder: Timesheet
+		lineageTag: aa209611-f068-42c0-8108-57f92bbd6e53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resource Committed %' =
+			
+			VAR Capacity = [Resource Capacity Hrs]
+			VAR Committed = [Committed Hrs]
+			VAR Proposed = [Proposed Hrs]
+			RETURN
+			    IF (
+			        ISBLANK ( Committed ) && ISBLANK ( Proposed ),
+			        BLANK (),
+			        DIVIDE ( Committed, Capacity ) * 100
+			    )
+		displayFolder: Resources
+		lineageTag: 9b365294-9b0b-41a1-9519-9056a9125c19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ResourceCommittedPctColour =
+			
+			VAR CommittedPct = [Resource Committed %]
+			VAR Capacity = [Resource Capacity Hrs]
+			VAR Proposed = [Proposed Hrs]
+			VAR Committed = [Committed Hrs]
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ISINSCOPE ( Projects[Project Name] ),                            BLANK (),
+			    ISBLANK ( Proposed ) && ISBLANK ( Committed ),                   BLANK (),
+			    Capacity < 0,                                                    "#F2A8A0",
+			    CommittedPct >= 0   && CommittedPct < 99,                       "#C7DDF0",
+			    CommittedPct >= 99  && CommittedPct < 110,                      "#ADD9B3",
+			    CommittedPct >= 110 && CommittedPct <= 120,                     "#F9CEC9",
+			    CommittedPct > 120,                                              "#F2A8A0"
+			)
+		displayFolder: Resources
+		lineageTag: 050fd503-2991-4e06-b12b-26b178ac34f5
+
+	measure 'Committed Hrs (Visible)' =
+			
+			IF (
+			    NOT ISFILTERED ( 'Resource Request Type'[Type] )
+			        || CONTAINS ( VALUES ( 'Resource Request Type'[Type] ), 'Resource Request Type'[Type], "Committed" ),
+			    [Committed Hrs Display],
+			    BLANK()
+			)
+		displayFolder: Resources
+		lineageTag: 5b352a4f-d584-47f4-8904-b789b9bd88ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Draft Hrs (Visible)' =
+			
+			IF (
+			    NOT ISFILTERED ( 'Resource Request Type'[Type] )
+			        || CONTAINS ( VALUES ( 'Resource Request Type'[Type] ), 'Resource Request Type'[Type], "Draft" ),
+			    [Draft Hrs Display],
+			    BLANK()
+			)
+		displayFolder: Resources
+		lineageTag: 10ad0d46-258d-4345-a15b-accaf419861d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Proposed Hrs (Visible)' =
+			
+			IF (
+			    NOT ISFILTERED ( 'Resource Request Type'[Type] )
+			        || CONTAINS ( VALUES ( 'Resource Request Type'[Type] ), 'Resource Request Type'[Type], "Proposed" ),
+			    [Proposed Hrs Display],
+			    BLANK()
+			)
+		displayFolder: Resources
+		lineageTag: 6fc1f47d-95e4-49d7-a4a9-d76ff895151e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Distinct count of bookable resources with Resource Status = Active.
+	measure 'Active Resource Count' =
+			CALCULATE (
+			    DISTINCTCOUNT ( Resources[Bookable Resource Id] ),
+			    Resources[Resource Status] = "Active"
+			)
+		formatString: 0
+		displayFolder: Resources
+
+	measure 'Resource Axis Max' =
+			
+			VAR MaxVal =
+			    MAXX ( ALLSELECTED ( Resources[Resource Role] ), [Active Resource Count] )
+			RETURN
+			    MAX ( 5, CEILING ( MaxVal * 1.1, 1 ) )
+		formatString: 0
+		displayFolder: Resources
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 9cc3d8bc-ee24-47cb-aa2c-d9ce20bfc9bb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = b437a068adf44965b02ecca9e525cb70
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

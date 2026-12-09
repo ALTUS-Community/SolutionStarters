@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Altus Work"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "af3fcd35-79b7-448e-9843-b5e842e23997"
+  }
+}

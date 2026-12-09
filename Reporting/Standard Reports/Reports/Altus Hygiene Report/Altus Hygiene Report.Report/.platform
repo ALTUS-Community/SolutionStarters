@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Altus Hygiene Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54ba1cd0-46f5-4dae-9b76-11e9ab182bb0"
+  }
+}

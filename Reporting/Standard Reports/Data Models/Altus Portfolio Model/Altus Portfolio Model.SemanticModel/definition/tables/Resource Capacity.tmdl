@@ -1,0 +1,175 @@
+table 'Resource Capacity'
+	lineageTag: e9cd1d2c-c3da-450f-a4e8-d868506c450a
+
+	column 'Resource Capacity Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7259398a-4e3a-4b43-ae27-b76de0a97cb4
+		summarizeBy: none
+		sourceColumn: Resource Capacity Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bookable Resource Id'
+		dataType: string
+		lineageTag: 6357fffe-f2ff-472b-b811-c2e581c6a381
+		summarizeBy: none
+		sourceColumn: Bookable Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monday Is Workday'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cd41647-12af-401b-adb0-1565b67fc419
+		summarizeBy: sum
+		sourceColumn: Monday Is Workday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tuesday Is Workday'
+		dataType: int64
+		formatString: 0
+		lineageTag: c97999a9-fdc8-4659-a5ca-165b0654b8d2
+		summarizeBy: sum
+		sourceColumn: Tuesday Is Workday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wednesday Is Workday'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d6a864b-ad7a-4f0f-80f0-bc22103112a1
+		summarizeBy: sum
+		sourceColumn: Wednesday Is Workday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Thursday Is Workday'
+		dataType: int64
+		formatString: 0
+		lineageTag: 461a36be-43b7-4806-9245-5a402d890a56
+		summarizeBy: sum
+		sourceColumn: Thursday Is Workday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Friday Is Workday'
+		dataType: int64
+		formatString: 0
+		lineageTag: cf007161-79e0-4a4e-b95c-e0041cfc682a
+		summarizeBy: sum
+		sourceColumn: Friday Is Workday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Per Workday'
+		dataType: double
+		lineageTag: 10bbe7c9-104f-4715-a6ff-d6d193f04c6e
+		summarizeBy: sum
+		sourceColumn: Hours Per Workday
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Capacity
+		dataType: double
+		lineageTag: df25153d-06c0-4eb8-a7bf-91ec681cefc3
+		summarizeBy: sum
+		sourceColumn: Capacity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Enterprise Calendar Name'
+		dataType: string
+		lineageTag: 9e305122-4ffc-4613-afd4-bfa1fab8888d
+		summarizeBy: none
+		sourceColumn: Enterprise Calendar Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Committed Hours'
+		dataType: double
+		lineageTag: 3d0ceecc-a762-474e-860c-f06b961c9694
+		summarizeBy: sum
+		sourceColumn: Committed Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DayNumFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: eef4603b-a3c6-43aa-a6db-50fb67758742
+		summarizeBy: sum
+		sourceColumn: DayNumFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Utilization'
+		dataType: int64
+		formatString: 0
+		lineageTag: 70df140f-a5d1-472d-8bb6-051be5fc48ef
+		summarizeBy: sum
+		sourceColumn: Target Utilization
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Capacity' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				SELECT a.sensei_date,
+					   a.sensei_bookableresource,
+					   ec.sensei_mondayisworkday,
+					   ec.sensei_tuesdayisworkday,
+					   ec.sensei_wednesdayisworkday,
+					   ec.sensei_thursdayisworkday,
+					   ec.sensei_fridayisworkday,
+				       ec.sensei_hoursperworkday,
+				       a.[sensei_capacity],
+					   ec.sensei_name as Enterprisecalendarname,
+				       CASE WHEN [sensei_capacity]= ec.sensei_hoursperworkday THEN 0  
+					        WHEN [sensei_capacity] = 0 THEN ec.sensei_hoursperworkday 
+							ELSE ec.sensei_hoursperworkday - [sensei_capacity] 
+						END as Bookedhours,
+					   CASE  WHEN DATEPART(WEEKDAY, a.sensei_date) = 1 THEN 7 -- Sunday becomes 7
+				             WHEN DATEPART(WEEKDAY, a.sensei_date) = 2 THEN 1 -- Monday becomes 1
+				             WHEN DATEPART(WEEKDAY, a.sensei_date) = 3 THEN 2 -- Tuesday becomes 2
+				             WHEN DATEPART(WEEKDAY, a.sensei_date) = 4 THEN 3 -- Wednesday becomes 3
+				             WHEN DATEPART(WEEKDAY, a.sensei_date) = 5 THEN 4 -- Thursday becomes 4
+				             WHEN DATEPART(WEEKDAY, a.sensei_date) = 6 THEN 5 -- Friday becomes 5
+				             WHEN DATEPART(WEEKDAY, a.sensei_date) = 7 THEN 6 -- Saturday becomes 6
+				       END AS DayNumFlag,
+				       br.sensei_targetutilization
+				 FROM [dbo].[sensei_resourcecalendarcapacity] a 
+				      inner JOIN [dbo].[sensei_bookableresource] br on a.sensei_bookableresource = br.sensei_bookableresourceid
+					  left JOIN [dbo].[sensei_enterprisecalendar] ec on br.sensei_enterprisecalendar = ec.sensei_enterprisecalendarid
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"sensei_mondayisworkday", Int64.Type}, {"sensei_tuesdayisworkday", Int64.Type}, {"sensei_wednesdayisworkday", Int64.Type}, {"sensei_thursdayisworkday", Int64.Type}, {"sensei_fridayisworkday", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Bookedhours", "Committed Hours"}, {"Enterprisecalendarname", "Enterprise Calendar Name"}, {"sensei_bookableresource", "Bookable Resource Id"}, {"sensei_capacity", "Capacity"}, {"sensei_date", "Resource Capacity Date"}, {"sensei_fridayisworkday", "Friday Is Workday"}, {"sensei_hoursperworkday", "Hours Per Workday"}, {"sensei_mondayisworkday", "Monday Is Workday"}, {"sensei_targetutilization", "Target Utilization"}, {"sensei_thursdayisworkday", "Thursday Is Workday"}, {"sensei_tuesdayisworkday", "Tuesday Is Workday"}, {"sensei_wednesdayisworkday", "Wednesday Is Workday"}})
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

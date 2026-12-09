@@ -1,0 +1,53 @@
+table 'Idea Links'
+
+	column 'Idea Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Idea Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idea_URL
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Idea_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Idea Links' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+
+				    // Define the SQL query
+				    SQL = "
+				    SELECT
+				        i.sensei_ideaid AS [Idea Id],
+				        CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_idea&id=',i.sensei_ideaid) AS Idea_URL
+				    FROM dbo.sensei_idea AS i
+				        CROSS JOIN (
+				                      SELECT appmoduleid
+				                        FROM appmodule
+				                       WHERE uniquename = 'sensei_kaizen'
+				                   ) AS app
+				    ",
+
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

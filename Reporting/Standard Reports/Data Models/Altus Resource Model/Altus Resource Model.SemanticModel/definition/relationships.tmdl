@@ -1,0 +1,85 @@
+relationship bb417da1-4fb3-c494-b9ba-b1f6876489a0
+	fromColumn: 'Resource Requests'.Date
+	toColumn: Date.'Calendar Date'
+
+relationship 27a7ecc5-f119-9489-d5d3-627da9cbd2b4
+	isActive: false
+	fromColumn: 'Timesheet Info'.'Task Id'
+	toColumn: Tasks.Sensei_task
+
+relationship 2a3a5fe9-3acc-cb33-0662-1252c2a3a07e
+	fromColumn: 'Timesheet Info'.Date
+	toColumn: Date.'Calendar Date'
+
+relationship 816a3c34-484f-0aa3-d5d1-50924a64e089
+	fromColumn: 'Resource Capacity'.'Resource Capacity Date'
+	toColumn: Date.'Calendar Date'
+
+relationship b4758125-7542-baf5-3740-b922005a26a6
+	fromColumn: 'Resource Assignment'.Resource
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 980d2d0b-b4e0-4d2d-6762-ee6556430d06
+	fromColumn: 'Resource Capacity'.'Bookable Resource Id'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 78d3e790-04b9-5e20-5aa6-943098d97cc8
+	fromColumn: 'Timesheet Info'.'Bookable Resource Id'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship 60324a5d-c14a-84af-d0b7-00aa05649de7
+	fromColumn: 'Resource Assignment'.'Owning Business Unit'
+	toColumn: BusinessUnit.'Business Unit Id'
+
+relationship e14c902a-39ab-7f44-636b-f7191f30ecee
+	fromColumn: User.'Business Unit Id'
+	toColumn: BusinessUnit.'Business Unit Id'
+
+relationship 073604f6-4bfa-a449-5e6f-76c3dfcf99a1
+	fromColumn: 'Resource Requests'.'Bookable ResourceId'
+	toColumn: Resources.'Bookable Resource Id'
+
+relationship a3b1950c-1947-4494-9a58-cc97fc31266a
+	fromColumn: 'Timesheet Info'.'Task Id'
+	toColumn: 'Tasks Info'.'Task Id'
+
+relationship 9df4fbad-e793-e048-5a1b-dd2808881e8d
+	fromColumn: 'Resource Requests'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship c97aedfe-42e8-ea51-23f8-68fbac42b192
+	fromColumn: Tasks.sensei_project
+	toColumn: Projects.'Project Id'
+
+relationship 288da0ba-5511-b977-b17d-e1c236e8d847
+	fromColumn: 'Timesheet Info'.'Project Id'
+	toColumn: Projects.'Project Id'
+
+relationship 62ef1eb4-23d7-8718-8668-0dff74017551
+	fromColumn: 'Resource Assignment'.Task
+	toColumn: 'Tasks Info'.'Task Id'
+
+relationship 085dea6d-8646-2971-a8eb-b245cfbb95d8
+	fromColumn: Projects.'Owning Business Unit Id'
+	toColumn: BusinessUnit.'Business Unit Id'
+
+relationship dcb42de7-9ac2-ffa8-8c4c-9d2dbea721bc
+	fromColumn: 'Tasks Info'.'Project Id'
+	toColumn: 'Project Resources'.'Project Id'
+
+relationship 4d51a704-80e0-a94b-5d17-434f3927ae65
+	isActive: false
+	fromColumn: Programs.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 07130976-1625-e72e-1600-2c3873723b21
+	fromColumn: 'Project Resources'.'Program Id'
+	toColumn: Programs.'Program Id'
+
+relationship f491bf05-5a08-04d1-7c47-119444775c92
+	fromColumn: 'Project Resources'.'Portfolio Id'
+	toColumn: Portfolio.'Portfolio Id'
+
+relationship 52574baa-7e12-466d-9154-fdbb5e584cf9
+	fromColumn: 'Resource Requests'.'Project Id'
+	toColumn: Proposals.'Proposal Id'

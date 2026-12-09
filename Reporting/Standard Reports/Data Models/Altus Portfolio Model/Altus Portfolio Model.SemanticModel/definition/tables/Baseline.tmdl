@@ -1,0 +1,369 @@
+table Baseline
+	lineageTag: 62654e2a-f588-4d57-94e9-269b4162f6ab
+
+	column 'Baseline Id'
+		dataType: string
+		lineageTag: ab434d48-e6df-4529-9738-fff50b227560
+		summarizeBy: none
+		sourceColumn: Baseline Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: ba25a458-5bcf-4c3a-bde3-1186f0bdf50c
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Createdby Id'
+		dataType: string
+		isHidden
+		lineageTag: bc536f99-4013-497d-8295-6d97176832cb
+		summarizeBy: none
+		sourceColumn: Createdby Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 2106cf3e-3e79-4bdd-9476-905b3607f097
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Modifiedby Id'
+		dataType: string
+		isHidden
+		lineageTag: 742190ef-97b1-4657-810d-4cdd39990e6a
+		summarizeBy: none
+		sourceColumn: Modifiedby Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Businessunit Id'
+		dataType: string
+		isHidden
+		lineageTag: 59dbf3de-8cb8-46bd-888a-286754db9336
+		summarizeBy: none
+		sourceColumn: Owning Businessunit Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Userid'
+		dataType: string
+		isHidden
+		lineageTag: 4280cdff-7cbd-4cb8-a3a9-e8fafd46aab7
+		summarizeBy: none
+		sourceColumn: Owning Userid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owningteamid
+		dataType: string
+		isHidden
+		lineageTag: dbb4b874-39ac-4ebb-b216-d8cb48754642
+		summarizeBy: none
+		sourceColumn: Owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Status'
+		dataType: string
+		lineageTag: b59b60cf-ff74-423c-a54e-3d3e08e4951a
+		summarizeBy: none
+		sourceColumn: Baseline Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approval Status Value'
+		dataType: int64
+		formatString: 0
+		lineageTag: e42fbccb-ff00-450f-9d88-14d3876ce637
+		summarizeBy: sum
+		sourceColumn: Approval Status Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		isHidden
+		lineageTag: 36646c4b-d46a-4d0c-8002-84a6bd53e1f7
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Finish'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: aa3a77e6-5277-49d9-bdb8-a9fe9ce8ee46
+		summarizeBy: none
+		sourceColumn: Project Finish
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Project Start'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 63cb755a-1b0b-4a78-9394-6ed0f0f1b002
+		summarizeBy: none
+		sourceColumn: Project Start
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: 4fea0446-600b-49ca-91d3-791b8bcc0ed1
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: c3ef15bd-5ad5-409b-ba40-82ad7c67c435
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		isHidden
+		lineageTag: ad58e440-6d26-4693-a407-03729124b9e4
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id Name'
+		dataType: string
+		isHidden
+		lineageTag: 38f8c579-0cbf-4d9a-87b2-85789764ef47
+		summarizeBy: none
+		sourceColumn: Owner Id Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Businessunit Name'
+		dataType: string
+		lineageTag: e8d6645c-7ba4-4190-8a04-57d13b045fc9
+		summarizeBy: none
+		sourceColumn: Owning Businessunit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 107b9910-25de-43fc-987e-c5e42eb28abf
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Name'
+		dataType: string
+		lineageTag: 8c86a775-5c83-44e7-acdb-5c5815a76686
+		summarizeBy: none
+		sourceColumn: Baseline Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approval Status Name'
+		dataType: string
+		lineageTag: c491c1ca-83b7-42ac-babc-668f271e6251
+		summarizeBy: none
+		sourceColumn: Approval Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Collection Status'
+		dataType: string
+		lineageTag: 855ce8ad-6198-4a6d-a7f6-f1865fe97642
+		summarizeBy: none
+		sourceColumn: Collection Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 887e9d7a-ae65-448d-9530-7675e727c076
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Total'
+		dataType: double
+		lineageTag: 5b55a9cc-dcd6-4e75-a609-14a48bb9ee48
+		summarizeBy: sum
+		sourceColumn: Effort Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is Complete'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 60fed10e-a7bd-452a-b84c-ff050af48e1c
+		summarizeBy: none
+		sourceColumn: Is Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Complete Name'
+		dataType: string
+		lineageTag: c0ab72ba-bbc2-4c23-acf5-712590d4856c
+		summarizeBy: none
+		sourceColumn: Is Complete Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Reportable'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 91de7b7b-fdda-47a3-abdd-d09a515c35c0
+		summarizeBy: none
+		sourceColumn: Is Reportable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Reportable Name'
+		dataType: string
+		lineageTag: 2bb3983c-dcc9-40bf-9a27-59a5e482bf29
+		summarizeBy: none
+		sourceColumn: Is Reportable Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Duration Weekdays'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1387317b-54e9-445b-bc98-3995c753ada1
+		summarizeBy: sum
+		sourceColumn: Project Duration Weekdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: a159149e-69aa-493a-af54-ae0109c0ee7d
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Baseline = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				        SELECT sensei_baseline.sensei_baselineid AS [Baseline Id],
+				        CONVERT(DATE, sensei_baseline.createdon) AS [Created On],
+				        sensei_baseline.createdby AS [Createdby Id],
+				        CONVERT(DATE, sensei_baseline.modifiedon) AS [Modified On],
+				        sensei_baseline.modifiedby AS [Modifiedby Id],
+				        sensei_baseline.createdbyname as [Created By Name],
+				        sensei_baseline.modifiedbyname as [Modified By Name],
+				        sensei_baseline.ownerid as [Owner Id],
+				        sensei_baseline.owneridname as [Owner Id Name],
+				        sensei_baseline.owningbusinessunit AS [Owning Businessunit Id],
+				        sensei_baseline.owninguser AS [Owning Userid],
+				        sensei_baseline.owningteam AS [Owningteamid],
+				        sensei_baseline.owningbusinessunitname as [Owning Businessunit Name],
+				        sensei_baseline.statuscode as [Status Code],
+				        sensei_baseline.statuscodename AS [Baseline Status],
+				        sensei_baseline.sensei_name as [Baseline Name],
+				        sensei_baseline.sensei_approvalstatus AS [Approval Status Value],
+				        sensei_baseline.sensei_approvalstatusname as [Approval Status Name],
+				        sensei_baseline.sensei_collectionstatus as [Collection Status],
+				        sensei_baseline.sensei_description as [Description],
+				        sensei_baseline.sensei_efforttotal as [Effort Total],
+				        sensei_baseline.sensei_iscomplete as [Is Complete],
+				        sensei_baseline.sensei_iscompletename as [Is Complete Name],
+				        sensei_baseline.sensei_isreportable as [Is Reportable],
+				        sensei_baseline.sensei_isreportablename as [Is Reportable Name],
+				        sensei_baseline.sensei_project AS [Project Id],
+				        sensei_baseline.sensei_projectdurationweekdays as [Project Duration Weekdays],
+				        CONVERT(DATE, sensei_baseline.sensei_projectfinish) AS [Project Finish],
+				        CONVERT(DATE, sensei_baseline.sensei_projectstart) AS [Project Start],
+				        sensei_baseline.sensei_projectname as [Project Name]
+				    FROM dbo.sensei_baseline
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

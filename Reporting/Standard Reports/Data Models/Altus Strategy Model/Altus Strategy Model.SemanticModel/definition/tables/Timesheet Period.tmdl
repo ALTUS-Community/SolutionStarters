@@ -1,0 +1,124 @@
+table 'Timesheet Period'
+	isHidden
+	lineageTag: a1c02a3a-f22c-4712-9b15-c4abeb1b1db2
+
+	column Name
+		dataType: string
+		isHidden
+		lineageTag: 41957ee9-f24c-4978-9d32-817771456628
+		summarizeBy: none
+		sourceColumn: sensei_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Finish Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 2e8d2b6c-bfc9-4e40-ae03-c83cc5325107
+		summarizeBy: none
+		sourceColumn: sensei_finish
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Start Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: 5dcaa066-bf65-48a5-9ce5-35161e6e26e9
+		summarizeBy: none
+		sourceColumn: sensei_start
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column TimesheetPeriodDate
+		dataType: string
+		isHidden
+		lineageTag: 3024fa5e-f082-4fab-846c-c911e016c6c4
+		summarizeBy: none
+		sourceColumn: TimesheetPeriodDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Period'
+		dataType: string
+		lineageTag: ebc232bb-4f96-49c2-80d4-f9653c2806ea
+		summarizeBy: none
+		sourceColumn: sensei_timesheetperiodid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		lineageTag: 48ca3bf6-b3fd-4300-a10a-3ad0f37cad0d
+		summarizeBy: none
+		sourceColumn: owningbusinessunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: 59d3f2e6-9f82-4842-8829-d984fa0c15f1
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_status
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7819262e-1b26-4adf-bcd7-4c00df10a8bf
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Period Status'
+		dataType: string
+		lineageTag: 3bc5346b-38c8-42d2-b315-d74fc03e0774
+		summarizeBy: none
+		sourceColumn: sensei_statusname
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Timesheet Period' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database(Server, []),
+				    dbo_sensei_timesheetperiod = Source{[Schema="dbo",Item="sensei_timesheetperiod"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(dbo_sensei_timesheetperiod,{"sensei_timesheetperiodid", "owningbusinessunit", "owningbusinessunitname", "sensei_name", "sensei_finish", "sensei_start", "sensei_status", "sensei_statusname"}),
+				    #"Invoked Custom Function" = Table.AddColumn(#"Removed Other Columns", "GenerateDates", each GenerateDates([sensei_start], [sensei_finish])),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Invoked Custom Function",{"sensei_name", "sensei_start", "sensei_finish", "GenerateDates"}),
+				    #"Expanded GenerateDates" = Table.ExpandListColumn(#"Reordered Columns", "GenerateDates"),
+				    #"Expanded GenerateDates1" = Table.ExpandTableColumn(#"Expanded GenerateDates", "GenerateDates", {"Column1"}, {"GenerateDates.Column1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded GenerateDates1",{{"GenerateDates.Column1", "TimesheetPeriodDate"}, {"sensei_status", "Status"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

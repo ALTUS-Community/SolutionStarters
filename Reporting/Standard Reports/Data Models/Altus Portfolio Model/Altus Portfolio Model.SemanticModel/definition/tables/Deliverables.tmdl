@@ -1,0 +1,462 @@
+table Deliverables
+	lineageTag: 6255db6a-19aa-4612-80fe-f7597336f634
+
+	column 'Deliverable Id'
+		dataType: string
+		lineageTag: 91ef3c74-2791-42b4-b8cd-1f04961d9ccf
+		summarizeBy: none
+		sourceColumn: Deliverable Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 0aaa3875-27af-4b98-8871-61f9a151e224
+		summarizeBy: none
+		sourceColumn: Created On
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column createdbyid
+		dataType: string
+		lineageTag: 138068da-92ae-4640-a73c-3b3d0d2d535b
+		summarizeBy: none
+		sourceColumn: createdbyid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yy
+		lineageTag: e07fe106-48a8-4bb3-91f7-900827ac879c
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column modifiedbyid
+		dataType: string
+		isHidden
+		lineageTag: d1606962-92fa-4be7-a70d-0e84d3c6d020
+		summarizeBy: none
+		sourceColumn: modifiedbyid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: c5467266-3e43-40d4-82d7-1edf8d7bf68b
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: ed7c2232-fc22-40ff-b2b3-18a0c31bac5a
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Id'
+		dataType: string
+		lineageTag: 17a8661a-8fef-4d19-a781-f7f0bab353dc
+		summarizeBy: none
+		sourceColumn: Owner Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner Name'
+		dataType: string
+		lineageTag: 37aad3c7-f764-4366-859d-eca9f6f5bec3
+		summarizeBy: none
+		sourceColumn: Owner Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunitid
+		dataType: string
+		isHidden
+		lineageTag: 2b5c8b67-aa74-4df3-b2af-6f9ca761eaad
+		summarizeBy: none
+		sourceColumn: owningbusinessunitid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguserid
+		dataType: string
+		isHidden
+		lineageTag: eb36f323-c07f-4a0b-952b-f500c19c76e6
+		summarizeBy: none
+		sourceColumn: owninguserid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteamid
+		dataType: string
+		isHidden
+		lineageTag: 6a5f70f8-7c31-4a48-a521-de2ed6539cfe
+		summarizeBy: none
+		sourceColumn: owningteamid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 26278990-afa6-4d34-9447-1044ca9e21a2
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cfe6c8f-77ca-4478-aa29-3d83636c087b
+		summarizeBy: count
+		sourceColumn: Status Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverables Status'
+		dataType: string
+		lineageTag: b9cfb0a9-6649-433c-92c9-a1eafd88fb18
+		summarizeBy: none
+		sourceColumn: Deliverables Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deliverable Name'
+		dataType: string
+		lineageTag: ef761b56-ec0e-44c2-94f4-131738d0ccf7
+		summarizeBy: none
+		sourceColumn: Deliverable Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		lineageTag: c96251ac-0ea6-4714-a2fd-107f3807afcb
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: int64
+		formatString: 0
+		lineageTag: ae8ef3d0-5402-45e9-9693-9f1bff416f8d
+		summarizeBy: sum
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name'
+		dataType: string
+		lineageTag: 4310a74e-1c7b-4ebe-8521-17d80e8ce0d1
+		summarizeBy: none
+		sourceColumn: Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 26ae5fa7-d614-426a-8636-658117d273f5
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 9a604fc9-ad68-4381-b024-2714d8fa9301
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Finish Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 892258ee-9815-43e4-b8a3-e7286c2f78a5
+		summarizeBy: none
+		sourceColumn: Finish Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column ID
+		dataType: string
+		lineageTag: 87162e41-020a-4ffc-9a39-f30bfcc61ac1
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: f72793d3-a641-48d1-a841-7584127b35ef
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		isHidden
+		lineageTag: 56d3aa34-bcf6-4847-903b-47da2bd0a2df
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		isHidden
+		lineageTag: d4b0e922-116f-4e67-b98b-9e15fbd71e93
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Progress Update'
+		dataType: string
+		lineageTag: b9421752-f0d7-4a49-8501-31f119684e52
+		summarizeBy: none
+		sourceColumn: Progress Update
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: f9f40720-a225-42e3-9137-70c879021300
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		formatString: 0
+		lineageTag: 199aea96-9634-4065-833e-09bcaf6ad47d
+		summarizeBy: sum
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Name'
+		dataType: string
+		lineageTag: 4af702c1-593e-428e-9d51-371a51f04156
+		summarizeBy: none
+		sourceColumn: Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 7cabec5e-2b62-4109-9a4a-2413bda904a1
+		summarizeBy: none
+		sourceColumn: Target Date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Assigned To Name'
+		dataType: string
+		lineageTag: 500bab4b-743d-4a4f-819c-e9c5bdc75d00
+		summarizeBy: none
+		sourceColumn: Assigned To Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		lineageTag: 0a3c16d5-2786-4985-95a1-f29b3593953c
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		lineageTag: 93d8c8f3-e38e-4092-99f8-dcd13fb0190c
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: efc0e32e-2736-4bd5-8a60-ca5596ec18a5
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include in Program Report'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 07d3f0e3-847b-42c1-ad94-2be36fc03425
+		summarizeBy: none
+		sourceColumn: Include in Program Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include in Program Report Name'
+		dataType: string
+		lineageTag: e83a1ef1-ed72-49e9-bf83-c12c1fa08587
+		summarizeBy: none
+		sourceColumn: Include in Program Report Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include in PSR'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 96d71719-c031-4b99-af46-eb4fd835598b
+		summarizeBy: none
+		sourceColumn: Include in PSR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Include in PSR Name'
+		dataType: string
+		lineageTag: 33f7cf00-9701-4c37-bee1-999faea62848
+		summarizeBy: none
+		sourceColumn: Include in PSR Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Deliverables_URL
+		dataType: string
+		lineageTag: 3a6454fc-e72b-41bd-bb0a-77306a941c89
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Deliverables_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Deliverables = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				      SELECT
+						deliverable.sensei_deliverableid AS [Deliverable Id],
+						deliverable.createdon AS [Created On],
+						deliverable.createdby AS [createdbyid],
+						deliverable.modifiedon AS [Modified On],
+						deliverable.modifiedby AS [modifiedbyid],
+						deliverable.createdbyname AS [Created By Name],
+						deliverable.modifiedbyname AS [Modified By Name],
+						deliverable.ownerid AS [Owner Id],
+						deliverable.owneridname AS [Owner Name],
+						deliverable.owningbusinessunit AS [owningbusinessunitid],
+						deliverable.owninguser AS [owninguserid],
+						deliverable.owningteam AS [owningteamid],
+						deliverable.owningbusinessunitname AS [Owning Business Unit Name],
+						deliverable.statuscode AS [Status Code],
+						deliverable.statuscodename AS [Deliverables Status],
+						deliverable.sensei_name AS [Deliverable Name],
+						deliverable.sensei_assignedto AS [Assigned To],
+						deliverable.sensei_category AS [Category],
+						deliverable.sensei_categoryname AS [Category Name],
+						deliverable.sensei_description AS [Description],
+						deliverable.sensei_duedate AS [Due Date],
+						deliverable.sensei_finishdate AS [Finish Date],
+						deliverable.sensei_id AS [ID],
+						deliverable.sensei_outcome AS [Outcome],
+						deliverable.sensei_portfolio AS [Portfolio Id],
+						deliverable.sensei_program AS [Program Id],
+						deliverable.sensei_progressupdate AS [Progress Update],
+						deliverable.sensei_project AS [Project Id],
+						deliverable.sensei_status AS [Status],
+						deliverable.sensei_statusname AS [Status Name],
+						deliverable.sensei_targetdate AS [Target Date],
+						deliverable.sensei_assignedtoname AS [Assigned To Name],
+						deliverable.sensei_portfolioname AS [Portfolio Name],
+						deliverable.sensei_programname AS [Program Name],
+						deliverable.sensei_projectname AS [Project Name],
+						deliverable.sensei_includeinprogramreport AS [Include in Program Report],
+						deliverable.sensei_includeinprogramreportname AS [Include in Program Report Name],
+						deliverable.sensei_includeinpsr AS [Include in PSR],
+						deliverable.sensei_includeinpsrname AS [Include in PSR Name],
+						CONCAT('https://','"& Environment &"','/main.aspx?appid=',app.appmoduleid,'&pagetype=entityrecord&etn=sensei_deliverable&id=',[sensei_deliverableid]) as Deliverables_URL
+				FROM
+				    dbo.sensei_deliverable AS deliverable
+						 CROSS JOIN (
+								  SELECT appmoduleid 
+									FROM appmodule 
+								   WHERE uniquename = 'sensei_kaizen'
+								   ) AS app
+				    					
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

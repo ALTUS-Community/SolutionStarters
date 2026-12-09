@@ -1,0 +1,183 @@
+table 'Resource Hygiene'
+
+	column 'Resource Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resource Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Manager Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timesheet Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Role Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Primary Role Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise Calendar Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Enterprise Calendar Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Rate'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: Cost Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sell Rate'
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: Sell Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Past End Date'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: Past End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Primary Role'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: No Primary Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Enterprise Calendar'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: No Enterprise Calendar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Line Manager'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: No Line Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Timesheet Manager'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: No Timesheet Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Cost Rate'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: No Cost Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Sell Rate'
+		dataType: int64
+		formatString: 0;-0;\-
+		summarizeBy: sum
+		sourceColumn: No Sell Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Failed Checks'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Failed Checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Resource URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resource Hygiene' = m
+		mode: import
+		source = ```
+				let
+					Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+					SQL = "
+						SELECT
+							r.sensei_bookableresourceid AS [Resource Id],
+							r.sensei_name AS [Resource Name],
+							r.sensei_linemanagername AS [Line Manager Name],
+							r.sensei_timesheetmanagername AS [Timesheet Manager Name],
+							r.sensei_primaryrolename AS [Primary Role Name],
+							r.sensei_enterprisecalendarname AS [Enterprise Calendar Name],
+							r.sensei_enddate AS [End Date],
+							r.sensei_cost AS [Cost Rate],
+							r.sensei_sellrate AS [Sell Rate],
+							CASE WHEN r.sensei_enddate IS NOT NULL AND r.sensei_enddate < GETDATE() THEN 1 ELSE 0 END AS [Past End Date],
+							CASE WHEN r.sensei_primaryrole IS NULL THEN 1 ELSE 0 END AS [No Primary Role],
+							CASE WHEN r.sensei_enterprisecalendar IS NULL THEN 1 ELSE 0 END AS [No Enterprise Calendar],
+							CASE WHEN r.sensei_linemanager IS NULL THEN 1 ELSE 0 END AS [No Line Manager],
+							CASE WHEN r.sensei_timesheetrequired = 1 AND r.sensei_timesheetmanager IS NULL THEN 1 ELSE 0 END AS [No Timesheet Manager],
+							CASE WHEN r.sensei_cost IS NULL OR r.sensei_cost = 0 THEN 1 ELSE 0 END AS [No Cost Rate],
+							CASE WHEN r.sensei_sellrate IS NULL OR r.sensei_sellrate = 0 THEN 1 ELSE 0 END AS [No Sell Rate],
+							(CASE WHEN r.sensei_enddate IS NOT NULL AND r.sensei_enddate < GETDATE() THEN 1 ELSE 0 END
+							 + CASE WHEN r.sensei_primaryrole IS NULL THEN 1 ELSE 0 END
+							 + CASE WHEN r.sensei_enterprisecalendar IS NULL THEN 1 ELSE 0 END
+							 + CASE WHEN r.sensei_linemanager IS NULL THEN 1 ELSE 0 END
+							 + CASE WHEN r.sensei_timesheetrequired = 1 AND r.sensei_timesheetmanager IS NULL THEN 1 ELSE 0 END
+							 + CASE WHEN r.sensei_cost IS NULL OR r.sensei_cost = 0 THEN 1 ELSE 0 END
+							 + CASE WHEN r.sensei_sellrate IS NULL OR r.sensei_sellrate = 0 THEN 1 ELSE 0 END) AS [Failed Checks]
+						FROM dbo.sensei_bookableresource AS r
+						WHERE r.statuscode = 1            -- Active
+						  AND r.sensei_resourcetype = 955000001   -- Named
+					",
+					Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = false]),
+					Typed = Table.TransformColumnTypes(Source, {{"Resource Id", type text}, {"Resource Name", type text}, {"Line Manager Name", type text}, {"Timesheet Manager Name", type text}, {"Primary Role Name", type text}, {"Enterprise Calendar Name", type text}, {"End Date", type datetime}, {"Cost Rate", type number}, {"Sell Rate", type number}, {"Past End Date", Int64.Type}, {"No Primary Role", Int64.Type}, {"No Enterprise Calendar", Int64.Type}, {"No Line Manager", Int64.Type}, {"No Timesheet Manager", Int64.Type}, {"No Cost Rate", Int64.Type}, {"No Sell Rate", Int64.Type}, {"Failed Checks", Int64.Type}}),
+					WithUrl = Table.AddColumn(Typed, "Resource URL", each #"Record URL"("sensei_bookableresource", [Resource Id]), type text)
+				in
+					WithUrl
+				```
+
+	annotation PBI_ResultType = Table
