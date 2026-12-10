@@ -18,7 +18,7 @@ Each top-level folder is a self-contained **area**. Open its README first.
 
 | Area | What it gives you |
 |---|---|
-| [Reporting](Reporting/README.md) | Altus 4.0 Power BI content: three semantic models, eight reports, three paginated status reports, and PowerShell scripts to deploy them to a workspace |
+| [Reporting](Reporting/README.md) | Altus 4.0 Power BI content: three semantic models, five reports, three paginated status reports, and PowerShell scripts to deploy them to a workspace. Older models and reports are kept in `Reporting/Legacy` |
 | [Themes](Themes/README.md) | Custom theme XML and header logo for per-environment theming of the modern Power Apps UI |
 | [Tools](Tools/Timesheet-to-Finance-Sync-Flow/README.md) | Power Automate flows for operating Altus: [Timesheet to Finance Sync](Tools/Timesheet-to-Finance-Sync-Flow/README.md) and [External Task Sync Health Check](Tools/External-Task-Sync-Health-Check-Flow/README.md) |
 
