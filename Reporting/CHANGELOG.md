@@ -1,5 +1,15 @@
 # Change log
 
+## Unreleased
+
+- Moved Altus Audit Model, Altus Hygiene Model, Altus Audit Report, Altus Hygiene Report, Altus Work, Altus Portfolio
+  Intake and Altus Portfolio Innovation from `Standard Reports` to a new `Legacy` folder, keeping the `Data Models` and
+  `Reports` layout. `Standard Reports` now holds three models and five reports.
+- Altus Work, Altus Portfolio Intake and Altus Portfolio Innovation now bind to their model by
+  `../../../../Standard Reports/Data Models/...`.
+- `Deploy-PowerBIProject.ps1` deploys from `Standard Reports` by default, so the legacy items are only deployed with
+  `-SourceRoot .\Legacy`.
+
 ## 4.0 (2026-12-08)
 
 First release of this repository. It contains the Altus 4.0 standard Power BI content: five semantic models,

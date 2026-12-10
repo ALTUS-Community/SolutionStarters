@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../../../../Standard Reports/Data Models/Altus Portfolio Model/Altus Portfolio Model.SemanticModel"
+    }
+  }
+}

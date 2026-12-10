@@ -2,8 +2,9 @@
 
 Part of [Altus Solution Starters](../README.md). Every command below is run from this `Reporting` folder.
 
-Altus' standard Power BI content for Altus PPM, release **4.0**: three semantic models, eight reports, three paginated
-status reports, and the scripts that deploy them. Everything reads from an Altus Dataverse environment.
+Altus' standard Power BI content for Altus PPM, release **4.0**: three semantic models, five reports, three paginated
+status reports, and the scripts that deploy them. Everything reads from an Altus Dataverse environment. Older models
+and reports that are kept but no longer part of the standard set are in `Legacy`.
 
 See [CHANGELOG.md](CHANGELOG.md) for what is in the release and its known issues. [AGENTS.md](AGENTS.md) holds the
 working rules (conventions, paginated report rules, government cloud notes) and is the best short reference for people
@@ -13,8 +14,9 @@ as well as AI agents.
 
 | Folder | Contents |
 |---|---|
-| `Standard Reports/Data Models` | Five semantic models in TMDL: **Altus Portfolio Model**, **Altus Resource Model**, **Altus Strategy Model**, **Altus Hygiene Model**, **Altus Audit Model** |
+| `Standard Reports/Data Models` | Three semantic models in TMDL: **Altus Portfolio Model**, **Altus Resource Model**, **Altus Strategy Model** |
 | `Standard Reports/Reports` | Thin reports bound to those models (see below) |
+| `Legacy` | Models and reports kept for reference but not deployed by default, in the same `Data Models` and `Reports` layout (see below) |
 | `Paginated Reports` | The Project, Program and Portfolio Status Reports (`.rdl`), each with the queries of its datasets as `.sql` files |
 | `scripts` | Deployment and maintenance scripts (PowerShell 7) |
 | `Setup-DevTools.ps1` | Installs the developer tools |
@@ -31,14 +33,25 @@ Every model and report is named `Altus <Name>`, and the folder, `.pbip` and item
 | Altus Project Governance | Portfolio | PBIR |
 | Altus Resources Report | Resource | PBIR |
 | Altus Strategy Report | Strategy | PBIR |
-| Altus Hygiene Report | Hygiene | PBIR |
-| Altus Audit Report | Audit | PBIR |
-| Altus Work | Portfolio | legacy `report.json` |
-| Altus Portfolio Intake | Resource | legacy `report.json` |
-| Altus Portfolio Innovation | Portfolio | legacy `report.json` |
 
-The three legacy-format reports are restyled to match the rest. Open each in Power BI Desktop and save if you want
-them converted to PBIR.
+### Legacy models and reports
+
+These live under `Legacy/Data Models` and `Legacy/Reports`. `Deploy-PowerBIProject.ps1` does not pick them up unless
+you pass `-SourceRoot .\Legacy`.
+
+| Item | Model | Format |
+|---|---|---|
+| Altus Audit Model | | TMDL |
+| Altus Hygiene Model | | TMDL |
+| Altus Audit Report | Audit (in `Legacy`) | PBIR |
+| Altus Hygiene Report | Hygiene (in `Legacy`) | PBIR |
+| Altus Work | Portfolio (in `Standard Reports`) | legacy `report.json` |
+| Altus Portfolio Intake | Resource (in `Standard Reports`) | legacy `report.json` |
+| Altus Portfolio Innovation | Portfolio (in `Standard Reports`) | legacy `report.json` |
+
+Altus Work, Altus Portfolio Intake and Altus Portfolio Innovation bind to models in `Standard Reports`, so deploy that
+model first: a report only deploys if its model is selected or already in the workspace. These three are restyled to
+match the rest. Open each in Power BI Desktop and save if you want them converted to PBIR.
 
 ### Paginated reports
 
@@ -87,7 +100,7 @@ You need Windows, Power BI Desktop (the standalone build, not the Store build), 
 6. In the workspace, set the Dataverse credentials on the new semantic models and run a **full refresh**.
    Calculated tables stay empty until then.
 
-Add `-WhatIf` to see what would happen, and `-Item 'Altus Work*'` to deploy only some items. Parameters that a
+Add `-WhatIf` to see what would happen, and `-Item 'Altus Resource*'` to deploy only some items. Parameters that a
 model does not declare are ignored. Your repo files are never changed by a deploy.
 
 ## Quick start: paginated reports
@@ -130,7 +143,7 @@ endpoint** turned on. Each viewer needs access to the TDS endpoint.
 3. For legacy-format reports, apply the house style to everything at once:
 
    ```powershell
-   pwsh .\scripts\Set-LegacyReportStyle.ps1 -ReportJson '.\Standard Reports\Reports\Altus Work\Altus Work.Report\report.json'
+   pwsh .\scripts\Set-LegacyReportStyle.ps1 -ReportJson '.\Legacy\Reports\Altus Work\Altus Work.Report\report.json'
    ```
 
 4. Deploy the report, open every page, and confirm no visual shows an error.

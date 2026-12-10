@@ -8,15 +8,17 @@ SolutionStarters repo. Paths below are relative to `Reporting/`; run the scripts
 
 The source for Altus' standard Power BI content: semantic models (TMDL), reports, paginated reports, and
 the scripts that deploy them. Models read from the **Altus Dataverse** environment. Everything under
-`Standard Reports/` and `Paginated Reports/` are the 4.0 product; `scripts/` deploys and maintains them. The release
+`Standard Reports/` and `Paginated Reports/` are the 4.0 product; `scripts/` deploys and maintains them. `Legacy/`
+holds older models and reports that are kept but not part of the standard set. The release
 notes are in `CHANGELOG.md`.
 
 ## Layout
 
 | Path | What it is | Touch it? |
 |---|---|---|
-| `Standard Reports/Data Models/<Name>/<Name>.SemanticModel/definition/` | TMDL semantic models: Altus Portfolio Model, Altus Resource Model, Altus Strategy Model, Altus Hygiene Model, Altus Audit Model. Each folder also holds `<Name>.pbip` and an empty `<Name>.Report` shell that exists only so the `.pbip` opens; it is not deployed | Yes, this is the main working area |
-| `Standard Reports/Reports/<Name>/<Name>.Report/` | Thin reports bound to a model, one folder per report with its `<Name>.pbip`. 4.0 reports are PBIR (`definition/` folder). Altus Work, Altus Portfolio Intake and Altus Portfolio Innovation are legacy format (`report.json`) | Yes |
+| `Standard Reports/Data Models/<Name>/<Name>.SemanticModel/definition/` | TMDL semantic models: Altus Portfolio Model, Altus Resource Model, Altus Strategy Model. Each folder also holds `<Name>.pbip` and an empty `<Name>.Report` shell that exists only so the `.pbip` opens; it is not deployed | Yes, this is the main working area |
+| `Standard Reports/Reports/<Name>/<Name>.Report/` | Thin reports bound to a model, one folder per report with its `<Name>.pbip`. 4.0 reports are PBIR (`definition/` folder) | Yes |
+| `Legacy/Data Models/`, `Legacy/Reports/` | Older items kept for reference, same layout as `Standard Reports/`: Altus Audit Model and Altus Hygiene Model with their reports, plus Altus Work, Altus Portfolio Intake and Altus Portfolio Innovation (legacy `report.json` format, bound to models in `Standard Reports/` by `../../../../Standard Reports/Data Models/...`). Not deployed by default; use `-SourceRoot .\Legacy` | Only when asked |
 | `Standard Reports/**/*.pbip` | Project files that open in Power BI Desktop | Rarely |
 | `Paginated Reports/` | The Project, Program and Portfolio Status Reports (`.rdl`) plus generated `.sql` copies of their queries | When asked. Follow the "Paginated reports" section |
 | `scripts/` | PowerShell 7 tooling: `Deploy-PowerBIProject.ps1`, `Set-LegacyReportStyle.ps1`, `Export-PaginatedReportQueries.ps1`, `Import-Template*.ps1` | Yes |
@@ -41,7 +43,7 @@ notes are in `CHANGELOG.md`.
    pwsh .\scripts\Deploy-PowerBIProject.ps1 `
        -WorkspaceId <workspace-guid> `
        -Parameters @{ Environment = '<org>.crm6.dynamics.com'; Server = '<org>.crm6.dynamics.com'; Database = '<unique-db-name>'; WorkspaceId = '<workspace-guid>' } `
-       -Item 'Altus Work*'
+       -Item 'Altus Resource*'
    ```
 
    Use `-WhatIf` first. `-Item` takes wildcards over folder names. A report only deploys if its model is selected or already in the workspace.
@@ -97,8 +99,8 @@ The look and feel of the 4.0 reports (follow it for anything new):
 
 Reports are plain text (PBIR), so an agent can write them directly. The rules that keep the output valid and on-style:
 
-1. **Start from an existing 4.0 report, never from scratch.** Copy `Altus Hygiene Report` (tables, KPI cards, slicers,
-   page filters) or `Altus Portfolio Governance` (charts) to `Standard Reports/Reports/Altus <New Name>/`, rename the
+1. **Start from an existing 4.0 report, never from scratch.** Copy `Legacy/Reports/Altus Hygiene Report` (tables, KPI cards,
+   slicers, page filters) or `Altus Portfolio Governance` (charts) to `Standard Reports/Reports/Altus <New Name>/`, rename the
    `.pbip`, the `.Report` folder and `displayName` in `.platform`, and give `.platform` a new `logicalId` GUID. Keep
    `StaticResources/` (theme) and `definition/report.json` as they are. Drop `CustomVisuals/` and
    `publicCustomVisuals` unless the report uses one.
@@ -120,6 +122,8 @@ Reports are plain text (PBIR), so an agent can write them directly. The rules th
    cannot see the layout. Say so in the PR.
 
 ### Hygiene and Audit
+
+Both models and their reports are under `Legacy/`.
 
 - **Altus Hygiene Model / Report.** Data-quality checks over Dataverse, read through the TDS endpoint like the other
   models. Each check is a 0/1 column on the row it describes (`Resource Hygiene`, `Project Hygiene`), summed into
