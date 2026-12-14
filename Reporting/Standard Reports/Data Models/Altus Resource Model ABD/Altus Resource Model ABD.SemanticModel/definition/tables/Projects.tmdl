@@ -1,0 +1,965 @@
+table Projects
+	lineageTag: fdf0946e-7e95-4b1b-a7ad-668473ebed39
+
+	column 'Project Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 0043785f-bfc9-484c-b5f7-963684820049
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ed1a08d1-3e51-4a4a-8ddd-ea96ab97f293
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 5118611c-b133-461b-bc8f-df289d9a9885
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 3b09eec2-d899-4f4a-9ce7-1e729f448bfd
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Start Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a6f0da3d-6a6d-4bfb-ba04-e8ca2887e49d
+		summarizeBy: none
+		sourceColumn: Project Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Finish Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 8279900a-cce1-49ec-ab3c-7262b689d569
+		summarizeBy: none
+		sourceColumn: Baseline Finish Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Start Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 5ab1da2f-8561-4b90-90ba-e4bd086f52a7
+		summarizeBy: none
+		sourceColumn: Baseline Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Finish Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 7614d5d6-d2fe-4f3f-b589-56ce6a37a53a
+		summarizeBy: none
+		sourceColumn: Target Finish Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Start Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0ddf8516-4989-4242-985b-250f26759557
+		summarizeBy: none
+		sourceColumn: Target Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Status'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9f54e17c-e61b-4cd6-b34e-09879f009a68
+		summarizeBy: none
+		sourceColumn: Project Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Closure Review'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 0e51bd85-e22a-4a98-bbf9-24abc5c3a12c
+		summarizeBy: none
+		sourceColumn: Project Closure Review
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Steering Committee Review'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: b7d64a17-5d4c-4986-a861-b1fb7ad1eb7e
+		summarizeBy: none
+		sourceColumn: Steering Committee Review
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Duration Weekdays'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 67d9e482-f258-42b0-aa0c-4e92bfc1ac15
+		summarizeBy: sum
+		sourceColumn: Project Duration Weekdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Return On Investment'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 6d62e638-577b-4445-9e36-5fc9277a08cd
+		summarizeBy: sum
+		sourceColumn: Return On Investment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Business Benefits'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 91bbdefd-4950-405e-9705-a582324577b7
+		summarizeBy: none
+		sourceColumn: Business Benefits
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Stage'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ea6121b6-55f3-4571-8a6a-c0a6be659f56
+		summarizeBy: none
+		sourceColumn: Current Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 7ad64010-0e78-4211-ae0a-bc909e07c88f
+		summarizeBy: none
+		sourceColumn: Project Manager Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 68d0d1ce-2e0c-4a39-b3b3-9866618d3a5f
+		summarizeBy: none
+		sourceColumn: Project Manager Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Created By'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 86eed5a8-3613-4e6a-bf79-46568ddaf4c4
+		summarizeBy: none
+		sourceColumn: Baseline Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Duration Weekdays'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 82a3bd5f-52df-4a10-aa28-2c977d676b35
+		summarizeBy: sum
+		sourceColumn: Baseline Duration Weekdays
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Effort Total'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 3a71c096-900b-41ab-922c-b7bb7edc13b3
+		summarizeBy: sum
+		sourceColumn: Baseline Effort Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Variance'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: b7abc3b3-fcbc-4928-a95e-d5d0ca5481b7
+		summarizeBy: sum
+		sourceColumn: Effort Variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Finish Variance'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 26634f98-25e6-4d83-8acb-9e37d9f98340
+		summarizeBy: sum
+		sourceColumn: Finish Variance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 093861ae-21bb-4058-90f6-0d856d63c92a
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 1471dfc1-1b4f-4a46-83d4-6ba61e1e8097
+		summarizeBy: none
+		sourceColumn: Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: c2fd3099-b13c-468c-805b-945869d89d44
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Created On'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 7246f964-7048-492e-8609-35ee323734bc
+		summarizeBy: none
+		sourceColumn: Baseline Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Cost Locked Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 00cd52cd-a886-47fd-9241-a69f263b178c
+		summarizeBy: none
+		sourceColumn: Actual Cost Locked Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Locked Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cf372131-f6d4-4da1-8655-5de04a721fbd
+		summarizeBy: none
+		sourceColumn: Budget Locked Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Type Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 38bc4148-c42b-4d3c-b41d-4e3b37c6c664
+		summarizeBy: none
+		sourceColumn: Cost Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 69fb2bdb-fb95-4fa9-a6d8-8fd4ec563428
+		summarizeBy: none
+		sourceColumn: Department Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Departmental Review'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 5745715c-b411-4fce-ba91-d93a6448c01e
+		summarizeBy: none
+		sourceColumn: Departmental Review
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e67a42f9-728a-4fb3-8657-c8ca5d747d90
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effort Completed'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 1ba39da9-469e-45d2-8fec-6eb80da9529b
+		summarizeBy: sum
+		sourceColumn: Effort Completed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 8eda4062-f828-42f7-b2b0-9611c91552a5
+		summarizeBy: sum
+		sourceColumn: Effort Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Total'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 244d6ad8-153c-4a5d-a8bb-10f9955f48d9
+		summarizeBy: sum
+		sourceColumn: Effort Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Expected Benefits'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a4ef2b0e-6137-42a9-9c91-7d8a651ebd33
+		summarizeBy: none
+		sourceColumn: Expected Benefits
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Project Id'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6e3c69fd-36a1-4876-8113-672bc2a2d23f
+		summarizeBy: none
+		sourceColumn: External Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Benefits'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 9302dbc4-4197-443c-bf3d-686c4bf5b22e
+		summarizeBy: sum
+		sourceColumn: Financial Benefits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 375b9061-81d4-48e2-9693-f99c24852522
+		summarizeBy: none
+		sourceColumn: Transaction Currency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Currency Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: db9e2fdb-bc8c-4c2a-ac08-2a63d6a6a9f2
+		summarizeBy: none
+		sourceColumn: Transaction Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: c4499a10-3285-4743-bffa-08beb5442483
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Financial Benefits Base'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: ac4f0eb0-b554-46d1-9d91-21e60a4d3839
+		summarizeBy: sum
+		sourceColumn: Financial Benefits Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Forecast Cost Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 71490b13-29fa-4214-be61-6f2a52be9663
+		summarizeBy: none
+		sourceColumn: Forecast Cost Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Cost Locked Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 73828d3c-95df-41ec-8af4-3a1e97938f5a
+		summarizeBy: none
+		sourceColumn: Forecast Cost Locked Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 31ea63de-0c42-408b-a55f-6e2ff4e035c9
+		summarizeBy: sum
+		sourceColumn: Investment Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Investment Category Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: fd3e3adf-c062-421c-a3ed-2fe3817ca215
+		summarizeBy: none
+		sourceColumn: Investment Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Sync Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 79786df9-c051-4a12-a6be-3b0668c896b8
+		summarizeBy: none
+		sourceColumn: Last Sync Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: bb3131f0-ed30-4d6b-94bd-7c182a6d6177
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organisational Change Impact'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e288d2b2-d4a3-4858-a682-92174bbe7df5
+		summarizeBy: sum
+		sourceColumn: Organisational Change Impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organisational Change Impact Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 920a90bc-d73c-4195-a9ba-524c29786974
+		summarizeBy: none
+		sourceColumn: Organisational Change Impact Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7723c5d0-3e90-471a-b82b-fbd4beef23a6
+		summarizeBy: sum
+		sourceColumn: Percent Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Problem Statement'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a2b7e934-47c9-4295-ac77-1ad0d41b028c
+		summarizeBy: none
+		sourceColumn: Problem Statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Type'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 10bc01be-f1f8-4c6a-b3dd-39a4b469534f
+		summarizeBy: none
+		sourceColumn: Project Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Costs'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: b1697c18-8529-4fed-aeb3-9df2ece962ec
+		summarizeBy: sum
+		sourceColumn: Proposed Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Proposed Costs Base'
+		dataType: double
+		sourceProviderType: decimal(38, 17)
+		lineageTag: 4180b6a9-82ad-477b-a5a9-97b109d66b1b
+		summarizeBy: sum
+		sourceColumn: Proposed Costs Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sponsor
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: fdec4b7d-3742-419d-ae18-6bf796dbc474
+		summarizeBy: none
+		sourceColumn: Sponsor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Case Completed'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 50f15187-9aaf-4065-b9b9-01ce95beaba2
+		summarizeBy: none
+		sourceColumn: Business Case Completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Case Completed Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c3e911e3-f6b0-4912-a665-ba01f267c3b4
+		summarizeBy: none
+		sourceColumn: Business Case Completed Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Critical Response Targets'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 004b1360-fbd9-435d-9a55-824f221a2845
+		summarizeBy: none
+		sourceColumn: Critical Response Targets
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Default Cost Category'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 333be19b-7b43-4c45-897f-ed8342422a6f
+		summarizeBy: none
+		sourceColumn: Default Cost Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DevOps Project Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 25a5bdb9-5b08-4396-ac11-f8d50f538fbe
+		summarizeBy: none
+		sourceColumn: DevOps Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Contact'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9db86f97-130f-491e-9bb7-bbaeaf7cad44
+		summarizeBy: none
+		sourceColumn: Escalation Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escalation Manager'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 68af3ca5-a1d0-4b81-a0f2-ae1fa1a7f522
+		summarizeBy: none
+		sourceColumn: Escalation Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Lock'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 90e96105-9b8b-45b0-a679-cadf393aded5
+		summarizeBy: none
+		sourceColumn: Field Lock
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Releases'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2a01555e-9ea8-4f8a-9f45-08adc67fe4c0
+		summarizeBy: sum
+		sourceColumn: Number of Releases
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operational Priority'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e9cb8c69-8014-4037-9e9d-fdbe5ff8e0f0
+		summarizeBy: sum
+		sourceColumn: Operational Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operational Priority Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e151c360-ff36-40c2-8b71-392fc63e9187
+		summarizeBy: none
+		sourceColumn: Operational Priority Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operations Type'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1c96596d-76c7-4f36-ad3f-bfbc520b0477
+		summarizeBy: sum
+		sourceColumn: Operations Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operations Type Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b74598f5-ec6f-4002-97cd-31d46655409f
+		summarizeBy: none
+		sourceColumn: Operations Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Origin of Change'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0014d78a-d13e-4d5d-a632-305e17439ae0
+		summarizeBy: none
+		sourceColumn: Origin of Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P4TW Project Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 3b60fecc-335b-449d-a516-858b7d573bf1
+		summarizeBy: none
+		sourceColumn: P4TW Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Goals'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ce0afd1e-971f-4dcb-a5d3-25fddbe00da6
+		summarizeBy: none
+		sourceColumn: Product Goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Finish Date Only'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 795043b6-4d12-422a-83a1-475410587d05
+		summarizeBy: none
+		sourceColumn: Project Finish Date Only
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Online Project Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 839df15e-936b-4923-ab7b-5b22253d6fbb
+		summarizeBy: none
+		sourceColumn: Project Online Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Vision'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 192a7b92-8a61-4c7b-9291-602c42fb55b6
+		summarizeBy: none
+		sourceColumn: Project Vision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Finish'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 70af8316-ffa8-4189-b0af-c70b69d4aec0
+		summarizeBy: none
+		sourceColumn: Proposed Finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Go Live Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 95609a5c-69de-4f50-8eb1-4126b7f25f67
+		summarizeBy: none
+		sourceColumn: Proposed Go Live Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Proposed Start'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: cc9f6fe5-b3d1-4424-b24a-85cb0462f8e3
+		summarizeBy: none
+		sourceColumn: Proposed Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Release Strategy'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c1f4e485-b8e3-4ffb-a99a-4892b9fee9bf
+		summarizeBy: none
+		sourceColumn: Release Strategy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P4TW Project Id Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 232fc10a-afc0-4dc1-8122-dbcd77b59890
+		summarizeBy: none
+		sourceColumn: P4TW Project Id Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Online Project Id Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3cbf665c-3a5f-4f14-839d-48b802d5fa22
+		summarizeBy: none
+		sourceColumn: Project Online Project Id Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Baselined'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 5c7a7fa6-7a69-42b9-891a-654912ed4e6c
+		summarizeBy: none
+		sourceColumn: Is Baselined
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Baselined Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b61c8aac-e481-404b-9784-ab8c9e11f042
+		summarizeBy: none
+		sourceColumn: Is Baselined Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Portfolio Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: cad487f5-d03c-469d-9c93-e2bf77ed0a39
+		summarizeBy: none
+		sourceColumn: Reporting Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Portfolio Name'
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2c9b6ce5-d1c1-4793-b0c8-e52bdfbb663b
+		summarizeBy: none
+		sourceColumn: Reporting Portfolio Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portfolio Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 43cd03fa-71ce-4d4c-8769-6e8e73f0a1d1
+		summarizeBy: none
+		sourceColumn: Portfolio Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Program Id'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 29baba40-1961-4ac6-adc8-142f998f322a
+		summarizeBy: none
+		sourceColumn: Program Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Projects = m
+		mode: directQuery
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQLQuery = "
+				SELECT 
+				    sp.sensei_projectid AS [Project Id],
+				    sp.sensei_name AS [Project Name],
+				    CAST(sp.createdon AS DATE) AS [Created On],
+				    CAST(sp.modifiedon AS DATE) AS [Modified On],
+				    CAST(sp.sensei_projectstart AS DATE) AS [Project Start Date],
+				    CAST(sp.sensei_baselinecreatedon AS DATE) AS [Baseline Created On],
+				    CAST(sp.sensei_baselinefinish AS DATE) AS [Baseline Finish Date],
+				    CAST(sp.sensei_baselinestart AS DATE) AS [Baseline Start Date],
+				    CAST(sp.sensei_targetfinish AS DATE) AS [Target Finish Date],
+				    CAST(sp.sensei_targetstart AS DATE) AS [Target Start Date],
+				    sp.sensei_actualcostlockedname AS [Actual Cost Locked Name],
+				    sp.sensei_budgetlockedname AS [Budget Locked Name],
+				    sp.sensei_costtypename AS [Cost Type Name],
+				    sp.sensei_departmentname AS [Department Name],
+				    sp.sensei_departmentalreview AS [Departmental Review],
+				    sp.sensei_description AS [Description],
+				    sp.sensei_effortcompleted AS [Effort Completed],
+				    sp.sensei_effortremaining AS [Effort Remaining],
+				    sp.sensei_efforttotal AS [Effort Total],
+				    sp.sensei_expectedbenefits AS [Expected Benefits],
+				    sp.sensei_externalprojectid AS [External Project Id],
+				    sp.sensei_financialbenefits AS [Financial Benefits],
+				    sp.transactioncurrencyid AS [Transaction Currency Id],
+				    sp.transactioncurrencyidname AS [Transaction Currency Name],
+				    sp.exchangerate AS [Exchange Rate],
+				    sp.sensei_financialbenefits_base AS [Financial Benefits Base],
+				    sp.sensei_forecastcostlocked AS [Forecast Cost Locked],
+				    sp.sensei_forecastcostlockedname AS [Forecast Cost Locked Name],
+				    sp.sensei_investmentcategory AS [Investment Category],
+				    sp.sensei_investmentcategoryname AS [Investment Category Name],
+				    sp.sensei_lastsyncdate AS [Last Sync Date],
+				    sp.sensei_location AS [Location],
+				    sp.sensei_organisationalchangeimpact AS [Organisational Change Impact],
+				    sp.sensei_organisationalchangeimpactname AS [Organisational Change Impact Name],
+				    sp.sensei_percentcomplete AS [Percent Complete],
+				    sp.sensei_portfolio AS [Portfolio Id],
+				    sp.sensei_problemstatement AS [Problem Statement],
+				    sp.sensei_program AS [Program Id],
+				    sp.sensei_projectclosurereview AS [Project Closure Review],
+				    sp.sensei_projectdurationweekdays AS [Project Duration Weekdays],
+				    sp.sensei_projecttype AS [Project Type],
+				    sp.sensei_proposedcosts AS [Proposed Costs],
+				    sp.sensei_proposedcosts_base AS [Proposed Costs Base],
+				    sp.sensei_sponsor AS [Sponsor],
+				    sp.sensei_returnoninvestment AS [Return On Investment],
+				    sp.sensei_steeringcommitteereview AS [Steering Committee Review],
+				    sp.sensei_businessbenefits AS [Business Benefits],
+				    sp.sensei_businesscasecompleted AS [Business Case Completed],
+				    sp.sensei_businesscasecompletedname AS [Business Case Completed Name],
+				    sp.sensei_criticalresponsetargets AS [Critical Response Targets],
+				    sp.sensei_currentstage AS [Current Stage],
+				    sp.sensei_defaultcostcategory AS [Default Cost Category],
+				    sp.sensei_devops_projectid AS [DevOps Project Id],
+				    sp.sensei_escalationcontact AS [Escalation Contact],
+				    sp.sensei_escalationmanager AS [Escalation Manager],
+				    sp.sensei_fieldlock AS [Field Lock],
+				    sp.sensei_numberofreleases AS [Number of Releases],
+				    sp.sensei_operationalpriority AS [Operational Priority],
+				    sp.sensei_operationalpriorityname AS [Operational Priority Name],
+				    sp.sensei_operationstype AS [Operations Type],
+				    sp.sensei_operationstypename AS [Operations Type Name],
+				    sp.sensei_originofchange AS [Origin of Change],
+				    sp.sensei_p4twprojectid AS [P4TW Project Id],
+				    sp.sensei_productgoals AS [Product Goals],
+				    sp.sensei_projectfinishdateonly AS [Project Finish Date Only],
+				    sp.sensei_projectonline_projectid AS [Project Online Project Id],
+				    sp.sensei_projectvision AS [Project Vision],
+				    sp.sensei_proposedfinish AS [Proposed Finish],
+				    sp.sensei_proposedgolivedate AS [Proposed Go Live Date],
+				    sp.sensei_proposedstart AS [Proposed Start],
+				    sp.sensei_releasestrategy AS [Release Strategy],
+				    sp.sensei_p4twprojectidname AS [P4TW Project Id Name],
+				    sp.sensei_projectonline_projectidname AS [Project Online Project Id Name],
+				    sp.statuscodename AS [Project Status],
+				    sp.sensei_projectmanager AS [Project Manager Id],
+				    sp.sensei_projectmanagername AS [Project Manager Name],
+				    sp.sensei_baselinecreatedby AS [Baseline Created By],
+				    sp.sensei_baselinedurationweekdays AS [Baseline Duration Weekdays],
+				    sp.sensei_baselineefforttotal AS [Baseline Effort Total],
+				    sp.sensei_effortvariance AS [Effort Variance],
+				    sp.sensei_finishvariance AS [Finish Variance],
+				    sp.sensei_isbaselined AS [Is Baselined],
+				    sp.sensei_isbaselinedname AS [Is Baselined Name],
+				    sp.owningbusinessunit AS [Owning Business Unit Id],
+				    sp.sensei_programname AS [Program Name],
+				    sp.sensei_portfolioname AS [Portfolio Name],
+					sp.sensei_reportingportfolio as [Reporting Portfolio Id],
+					sp.sensei_reportingportfolioname as [Reporting Portfolio Name]
+				FROM 
+				    dbo.sensei_project AS sp
+				--LEFT JOIN 
+				--    dbo.sensei_program AS prg ON sp.sensei_program = prg.sensei_programid
+				--LEFT JOIN 
+				--    dbo.sensei_portfolio AS port ON sp.sensei_reportingportfolio = port.sensei_portfolioid
+				
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,        // Data source
+				        SQLQuery,         // SQL query as a text value
+				        null,             // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				   
+				in
+				   Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

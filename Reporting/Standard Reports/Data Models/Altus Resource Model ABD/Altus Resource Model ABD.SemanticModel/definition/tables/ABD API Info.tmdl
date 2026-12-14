@@ -1,0 +1,123 @@
+table 'ABD API Info'
+	lineageTag: 92bc8cf7-fa3c-4072-8da3-a78412efbd5c
+
+	column sensei_name
+		dataType: string
+		lineageTag: 35bc6465-3991-4333-b567-f2d9f298f97e
+		summarizeBy: none
+		sourceColumn: sensei_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensei_projectid
+		dataType: string
+		lineageTag: e6b4ae7f-5e8f-4a40-84aa-88d19cf11bfe
+		summarizeBy: none
+		sourceColumn: sensei_projectid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ABD.Day'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 2521589c-a502-4d03-b93b-f6a54b1fd5c0
+		summarizeBy: none
+		sourceColumn: ABD.Day
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'ABD.Hour'
+		dataType: string
+		lineageTag: 7f6ac919-ef13-4812-b4bb-9fd4d0f1a72a
+		summarizeBy: none
+		sourceColumn: ABD.Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ABD.TaskId'
+		dataType: string
+		lineageTag: e9d6e181-0efc-451a-9268-3fbc1ae1cce3
+		summarizeBy: none
+		sourceColumn: ABD.TaskId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ABD.GroupByKey'
+		dataType: string
+		lineageTag: 296a9425-9f0d-45df-b84b-d7ca7941b7ae
+		summarizeBy: none
+		sourceColumn: ABD.GroupByKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ABD.SubTotal'
+		dataType: string
+		lineageTag: 6be27f38-65bc-4c43-96e9-d693f912fe5f
+		summarizeBy: none
+		sourceColumn: ABD.SubTotal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ABD.ResourceId'
+		dataType: string
+		lineageTag: 05cab333-f5f2-4a51-a9fc-df098510d253
+		summarizeBy: none
+		sourceColumn: ABD.ResourceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ABD.Projectid'
+		dataType: string
+		lineageTag: 368df2ed-5b26-4333-92d0-36ebbee66c9c
+		summarizeBy: none
+		sourceColumn: ABD.Projectid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Rate' =
+			// Cost rate in effect on this day: the latest rate for the person that started on or before the day.
+			VAR r = 'ABD API Info'[ABD.ResourceId]
+			VAR d = 'ABD API Info'[ABD.Day]
+			VAR rates = FILTER('Resource Cost Rate', 'Resource Cost Rate'[Bookable Resource Id] = r && 'Resource Cost Rate'[Effective From] <= d)
+			VAR lastFrom = MAXX(rates, 'Resource Cost Rate'[Effective From])
+			RETURN MAXX(FILTER(rates, 'Resource Cost Rate'[Effective From] = lastFrom), 'Resource Cost Rate'[Rate])
+		dataType: double
+		lineageTag: c3d8e2f1-7a4b-4c9d-9e1f-5b6a7c8d9e04
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition 'ABD API Info' = m
+		mode: import
+		source =
+				let
+				    //Connect to Dataverse
+				    Source = CommonDataService.Database(Environment, []),
+				    // Full dataset: every project, no limit
+				    myQuery = Value.NativeQuery(Source, "SELECT sp.sensei_name, sp.sensei_projectid FROM dbo.sensei_project AS sp", null, [EnableFolding=true]),
+				    #"Removed Other Columns" = Table.SelectColumns(myQuery,{"sensei_name", "sensei_projectid"}),
+				    //Call GetAssignment by day function to get Odata
+				    #"Invoked Custom Function" = Table.AddColumn(#"Removed Other Columns", "GetAssignmentByDay", each GetAssignmentByDay([sensei_projectid])),
+				    #"Replaced Value" = Table.ReplaceValue(#"Invoked Custom Function","Error: Unable to fetch data","",Replacer.ReplaceValue,{"GetAssignmentByDay"}),
+				    #"Expanded GetAssignmentByDay" = Table.ExpandRecordColumn(#"Replaced Value", "GetAssignmentByDay", {"data", "projectid"}, {"GetAssignmentByDay.data", "GetAssignmentByDay.projectid"}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Expanded GetAssignmentByDay", {"GetAssignmentByDay.data"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Errors", each ([GetAssignmentByDay.data] <> "[]")),
+				    #"Parsed JSON" = Table.TransformColumns(#"Filtered Rows",{{"GetAssignmentByDay.data", Json.Document}}),
+				    #"Expanded GetAssignmentByDay.data" = Table.ExpandListColumn(#"Parsed JSON", "GetAssignmentByDay.data"),
+				    #"Expanded GetAssignmentByDay.data1" = Table.ExpandRecordColumn(#"Expanded GetAssignmentByDay.data", "GetAssignmentByDay.data", {"A", "T", "G", "S", "R" }, {"GetAssignmentByDay.data.A", "GetAssignmentByDay.data.T","GetAssignmentByDay.data.G", "GetAssignmentByDay.data.S","GetAssignmentByDay.data.R"}),
+				    #"Expanded GetAssignmentByDay.data.A" = Table.ExpandListColumn(#"Expanded GetAssignmentByDay.data1", "GetAssignmentByDay.data.A"),
+				    #"Expanded GetAssignmentByDay.data.A1" = Table.ExpandRecordColumn(#"Expanded GetAssignmentByDay.data.A", "GetAssignmentByDay.data.A", {"D", "H"}, {"GetAssignmentByDay.data.A.D", "GetAssignmentByDay.data.A.H"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded GetAssignmentByDay.data.A1",{{"GetAssignmentByDay.projectid", "ABD.Projectid"}, {"GetAssignmentByDay.data.R", "ABD.ResourceId"}, {"GetAssignmentByDay.data.S", "ABD.SubTotal"}, {"GetAssignmentByDay.data.G", "ABD.GroupByKey"}, {"GetAssignmentByDay.data.T", "ABD.TaskId"}, {"GetAssignmentByDay.data.A.H", "ABD.Hour"}, {"GetAssignmentByDay.data.A.D", "ABD.Day"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

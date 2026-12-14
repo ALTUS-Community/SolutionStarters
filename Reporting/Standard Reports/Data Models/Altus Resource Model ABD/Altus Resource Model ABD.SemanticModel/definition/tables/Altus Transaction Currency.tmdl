@@ -1,0 +1,104 @@
+table 'Altus Transaction Currency'
+	lineageTag: 56bef632-e5b3-4d59-9341-0fb7247d1d24
+
+	column createdon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c12006ff-7d30-425f-a7b3-07893e91cf43
+		summarizeBy: none
+		sourceColumn: createdon
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencyname
+		dataType: string
+		lineageTag: 9f50cee0-bdb7-4c08-9c79-732986f0df5f
+		summarizeBy: none
+		sourceColumn: currencyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencyprecision
+		dataType: int64
+		formatString: 0
+		lineageTag: ad492ff5-863a-4580-8408-e8ef29eb0dac
+		summarizeBy: sum
+		sourceColumn: currencyprecision
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencysymbol
+		dataType: string
+		lineageTag: a7907daa-b40d-4c52-9e19-e49d35045321
+		summarizeBy: none
+		sourceColumn: currencysymbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchangerate
+		dataType: double
+		lineageTag: df3e852b-f483-44e0-9d56-f4440cdfa227
+		summarizeBy: sum
+		sourceColumn: exchangerate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column isocurrencycode
+		dataType: string
+		lineageTag: a7d9415c-9995-445a-9c9b-ff9e4f0c800c
+		summarizeBy: none
+		sourceColumn: isocurrencycode
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscodename
+		dataType: string
+		lineageTag: c14827fb-7d64-4e00-a623-9883381175fa
+		summarizeBy: none
+		sourceColumn: statuscodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactioncurrencyid
+		dataType: string
+		lineageTag: a0cf227c-d885-4160-b00a-5e8766af17a1
+		summarizeBy: none
+		sourceColumn: transactioncurrencyid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Altus Transaction Currency' = m
+		mode: import
+		source =
+				let
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    SQL = "
+				        SELECT
+				            trans.createdon AS createdon,
+				            trans.currencyname AS currencyname,
+				            trans.currencyprecision AS currencyprecision,
+				            trans.currencysymbol AS currencysymbol,
+				            trans.exchangerate AS exchangerate,
+				            trans.isocurrencycode AS isocurrencycode,
+				            trans.statuscodename AS statuscodename,
+				            trans.transactioncurrencyid AS transactioncurrencyid
+				        FROM dbo.transactioncurrency AS trans
+				        INNER JOIN dbo.organization AS org
+				            ON trans.transactioncurrencyid = org.basecurrencyid
+				        WHERE trans.exchangerate = 1.0
+				    ",
+				    Source = Value.NativeQuery(
+				        Dataverse,
+				        SQL,
+				        null,
+				        [EnableFolding = true]
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

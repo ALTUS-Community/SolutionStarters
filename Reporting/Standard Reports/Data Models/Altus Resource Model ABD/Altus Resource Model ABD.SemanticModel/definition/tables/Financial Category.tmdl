@@ -1,0 +1,210 @@
+table 'Financial Category'
+	lineageTag: 2b2b5261-d871-4fe6-b713-155521e956d3
+
+	column 'Financial Category id'
+		dataType: string
+		lineageTag: e0a0e1b2-5c53-49d7-8ff0-7e70bbfab290
+		summarizeBy: none
+		sourceColumn: Financial Category id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e28371b5-3563-4111-b2d2-1f5368f455c7
+		summarizeBy: none
+		sourceColumn: Created On
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d2f48f6-9fd0-4c43-b455-7fa7a80484ef
+		summarizeBy: none
+		sourceColumn: Modified On
+
+		annotation SummarizationSetBy = Automatic
+
+	column Createdby
+		dataType: string
+		lineageTag: 3a5e49d0-2e69-4f8f-9ce2-cc50e0eab542
+		summarizeBy: none
+		sourceColumn: Createdby
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modifiedby
+		dataType: string
+		lineageTag: 045d1df4-6c17-4681-b1a4-79981b75e2ab
+		summarizeBy: none
+		sourceColumn: Modifiedby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By Name'
+		dataType: string
+		lineageTag: ad3ddec3-f106-4018-9eb9-1e9e3ea941ac
+		summarizeBy: none
+		sourceColumn: Created By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By Name'
+		dataType: string
+		lineageTag: e27faaeb-f16a-4f17-a8ab-eda55c09bbfe
+		summarizeBy: none
+		sourceColumn: Modified By Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownerid
+		dataType: string
+		lineageTag: e3c75a01-8424-4b9c-bb4f-16be33622d9d
+		summarizeBy: none
+		sourceColumn: Ownerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column OwnerIdname
+		dataType: string
+		lineageTag: 561faa2b-d8b5-4d60-bb13-ffe3c89bc1ec
+		summarizeBy: none
+		sourceColumn: OwnerIdname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owningbusinessunit
+		dataType: string
+		lineageTag: 5220f87d-cad8-45ea-b4bf-1e6bb6946257
+		summarizeBy: none
+		sourceColumn: Owningbusinessunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owninguser
+		dataType: string
+		lineageTag: ec7801c3-1057-42d9-b9f0-f70aca3b24c8
+		summarizeBy: none
+		sourceColumn: Owninguser
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		lineageTag: ee4f6d4a-2cca-48c1-89d5-b85e7d3ba07c
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit Name'
+		dataType: string
+		lineageTag: 73c61971-840a-449d-9c3f-8ee5aa3f7550
+		summarizeBy: none
+		sourceColumn: Owning Business Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statuscode
+		dataType: int64
+		formatString: 0
+		lineageTag: 346a446c-c989-49bf-ac21-c25940c01d26
+		summarizeBy: none
+		sourceColumn: Statuscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Category Status'
+		dataType: string
+		lineageTag: 5c3840eb-8502-49e5-acdb-cfb7673ef9e7
+		summarizeBy: none
+		sourceColumn: Financial Category Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Importsequencenumber
+		dataType: int64
+		formatString: 0
+		lineageTag: e6c99d7a-b789-4889-8753-a03e59269797
+		summarizeBy: none
+		sourceColumn: Importsequencenumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Category Name'
+		dataType: string
+		lineageTag: f07d6f30-4dcf-4635-9b2c-cd4a55902eba
+		summarizeBy: none
+		sourceColumn: Financial Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Fianancial Category'
+		dataType: string
+		lineageTag: c2b9b6fa-d9ba-4f34-a5d0-2e9494ec8183
+		summarizeBy: none
+		sourceColumn: Parent Fianancial Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Financial Category Name'
+		dataType: string
+		lineageTag: 9cb06da6-a4d6-4aa3-80ae-bb56234612a8
+		summarizeBy: none
+		sourceColumn: Parent Financial Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Financial Category' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties = false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT 
+						financialcategory.sensei_financialcategoryid AS [Financial Category id],
+						CONVERT(DATE, financialcategory.createdon) AS [Created On],
+						CONVERT(DATE, financialcategory.modifiedon) AS [Modified On],
+						financialcategory.createdby AS [Createdby],
+						financialcategory.modifiedby AS [Modifiedby],
+						financialcategory.createdbyname AS [Created By Name],
+						financialcategory.modifiedbyname AS [Modified By Name],
+						financialcategory.ownerid AS [Ownerid],
+						financialcategory.owneridname AS [OwnerIdname],
+						financialcategory.owningbusinessunit AS [Owningbusinessunit],
+						financialcategory.owninguser AS [Owninguser],
+						financialcategory.owningteam AS [Owning Team],
+						financialcategory.owningbusinessunitname AS [Owning Business Unit Name],
+						financialcategory.statuscode AS [Statuscode],
+						financialcategory.statuscodename AS [Financial Category Status],
+						financialcategory.importsequencenumber AS [Importsequencenumber],
+						financialcategory.sensei_name AS [Financial Category Name],
+						financialcategory.sensei_parentfinancialcategory AS [Parent Fianancial Category],
+						financialcategory.sensei_parentfinancialcategoryname AS [Parent Financial Category Name]
+				   FROM dbo.sensei_financialcategory AS financialcategory
+				
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
