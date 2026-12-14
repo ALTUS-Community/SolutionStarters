@@ -1,0 +1,60 @@
+table 'Resource Cost Rate'
+	isHidden
+	lineageTag: 7d0f6c55-2b8e-4c41-9a61-3f2f0b6b8a11
+
+	column 'Bookable Resource Id'
+		dataType: string
+		isHidden
+		lineageTag: 0b7c1c8e-5f2a-4f0e-8d0c-1a6c2d9e4b21
+		summarizeBy: none
+		sourceColumn: Bookable Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective From'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 4e2a9b3d-6c1f-4a8e-b7d5-2f9c0e1a3b42
+		summarizeBy: none
+		sourceColumn: Effective From
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rate
+		dataType: double
+		isHidden
+		lineageTag: 9a5e3c7b-1d2f-4b6a-8c9e-3d4f5a6b7c63
+		summarizeBy: none
+		sourceColumn: Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Resource Cost Rate' = m
+		mode: import
+		source =
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    // Each person's cost rates and the date each one starts.
+				    // A rate with no effective date applies from the beginning (same rule as Timesheet Info's cost rate).
+				    SQL = "
+				SELECT
+				    UPPER(c.sensei_bookableresource) AS [Bookable Resource Id],
+				    ISNULL(c.sensei_effectivedate, CAST('1900-01-01' AS datetime)) AS [Effective From],
+				    c.sensei_rate AS [Rate]
+				FROM dbo.sensei_resourcecostrate c
+				WHERE c.sensei_bookableresource IS NOT NULL
+				  AND c.sensei_rate IS NOT NULL
+				    ",
+				    Source = Value.NativeQuery(Dataverse, SQL, null, [EnableFolding = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"Effective From", type datetime}, {"Rate", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

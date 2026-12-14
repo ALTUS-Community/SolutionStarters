@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Altus Resource Model ABD"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4392acfb-d95c-43ba-b93c-6b854d49653a"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "38179ba4764dec0abe4d",
+  "position": {
+    "x": 451.22735872402592,
+    "y": 153.67888304368998,
+    "z": 0,
+    "height": 106.59428908987859,
+    "width": 279.89175294765664,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "This is Altus Resource model specifically designed to use for Assignment By Day (ABD) data using the ABD API."
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

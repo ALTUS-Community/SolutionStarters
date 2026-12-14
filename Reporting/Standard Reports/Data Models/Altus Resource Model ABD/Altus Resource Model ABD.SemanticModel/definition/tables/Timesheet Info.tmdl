@@ -1,0 +1,285 @@
+table 'Timesheet Info'
+	lineageTag: c49bc327-1ec2-4ddb-9eb0-fc1b2a52a664
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8209eca2-3a51-47a9-b495-b35b4bc34fc8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Timesheet Id'
+		dataType: string
+		lineageTag: 1b18dad8-1260-498b-befa-09688c0ed763
+		summarizeBy: none
+		sourceColumn: Timesheet Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: faabc6ac-b2cb-4f2e-b58e-bf01303b6c60
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Id'
+		dataType: string
+		lineageTag: c31afb90-2362-42f0-a36c-22b462480c65
+		summarizeBy: none
+		sourceColumn: Task Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bookable Resource Id'
+		dataType: string
+		lineageTag: b3a0adce-8672-400a-a3af-7ccae2ed2783
+		summarizeBy: none
+		sourceColumn: Bookable Resource Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Time'
+		dataType: double
+		lineageTag: 204cbca2-6a01-480f-8e87-4a7beb65aeae
+		summarizeBy: sum
+		sourceColumn: Project Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Non Project Time'
+		dataType: double
+		lineageTag: 1f9f9453-0e0d-4413-aa71-3dd6ca0bd1f4
+		summarizeBy: sum
+		sourceColumn: Non Project Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TimesheetStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: d770c6fe-3352-4024-a05d-54e144a0ced7
+		summarizeBy: sum
+		sourceColumn: TimesheetStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filter
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a1080fb-5636-4df9-9f36-d0e64eba8926
+		summarizeBy: sum
+		sourceColumn: Filter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Name'
+		dataType: string
+		lineageTag: 9a0cba12-1d89-4c4e-8efa-9a26214e7e94
+		summarizeBy: none
+		sourceColumn: Timesheet Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Period Name'
+		dataType: string
+		lineageTag: 5310c96e-ecf9-421b-8e7e-7108f4e4ea36
+		summarizeBy: none
+		sourceColumn: Timesheet Period Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Status Name'
+		dataType: string
+		lineageTag: 4f248553-aab5-45cf-aa9a-3346ab245b32
+		summarizeBy: none
+		sourceColumn: Timesheet Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timesheet Type' =
+			SWITCH(TRUE(),
+			'Timesheet Info'[Project Time]<>BLANK(),"Project","Non - Project")
+		lineageTag: 5aba96e0-31e5-444b-8776-4a88cc3732e3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimesheetUrl
+		dataType: string
+		lineageTag: 51995490-aec0-4730-b8b4-725fe7f8d2b5
+		summarizeBy: none
+		sourceColumn: TimesheetUrl
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectName
+		dataType: string
+		lineageTag: ab3f5930-c9b8-4b86-a822-98f9c4b7114b
+		summarizeBy: none
+		sourceColumn: ProjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sell Rate'
+		dataType: double
+		lineageTag: c9237602-5dfb-40e8-a367-0412db64fb61
+		summarizeBy: sum
+		sourceColumn: Sell Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OverrideSellRate
+		dataType: double
+		lineageTag: de69c189-0a27-44a3-92ec-36ac7a38daea
+		summarizeBy: sum
+		sourceColumn: OverrideSellRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Rate'
+		dataType: double
+		lineageTag: d2f2f272-6b89-4c84-9608-f4e42869d23e
+		summarizeBy: sum
+		sourceColumn: Cost Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Timesheet Info' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Server, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				SELECT *
+				FROM (
+				    SELECT
+				        F.*,
+				        CASE
+				            WHEN F.sensei_projecttime = 0 AND F.sensei_nonprojectime IS NULL THEN 1
+				            WHEN F.sensei_nonprojectime = 0 AND F.sensei_projecttime IS NULL THEN 1
+				            ELSE 0
+				        END AS Filter
+				    FROM (
+				        SELECT
+				            tsd.sensei_date,
+				            UPPER(tsr.sensei_timesheet) AS sensei_timesheet,
+				            tsr.sensei_timesheetname,
+				            ts.sensei_timesheetperiodname,
+				            ts.sensei_timesheetstatusname,
+				            CONCAT(
+				                'https://', '"& Environment &"',
+				                '/main.aspx?appid=',
+				                app.appmoduleid,
+				                '&pagetype=entityrecord&etn=sensei_timesheet&id=',
+				                ts.sensei_timesheetid
+				            ) AS TimesheetUrl,
+				            ISNULL(tsr.sensei_project, tsr.sensei_nonprojecttime) AS sensei_project,
+				            CASE
+				                WHEN tsr.sensei_nonprojecttime IS NULL THEN tsr.sensei_project_name
+				                ELSE 'Non-Project'
+				            END AS ProjectName,
+				            tsr.sensei_task,
+				            ts.sensei_bookableresource,
+				            CASE WHEN tsr.sensei_nonprojecttime IS NULL THEN tsd.sensei_hours ELSE NULL END AS sensei_projecttime,
+				            CASE WHEN tsr.sensei_nonprojecttime IS NOT NULL THEN tsd.sensei_hours ELSE NULL END AS sensei_nonprojectime,
+				
+				            def.sensei_rate AS DefaultSellRate,
+				            ov.sensei_rate AS OverrideSellRate,
+				            cost.sensei_rate AS DefaultCostRate,
+				
+				            CAST(RIGHT(ts.sensei_timesheetstatus, 1) AS int) AS TimesheetStatus
+				        FROM dbo.sensei_timesheetdata tsd
+				        INNER JOIN dbo.sensei_timesheetrow tsr
+				            ON tsd.sensei_timesheetrow = tsr.sensei_timesheetrowid
+				        INNER JOIN dbo.sensei_timesheet ts
+				            ON tsr.sensei_timesheet = ts.sensei_timesheetid
+				        CROSS JOIN (
+				            SELECT appmoduleid
+				            FROM appmodule
+				            WHERE uniquename = 'sensei_kaizen'
+				        ) AS app
+				
+				        OUTER APPLY (
+				            SELECT TOP 1 r.sensei_rate
+				            FROM dbo.sensei_resourcesellrate r
+				            WHERE r.sensei_bookableresource = ts.sensei_bookableresource
+				              AND r.sensei_project = tsr.sensei_project
+				              AND tsr.sensei_project IS NOT NULL
+				              AND (
+				                    r.sensei_effectivedate IS NULL
+				                    OR r.sensei_effectivedate <= tsd.sensei_date
+				              )
+				            ORDER BY r.sensei_effectivedate DESC
+				        ) ov
+				
+				        OUTER APPLY (
+				            SELECT TOP 1 r.sensei_rate
+				            FROM dbo.sensei_resourcesellrate r
+				            WHERE r.sensei_bookableresource = ts.sensei_bookableresource
+				              AND r.sensei_project IS NULL
+				              AND (
+				                    r.sensei_effectivedate IS NULL
+				                    OR r.sensei_effectivedate <= tsd.sensei_date
+				              )
+				            ORDER BY r.sensei_effectivedate DESC
+				        ) def
+				
+				        OUTER APPLY (
+				            SELECT TOP 1 c.sensei_rate
+				            FROM dbo.sensei_resourcecostrate c
+				            WHERE c.sensei_bookableresource = ts.sensei_bookableresource
+				              AND (
+				                    c.sensei_effectivedate IS NULL
+				                    OR c.sensei_effectivedate <= tsd.sensei_date
+				              )
+				            ORDER BY c.sensei_effectivedate DESC
+				        ) cost
+				
+				        WHERE tsd.sensei_hours <> 0
+				          --AND ts.sensei_bookableresource = 'B1626EB7-ED55-EB11-A812-000D3A5A78D3'
+				         -- AND tsr.sensei_timesheetname = 'Adam Hayes - FY 2025-26 Week 28'
+				    ) F
+				) X
+				WHERE X.Filter = 0
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    ),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"sensei_date", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"sensei_bookableresource", "Bookable Resource Id"}, {"DefaultCostRate", "Cost Rate"}, {"sensei_date", "Date"}, {"sensei_nonprojectime", "Non Project Time"}, {"sensei_project", "Project Id"}, {"sensei_projecttime", "Project Time"}, {"DefaultSellRate", "Sell Rate"}, {"sensei_task", "Task Id"}, {"sensei_timesheet", "Timesheet Id"}, {"sensei_timesheetname", "Timesheet Name"}, {"sensei_timesheetperiodname", "Timesheet Period Name"}, {"sensei_timesheetstatusname", "Timesheet Status Name"}})
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

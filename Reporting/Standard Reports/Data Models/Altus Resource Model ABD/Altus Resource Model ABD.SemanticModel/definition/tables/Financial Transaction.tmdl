@@ -1,0 +1,371 @@
+table 'Financial Transaction'
+	lineageTag: 8cf91f7c-6568-4649-a8a8-437a1cc27101
+
+	column 'Financial Transaction Id'
+		dataType: string
+		lineageTag: a283d5b2-6c5f-403c-9738-4a3263ba4c7e
+		summarizeBy: none
+		sourceColumn: Financial Transaction Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Createdon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ce68388c-2f04-473a-85ca-23011fab6fa5
+		summarizeBy: none
+		sourceColumn: Createdon
+
+		annotation SummarizationSetBy = Automatic
+
+	column Createdby
+		dataType: string
+		lineageTag: a246f1fa-30fa-40cb-9598-de036fdda893
+		summarizeBy: none
+		sourceColumn: Createdby
+
+		annotation SummarizationSetBy = Automatic
+
+	column Createdbyname
+		dataType: string
+		lineageTag: 698fde3b-0763-420c-ac47-5c95a8138301
+		summarizeBy: none
+		sourceColumn: Createdbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modifiedon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f0119b0-d207-4f95-b0c1-5624ce08d843
+		summarizeBy: none
+		sourceColumn: Modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modifiedby
+		dataType: string
+		lineageTag: c31ed69a-3eb5-4bb4-9776-3cb57780c196
+		summarizeBy: none
+		sourceColumn: Modifiedby
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modifiedbyname
+		dataType: string
+		lineageTag: c717ba8f-f21c-4490-9c9b-60e1bf50f7ba
+		summarizeBy: none
+		sourceColumn: Modifiedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownerid
+		dataType: string
+		lineageTag: 3172a87f-369e-487d-a2dd-8910f3eedc0e
+		summarizeBy: none
+		sourceColumn: Ownerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owneridname
+		dataType: string
+		lineageTag: 8c56127c-4430-4ce5-973f-569de892799c
+		summarizeBy: none
+		sourceColumn: Owneridname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Businessunit'
+		dataType: string
+		lineageTag: 2bf2d315-9b8f-48ac-a2a8-b0a0000135a7
+		summarizeBy: none
+		sourceColumn: Owning Businessunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning User'
+		dataType: string
+		lineageTag: 8d413fcb-24c8-47ef-b671-f3bea740d55b
+		summarizeBy: none
+		sourceColumn: Owning User
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Team'
+		dataType: string
+		lineageTag: dc6b6a0f-75ab-4039-9281-19cfab1f7c52
+		summarizeBy: none
+		sourceColumn: Owning Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Businessunit Name'
+		dataType: string
+		lineageTag: cd6dd53a-4bdf-4a01-8572-f82d10f54905
+		summarizeBy: none
+		sourceColumn: Owning Businessunit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Transaction Status'
+		dataType: string
+		lineageTag: f151db25-67c9-43d8-a3bf-fb56e5263a49
+		summarizeBy: none
+		sourceColumn: Financial Transaction Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Importsequencenumber
+		dataType: int64
+		formatString: 0
+		lineageTag: d2f90d10-1547-41b9-8618-3be77e9e3f3b
+		summarizeBy: sum
+		sourceColumn: Importsequencenumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Transaction Name'
+		dataType: string
+		lineageTag: c6045b43-5e42-45a2-a38d-74d422440121
+		summarizeBy: none
+		sourceColumn: Financial Transaction Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Transaction Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eeb7dd13-e338-4448-a86c-c8803eaf2894
+		summarizeBy: none
+		sourceColumn: Financial Transaction Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Id'
+		dataType: string
+		lineageTag: a5de674c-f7ea-4a8a-bde2-3c65929b45ad
+		summarizeBy: none
+		sourceColumn: External Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Name'
+		dataType: string
+		lineageTag: b3e7d40f-bfbc-45e4-8961-466a8eacdbcc
+		summarizeBy: none
+		sourceColumn: External Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Syncdate'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1da60b59-84d1-4be3-a2ef-a2a3e4de5f27
+		summarizeBy: none
+		sourceColumn: External Syncdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Tooltip'
+		dataType: string
+		lineageTag: 9c557028-12ef-4252-ba63-c1d9f2324a0d
+		summarizeBy: none
+		sourceColumn: External Tooltip
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Type'
+		dataType: string
+		lineageTag: b4277fb1-6be9-4356-951b-3ef46eeafd86
+		summarizeBy: none
+		sourceColumn: External Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External URL'
+		dataType: string
+		lineageTag: 83e6a170-5ca6-4b5c-bfde-5b95a3a7bfc2
+		summarizeBy: none
+		sourceColumn: External URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Item Id'
+		dataType: string
+		lineageTag: faa261f2-2616-46bf-91d2-c803c6e9042b
+		summarizeBy: none
+		sourceColumn: Financial Item Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Locked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ee2b09d7-8987-4461-946b-c11a932ac930
+		summarizeBy: none
+		sourceColumn: Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		lineageTag: 7234b920-a976-44ca-b78c-728d350bbfb9
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Rowid'
+		dataType: string
+		lineageTag: 754d7c6f-3073-4c8e-86a7-6a8163d502a8
+		summarizeBy: none
+		sourceColumn: Transaction Rowid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Transaction Type Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 705bf428-6b52-4f23-974a-05b9783ad91a
+		summarizeBy: count
+		sourceColumn: Financial Transaction Type Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Transaction TypeName'
+		dataType: string
+		lineageTag: 8f622fdb-cd03-4cd5-9633-242ea302706e
+		summarizeBy: none
+		sourceColumn: Financial Transaction TypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Transaction Value'
+		dataType: double
+		lineageTag: 8d0ae15c-fb6e-4492-adae-8453ffdf7f0b
+		summarizeBy: sum
+		sourceColumn: Financial Transaction Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Currency Id'
+		dataType: string
+		lineageTag: d9f59a8c-f7e6-4c9f-aaf1-76f916ae4617
+		summarizeBy: none
+		sourceColumn: Transaction Currency Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		lineageTag: f6b2f039-21b8-4941-8cf6-0e897f2861a5
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Financial Transaction Value Base'
+		dataType: double
+		lineageTag: b0274a6b-2def-456d-8113-509cde8fb4ac
+		summarizeBy: sum
+		sourceColumn: Financial Transaction Value Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Financial Item Name'
+		dataType: string
+		lineageTag: dde7bb5a-f3e0-4eea-8b04-53c7fa156ea5
+		summarizeBy: none
+		sourceColumn: Financial Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Id'
+		dataType: string
+		lineageTag: 52b8e116-e8ef-48ff-ae77-66d42c9f2260
+		summarizeBy: none
+		sourceColumn: Project Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 0709ccbf-c6aa-4326-ba68-2abd65a327bd
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Financial Transaction' = m
+		mode: import
+		source = ```
+				let
+				    // Connect to Dataverse without creating navigation properties
+				    Dataverse = CommonDataService.Database(Environment, [CreateNavigationProperties=false]),
+				    
+				    // Define the SQL query
+				    SQL = "
+				    SELECT 
+						financialtransaction.sensei_financialtransactionid AS [Financial Transaction Id],
+						CONVERT(DATE, financialtransaction.createdon) AS [Createdon],
+						financialtransaction.createdby AS [Createdby],
+						financialtransaction.createdbyname AS [Createdbyname],
+						CONVERT(DATE, financialtransaction.modifiedon) AS [Modifiedon],
+						financialtransaction.modifiedby AS [Modifiedby],
+						financialtransaction.modifiedbyname AS [Modifiedbyname],
+						financialtransaction.ownerid AS [Ownerid],
+						financialtransaction.owneridname AS [Owneridname],
+						financialtransaction.owningbusinessunit AS [Owning Businessunit],
+						financialtransaction.owninguser AS [Owning User],
+						financialtransaction.owningteam AS [Owning Team],
+						financialtransaction.owningbusinessunitname AS [Owning Businessunit Name],
+						financialtransaction.statuscodename AS [Financial Transaction Status],
+						financialtransaction.importsequencenumber AS [Importsequencenumber],
+						financialtransaction.sensei_name AS [Financial Transaction Name],
+						CONVERT(DATE, financialtransaction.sensei_date) AS [Financial Transaction Date],
+						financialtransaction.sensei_externalid AS [External Id],
+						financialtransaction.sensei_externalname AS [External Name],
+						financialtransaction.sensei_externalsyncdate AS [External Syncdate],
+						financialtransaction.sensei_externaltooltip AS [External Tooltip],
+						financialtransaction.sensei_externaltype AS [External Type],
+						financialtransaction.sensei_externalurl AS [External URL],
+						financialtransaction.sensei_financialitem AS [Financial Item Id],
+						financialtransaction.sensei_locked AS [Locked],
+						financialtransaction.sensei_note AS [Note],
+						financialtransaction.sensei_transactionrowid AS [Transaction Rowid],
+						financialtransaction.sensei_type AS [Financial Transaction Type Id],
+						financialtransaction.sensei_typename AS [Financial Transaction TypeName],
+						financialtransaction.sensei_value AS [Financial Transaction Value],
+						financialtransaction.transactioncurrencyid AS [Transaction Currency Id],
+						financialtransaction.exchangerate AS [Exchange Rate],
+						financialtransaction.sensei_value_base AS [Financial Transaction Value Base],
+						financialtransaction.sensei_financialitemname AS [Financial Item Name],
+						financialtransaction.sensei_project AS [Project Id],
+						financialtransaction.sensei_projectname AS [Project Name]
+				   FROM dbo.sensei_financialtransaction AS financialtransaction
+									
+				    ",
+				    
+				    // Execute the SQL query with query folding enabled
+				    Source = Value.NativeQuery(
+				        Dataverse,    // Data source
+				        SQL,          // SQL query as a text value
+				        null,         // No additional parameters
+				        [EnableFolding = true]  // Enable query folding for better performance
+				    )
+				
+				   
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+table DefaultHrsPerDay
+	lineageTag: 7ef6d071-5140-4c27-97a4-75f345730225
+
+	column sensei_hoursperworkday
+		dataType: double
+		lineageTag: 1d563ecc-dc55-4f1b-ad1a-0cd6284594dd
+		summarizeBy: sum
+		sourceColumn: sensei_hoursperworkday
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DefaultHrsPerDay = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Database(Server, Database, [Query="
+				  SELECT
+				 
+				ROUND(convert(smallmoney,a.sensei_hoursperworkday),2) sensei_hoursperworkday
+				 
+				  FROM [dbo].[sensei_enterprisecalendar] a
+				 
+				  where sensei_enterprisecalendarid = 'BAE651D1-4AA9-EB11-9442-0022481537EC'
+				"])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
