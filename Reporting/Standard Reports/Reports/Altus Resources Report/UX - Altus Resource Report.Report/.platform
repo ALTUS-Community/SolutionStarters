@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "UX - Altus Resource Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7a7f0dbf-d539-47b3-819f-943e94038ba6"
+  }
+}
